@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Journey — Catat Perjalanan Belajar | LesHub</title>
+  <meta name="description" content="Class Journey dari LesHub: tambahkan murid, pilih avatar, dan beri poin untuk setiap pencapaian." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🧭%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+    .modal-backdrop { background-color: rgba(29,29,31,.48); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .float-pts { position: absolute; left: 50%; top: 14px; font-weight: 800; font-size: 1.5rem; pointer-events: none; z-index: 5; animation: floatUp 1.2s ease-out forwards; }
+    @keyframes floatUp { from { opacity: 1; transform: translate(-50%, 0) scale(.8); } to { opacity: 0; transform: translate(-50%, -50px) scale(1.3); } }
+    .bump { animation: bump .4s ease; }
+    @keyframes bump { 40% { transform: scale(1.07); } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body class="bg-[#F5F5F7] text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+  <header class="sticky top-0 z-40 border-b border-black/[0.06] bg-white/85 backdrop-blur">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0071E3] text-lg text-white">🧭</span>
+        <span class="leading-tight"><span class="block text-base font-extrabold tracking-tight">Class Journey</span><span class="block text-[11px] font-medium text-[#6E6E73]">oleh LesHub</span></span>
+      </a>
+      <nav class="flex items-center gap-1.5 text-sm font-semibold">
+        <a href="kidslab.html" class="hidden rounded-full px-3 py-1.5 text-[#55555A] hover:bg-[#F5F5F7] sm:inline-block">KidsLab</a>
+        <a href="index.html" class="hidden rounded-full px-3 py-1.5 text-[#55555A] hover:bg-[#F5F5F7] sm:inline-block">LesHub</a>
+        <button type="button" data-act="settings" class="rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 hover:bg-[#F5F5F7]">Pengaturan</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Kelas</p>
+        <h1 id="class-title" class="mt-1 truncate text-3xl font-extrabold tracking-tight sm:text-4xl">Kelas Saya</h1>
+        <p id="class-sub" class="mt-1 text-sm text-[#55555A]"></p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="btn-select" data-act="select-toggle" class="rounded-full border border-[#E5E5EA] bg-white px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Pilih beberapa</button>
+        <button type="button" data-act="class-award" class="rounded-full bg-[#FF9F1C] px-4 py-2 text-sm font-semibold text-white hover:brightness-95">⭐ Beri poin satu kelas</button>
+        <button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid</button>
+      </div>
+    </div>
+
+    <div class="mt-6 inline-flex rounded-full border border-[#E5E5EA] bg-white p-1 text-sm font-semibold" role="tablist">
+      <button type="button" data-act="tab" data-t="class" id="tab-class" role="tab" class="rounded-full px-4 py-1.5">Kelas</button>
+      <button type="button" data-act="tab" data-t="board" id="tab-board" role="tab" class="rounded-full px-4 py-1.5">Peringkat</button>
+    </div>
+
+    <div id="selbar" class="mt-4 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0071E3]/30 bg-[#EAF3FF] px-4 py-3">
+      <p class="text-sm font-semibold text-[#0071E3]"><span id="sel-count">0</span> murid dipilih</p>
+      <div class="flex flex-wrap gap-2">
+        <button type="button" data-act="sel-all" class="rounded-full border border-[#0071E3]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0071E3]">Pilih semua</button>
+        <button type="button" data-act="sel-award" class="rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-semibold text-white">Beri poin</button>
+        <button type="button" data-act="select-toggle" class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1D1D1F]">Selesai</button>
+      </div>
+    </div>
+
+    <section id="view-class" class="mt-5" aria-label="Daftar murid"></section>
+    <section id="view-board" class="mt-5 hidden" aria-label="Peringkat kelas"></section>
+  </main>
+
+  <!-- Modal: tambah / edit murid -->
+  <div id="m-student" role="dialog" aria-modal="true" aria-labelledby="st-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
+    <div class="relative max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+      <h2 id="st-title" class="text-xl font-bold">Tambah Murid</h2>
+      <div id="st-single">
+        <label for="st-name" class="mt-5 block text-sm font-semibold">Nama murid</label>
+        <input id="st-name" type="text" maxlength="24" autocomplete="off" placeholder="Contoh: Aisyah" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+        <p class="mt-5 text-sm font-semibold">Pilih avatar</p>
+        <div id="st-avs" class="mt-2 grid grid-cols-6 gap-2"></div>
+        <label for="st-pts" class="mt-5 block text-sm font-semibold">Poin</label>
+        <input id="st-pts" type="number" min="0" max="99999" value="0" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+      </div>
+      <div id="st-bulkbox" class="hidden">
+        <label for="st-bulk" class="mt-5 block text-sm font-semibold">Daftar nama (satu nama per baris)</label>
+        <textarea id="st-bulk" rows="7" placeholder="Aisyah&#10;Budi&#10;Citra" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white"></textarea>
+        <p class="mt-1 text-xs text-[#6E6E73]">Avatar dipilih acak dan bisa diubah kapan saja lewat tombol Edit.</p>
+      </div>
+      <p id="st-err" class="mt-3 hidden text-xs font-medium text-red-600"></p>
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <button type="button" id="st-save" data-act="st-save" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Simpan</button>
+        <button type="button" data-act="close" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Batal</button>
+        <button type="button" id="st-bulk-toggle" data-act="bulk-toggle" class="rounded-full px-3 py-2.5 text-sm font-semibold text-[#0071E3] hover:underline">Tambah banyak sekaligus</button>
+        <button type="button" id="st-del" data-act="st-del" class="ml-auto hidden rounded-full px-3 py-2.5 text-sm font-semibold text-red-600 hover:underline">Hapus murid</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: beri poin -->
+  <div id="m-fb" role="dialog" aria-modal="true" aria-labelledby="fb-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
+    <div class="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3">
+        <div id="fb-title" class="flex min-w-0 items-center gap-3"></div>
+        <button type="button" data-act="close" aria-label="Tutup" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] hover:bg-[#F5F5F7]">&times;</button>
+      </div>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-emerald-700">Hebat!</p>
+      <div id="fb-pos" class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-red-700">Perlu ditingkatkan</p>
+      <div id="fb-neg" class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Poin bebas</p>
+      <div class="mt-2 flex flex-wrap gap-2">
+        <input id="fb-cl" type="text" maxlength="40" placeholder="Alasan (opsional)" class="min-w-0 flex-1 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+        <input id="fb-cn" type="number" min="-50" max="50" value="1" aria-label="Jumlah poin" class="w-24 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+        <button type="button" data-act="custom" class="rounded-full bg-[#1D1D1F] px-4 py-2 text-sm font-semibold text-white">Beri</button>
+      </div>
+      <div id="fb-hist" class="mt-5 hidden"></div>
+    </div>
+  </div>
+
+  <!-- Modal: pengaturan -->
+  <div id="m-set" role="dialog" aria-modal="true" aria-labelledby="set-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
+    <div class="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
+      <h2 id="set-title" class="text-xl font-bold">Pengaturan Kelas</h2>
+      <label for="set-class" class="mt-5 block text-sm font-semibold">Nama kelas</label>
+      <input id="set-class" type="text" maxlength="40" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+      <p class="mt-5 text-sm font-semibold">Cadangan data</p>
+      <p class="mt-1 text-xs text-[#6E6E73]">Data tersimpan di browser perangkat ini. Unduh cadangan agar aman, atau pindahkan ke perangkat lain.</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-act="export" class="rounded-full border border-[#E5E5EA] px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Unduh cadangan</button>
+        <button type="button" data-act="import" class="rounded-full border border-[#E5E5EA] px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Pulihkan dari file</button>
+        <input id="set-file" type="file" accept="application/json,.json" class="hidden" />
+      </div>
+      <p class="mt-5 text-sm font-semibold">Atur ulang</p>
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-act="reset-points" class="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">Reset semua poin</button>
+        <button type="button" data-act="del-all" class="rounded-full border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">Hapus semua murid</button>
+      </div>
+      <div class="mt-6"><button type="button" data-act="close" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Selesai</button></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite" class="pointer-events-none fixed left-1/2 top-20 z-[80] hidden -translate-x-1/2 rounded-full bg-[#1D1D1F] px-5 py-2.5 text-sm font-semibold text-white shadow-lg"></div>
+
+  <script>
+  (function () {
+    'use strict';
+    const KEY = 'leshub_classjourney_v1';
+    const $ = (s, r = document) => r.querySelector(s);
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    /* ---------- Avatar monster (18 pilihan) ---------- */
+    const AV_COLORS = [["#f58673","#7b5fe0","#f9a996"],["#7aa7ff","#ffb02e","#c7dbff"],["#6fd08c","#7b5fe0","#c4f0d0"],["#ffc857","#ff7a59","#ffe6a8"],["#c08cf0","#ffb02e","#e6d0fa"],["#5ed3d3","#f58673","#bff0f0"],["#ff8fb1","#7b5fe0","#ffd0df"],["#a0b4c8","#ff7a59","#dde6ee"],["#b9d94a","#7b5fe0","#e3f1a8"],["#f2a65a","#2f7d6b","#fbd3a5"],["#7fd1f7","#ff6b9a","#c9ecfc"],["#e9707a","#ffc857","#f8c0c4"]];
+    const AV_BG = ['#FFE9D6', '#DDEBFF', '#E4F6E8', '#FFF3CF', '#EEE4FF', '#D6F5F5'];
+    const AV_COUNT = 18;
+    function avatarSVG(i) {
+      const n = ((i % AV_COUNT) + AV_COUNT) % AV_COUNT, c = AV_COLORS[n % 12], k = Math.floor(n / 6) % 3;
+      const top = k === 0 ? `<path d="M16 22L8 8l16 9zM48 22l8-14-16 9z" fill="${c[1]}"/>`
+        : k === 1 ? `<circle cx="18" cy="14" r="7" fill="${c[1]}"/><circle cx="46" cy="14" r="7" fill="${c[1]}"/>`
+        : `<path d="M32 12V4" stroke="${c[1]}" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="4" r="3.5" fill="${c[1]}"/>`;
+      return `<svg viewBox="0 0 64 64" aria-hidden="true" class="h-full w-full">${top}<rect x="8" y="12" width="48" height="46" rx="22" fill="${c[0]}"/><ellipse cx="32" cy="48" rx="15" ry="9" fill="${c[2]}"/><circle cx="23" cy="31" r="7" fill="#fbf8e6"/><circle cx="41" cy="31" r="7" fill="#fbf8e6"/><circle cx="24.5" cy="32" r="3.6" fill="#4b3a66"/><circle cx="39.5" cy="32" r="3.6" fill="#4b3a66"/><circle cx="25.8" cy="30.6" r="1.1" fill="#fff"/><circle cx="40.8" cy="30.6" r="1.1" fill="#fff"/><circle cx="15" cy="41" r="4" fill="#fff" opacity=".28"/><circle cx="49" cy="41" r="4" fill="#fff" opacity=".28"/><path d="M26 42q6 6 12 0" stroke="#2b2350" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+    }
+
+    /* ---------- Tingkat perjalanan & keterampilan ---------- */
+    const RANKS = [{ min: 0, name: 'Pemula', emoji: '🌱' }, { min: 50, name: 'Bintang', emoji: '⭐' }, { min: 100, name: 'Juara', emoji: '🏅' }, { min: 200, name: 'Pahlawan', emoji: '🦸' }, { min: 500, name: 'Legenda', emoji: '👑' }];
+    function rankOf(p) { let r = RANKS[0], nx = null; RANKS.forEach((x, i) => { if (p >= x.min) { r = x; nx = RANKS[i + 1] || null; } }); return { r, nx }; }
+    const POS = [{ l: 'Membantu teman', p: 1, e: '🤝' }, { l: 'Jawaban hebat', p: 2, e: '💡' }, { l: 'Kerja sama', p: 1, e: '👥' }, { l: 'Fokus belajar', p: 1, e: '🎯' },
+      { l: 'Aktif bertanya', p: 1, e: '🙋' }, { l: 'Pantang menyerah', p: 2, e: '💪' }, { l: 'Sopan & santun', p: 1, e: '💛' }, { l: 'Tugas selesai', p: 2, e: '📘' }];
+    const NEG = [{ l: 'Kurang fokus', p: -1, e: '😶' }, { l: 'Berbicara saat belajar', p: -1, e: '🗣️' }, { l: 'Terlambat', p: -1, e: '⏰' }];
+
+    /* ---------- Data ---------- */
+    let db = { v: 1, className: 'Kelas Saya', students: [] };
+    let tab = 'class', selMode = false, sel = new Set(), editId = null, selAv = 0, bulk = false, targets = [], lastAward = null;
+    function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.students)) db = d; } catch (e) {} }
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
+    const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const get = id => db.students.find(s => s.id === id);
+    let toastT;
+    function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2400); }
+
+    /* ---------- Render ---------- */
+    function renderHead() {
+      $('#class-title').textContent = db.className || 'Kelas Saya';
+      const total = db.students.reduce((a, s) => a + s.points, 0);
+      $('#class-sub').textContent = db.students.length ? `${db.students.length} murid • total ${total} poin` : 'Belum ada murid';
+      $('#btn-select').textContent = selMode ? 'Batal memilih' : 'Pilih beberapa';
+      ['class', 'board'].forEach(t => { const b = $('#tab-' + t); b.className = 'rounded-full px-4 py-1.5 ' + (t === tab ? 'bg-[#1D1D1F] text-white' : 'text-[#55555A] hover:bg-[#F5F5F7]'); b.setAttribute('aria-selected', t === tab); });
+      const bar = $('#selbar'); bar.classList.toggle('hidden', !selMode); bar.classList.toggle('flex', selMode); $('#sel-count').textContent = sel.size;
+    }
+    function renderClass() {
+      const box = $('#view-class');
+      if (!db.students.length) {
+        box.innerHTML = `<div class="rounded-3xl border border-dashed border-[#C7C7CC] bg-white px-6 py-14 text-center">
+          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#EAF3FF] text-4xl">🧭</div>
+          <h2 class="mt-4 text-xl font-bold">Mulai perjalanan kelasmu</h2>
+          <p class="mx-auto mt-1 max-w-sm text-sm text-[#55555A]">Tambahkan nama murid dan pilih avatarnya, lalu beri poin untuk setiap pencapaian.</p>
+          <div class="mt-5 flex flex-wrap justify-center gap-2">
+            <button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid pertama</button>
+            <button type="button" data-act="add-bulk" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Tambah banyak sekaligus</button>
+          </div></div>`;
+        return;
+      }
+      box.innerHTML = `<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">` + db.students.map(s => {
+        const { r } = rankOf(s.points), on = selMode && sel.has(s.id);
+        return `<button type="button" data-act="card" data-id="${s.id}" class="relative rounded-3xl border bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${on ? 'border-[#0071E3] ring-4 ring-[#0071E3]/25' : 'border-[#E5E5EA]'}">
+          ${selMode ? `<span class="absolute left-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border-2 text-xs font-bold ${on ? 'border-[#0071E3] bg-[#0071E3] text-white' : 'border-[#D2D2D7] bg-white'}">${on ? '✓' : ''}</span>` : ''}
+          <div class="mx-auto h-24 w-24 rounded-full p-2" style="background:${AV_BG[s.avatar % 6]}">${avatarSVG(s.avatar)}</div>
+          <p class="mt-3 truncate text-base font-bold">${esc(s.name)}</p>
+          <p class="mt-0.5 text-xs text-[#55555A]">${r.emoji} ${r.name}</p>
+          <span class="mt-2 inline-block rounded-full bg-[#FFF3CF] px-3 py-1 text-sm font-extrabold text-[#B45309]">⭐ ${s.points}</span></button>`;
+      }).join('') + `</div>`;
+      if (lastAward) {
+        lastAward.ids.forEach(id => {
+          const el = box.querySelector(`[data-id="${id}"]`); if (!el) return;
+          const f = document.createElement('span'); f.className = 'float-pts'; f.style.color = lastAward.pts >= 0 ? '#16a34a' : '#dc2626';
+          f.textContent = (lastAward.pts > 0 ? '+' : '') + lastAward.pts; el.appendChild(f); el.classList.add('bump');
+        });
+        lastAward = null;
+      }
+    }
+    function renderBoard() {
+      const box = $('#view-board');
+      if (!db.students.length) { box.innerHTML = `<p class="rounded-3xl bg-white p-8 text-center text-sm text-[#55555A]">Belum ada murid. Tambahkan murid untuk melihat peringkat.</p>`; return; }
+      const list = [...db.students].sort((a, b) => b.points - a.points), max = Math.max(1, list[0].points), medals = ['🥇', '🥈', '🥉'];
+      box.innerHTML = `<ol class="space-y-2.5">` + list.map((s, i) => {
+        const { r } = rankOf(s.points);
+        return `<li class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3">
+          <span class="w-7 text-center text-lg font-bold">${medals[i] || (i + 1)}</span>
+          <span class="h-12 w-12 shrink-0 rounded-full p-1" style="background:${AV_BG[s.avatar % 6]}">${avatarSVG(s.avatar)}</span>
+          <span class="min-w-0 flex-1"><span class="flex items-baseline justify-between gap-2"><span class="truncate text-sm font-bold">${esc(s.name)}</span><span class="shrink-0 text-xs text-[#55555A]">${r.emoji} ${r.name}</span></span>
+            <span class="mt-1.5 block h-2 overflow-hidden rounded-full bg-[#F5F5F7]"><span class="block h-full rounded-full bg-[#0071E3]" style="width:${Math.round(s.points / max * 100)}%"></span></span></span>
+          <span class="w-14 text-right text-base font-extrabold text-[#B45309]">⭐ ${s.points}</span></li>`;
+      }).join('') + `</ol>`;
+    }
+    function render() {
+      renderHead();
+      $('#view-class').classList.toggle('hidden', tab !== 'class'); $('#view-board').classList.toggle('hidden', tab !== 'board');
+      if (tab === 'class') renderClass(); else renderBoard();
+    }
+
+    /* ---------- Modal ---------- */
+    const MODALS = ['#m-student', '#m-fb', '#m-set'];
+    function openM(sel) { const m = $(sel); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    function closeAll() { MODALS.forEach(s => { const m = $(s); m.classList.add('hidden'); m.classList.remove('flex'); }); document.body.style.overflow = ''; }
+
+    function drawAvs() {
+      $('#st-avs').innerHTML = Array.from({ length: AV_COUNT }, (_, i) => `<button type="button" data-act="av" data-i="${i}" aria-label="Avatar ${i + 1}" class="aspect-square rounded-2xl border p-1 transition ${i === selAv ? 'border-[#0071E3] bg-[#EAF3FF] ring-2 ring-[#0071E3]/40' : 'border-[#E5E5EA] bg-white hover:bg-[#F5F5F7]'}">${avatarSVG(i)}</button>`).join('');
+    }
+    function setBulk(on) {
+      bulk = on;
+      $('#st-single').classList.toggle('hidden', on); $('#st-bulkbox').classList.toggle('hidden', !on);
+      $('#st-bulk-toggle').textContent = on ? 'Tambah satu murid' : 'Tambah banyak sekaligus';
+      $('#st-err').classList.add('hidden');
+    }
+    function openStudent(id, bulkOn) {
+      const s = id ? get(id) : null; editId = s ? s.id : null;
+      selAv = s ? s.avatar : Math.floor(Math.random() * AV_COUNT);
+      $('#st-title').textContent = s ? 'Edit Murid' : 'Tambah Murid';
+      $('#st-name').value = s ? s.name : ''; $('#st-pts').value = s ? s.points : 0; $('#st-bulk').value = '';
+      $('#st-del').classList.toggle('hidden', !s); $('#st-bulk-toggle').classList.toggle('hidden', !!s);
+      setBulk(!!bulkOn && !s); drawAvs(); closeAll(); openM('#m-student');
+      setTimeout(() => (bulk ? $('#st-bulk') : $('#st-name')).focus(), 30);
+    }
+    function stErr(m) { const e = $('#st-err'); e.textContent = m; e.classList.remove('hidden'); }
+    function saveStudent() {
+      if (!editId && bulk) {
+        const names = $('#st-bulk').value.split('\n').map(x => x.trim().slice(0, 24)).filter(Boolean).slice(0, 60);
+        if (!names.length) return stErr('Tulis minimal satu nama.');
+        const start = Math.floor(Math.random() * AV_COUNT);
+        names.forEach((n, k) => db.students.push({ id: uid(), name: n, avatar: (start + k) % AV_COUNT, points: 0, log: [] }));
+        save(); closeAll(); render(); toast(`${names.length} murid ditambahkan`); return;
+      }
+      const name = $('#st-name').value.trim(); if (!name) return stErr('Nama tidak boleh kosong.');
+      const pts = Math.max(0, Math.min(99999, Math.round(Number($('#st-pts').value) || 0)));
+      let s = editId && get(editId);
+      if (s) { s.name = name; s.avatar = selAv; s.points = pts; }
+      else db.students.push({ id: uid(), name, avatar: selAv, points: pts, log: [] });
+      save(); closeAll(); render(); toast(s ? 'Profil diperbarui' : `${name} ditambahkan`);
+    }
+
+    function skillBtn(x, k, i) {
+      const pos = x.p > 0;
+      return `<button type="button" data-act="skill" data-k="${k}" data-i="${i}" class="flex flex-col items-center gap-1 rounded-2xl border p-3 text-center transition active:scale-95 ${pos ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100' : 'border-red-200 bg-red-50 hover:bg-red-100'}">
+        <span class="text-2xl">${x.e}</span><span class="text-xs font-semibold leading-tight">${x.l}</span><span class="text-sm font-extrabold ${pos ? 'text-emerald-700' : 'text-red-700'}">${pos ? '+' : ''}${x.p}</span></button>`;
+    }
+    function openFb(ids) {
+      if (!ids.length) { toast('Pilih atau tambahkan murid dulu'); return; }
+      targets = ids; const one = ids.length === 1 ? get(ids[0]) : null;
+      $('#fb-title').innerHTML = one
+        ? `<span class="h-14 w-14 shrink-0 rounded-full p-1.5" style="background:${AV_BG[one.avatar % 6]}">${avatarSVG(one.avatar)}</span><span class="min-w-0"><span class="block truncate text-lg font-extrabold">${esc(one.name)}</span><span class="text-sm text-[#55555A]">⭐ ${one.points} poin • <button type="button" data-act="edit" data-id="${one.id}" class="font-semibold text-[#0071E3] hover:underline">Edit profil</button></span></span>`
+        : `<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FFF3CF] text-2xl">⭐</span><span class="min-w-0"><span class="block text-lg font-extrabold">${ids.length === db.students.length ? 'Seluruh kelas' : ids.length + ' murid terpilih'}</span><span class="text-sm text-[#55555A]">Poin diberikan ke semua murid ini</span></span>`;
+      $('#fb-pos').innerHTML = POS.map((x, i) => skillBtn(x, 'pos', i)).join('');
+      $('#fb-neg').innerHTML = NEG.map((x, i) => skillBtn(x, 'neg', i)).join('');
+      const h = $('#fb-hist');
+      if (one && one.log && one.log.length) {
+        h.classList.remove('hidden');
+        h.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Riwayat terakhir</p><ul class="mt-2 space-y-1.5">` + one.log.slice(0, 6).map(l => `<li class="flex items-center justify-between rounded-xl bg-[#F5F5F7] px-3 py-1.5 text-xs"><span class="truncate">${esc(l.l)}</span><span class="ml-2 shrink-0 font-bold ${l.p >= 0 ? 'text-emerald-700' : 'text-red-700'}">${l.p > 0 ? '+' : ''}${l.p} • ${new Date(l.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</span></li>`).join('') + `</ul>`;
+      } else h.classList.add('hidden');
+      $('#fb-cl').value = ''; $('#fb-cn').value = 1; closeAll(); openM('#m-fb');
+    }
+    function give(label, pts) {
+      if (!pts) return;
+      targets.forEach(id => { const s = get(id); if (!s) return; s.points = Math.max(0, s.points + pts); (s.log = s.log || []).unshift({ t: Date.now(), l: label, p: pts }); s.log = s.log.slice(0, 30); });
+      lastAward = { ids: [...targets], pts }; save(); closeAll(); tab = 'class'; render();
+      toast(`${pts > 0 ? '+' : ''}${pts} poin • ${label}`);
+    }
+
+    /* ---------- Aksi ---------- */
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      const a = b.dataset.act;
+      if (a === 'add') openStudent(null, false);
+      else if (a === 'add-bulk') openStudent(null, true);
+      else if (a === 'edit') openStudent(b.dataset.id);
+      else if (a === 'close') closeAll();
+      else if (a === 'av') { selAv = +b.dataset.i; drawAvs(); }
+      else if (a === 'bulk-toggle') setBulk(!bulk);
+      else if (a === 'st-save') saveStudent();
+      else if (a === 'st-del') { const s = get(editId); if (s && confirm(`Hapus ${s.name}? Poinnya ikut terhapus.`)) { db.students = db.students.filter(x => x.id !== s.id); sel.delete(s.id); save(); closeAll(); render(); } }
+      else if (a === 'card') { const id = b.dataset.id; if (selMode) { sel.has(id) ? sel.delete(id) : sel.add(id); render(); } else openFb([id]); }
+      else if (a === 'select-toggle') { selMode = !selMode; sel.clear(); tab = 'class'; render(); }
+      else if (a === 'sel-all') { db.students.forEach(s => sel.add(s.id)); render(); }
+      else if (a === 'sel-award') openFb([...sel]);
+      else if (a === 'class-award') openFb(db.students.map(s => s.id));
+      else if (a === 'skill') { const x = (b.dataset.k === 'pos' ? POS : NEG)[+b.dataset.i]; give(x.l, x.p); }
+      else if (a === 'custom') { const n = Math.max(-50, Math.min(50, Math.round(Number($('#fb-cn').value) || 0))); give($('#fb-cl').value.trim() || 'Poin bebas', n); }
+      else if (a === 'tab') { tab = b.dataset.t; render(); }
+      else if (a === 'settings') { $('#set-class').value = db.className; closeAll(); openM('#m-set'); }
+      else if (a === 'export') {
+        const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), l = document.createElement('a');
+        l.href = URL.createObjectURL(blob); l.download = 'class-journey-' + new Date().toISOString().slice(0, 10) + '.json'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
+      }
+      else if (a === 'import') $('#set-file').click();
+      else if (a === 'reset-points') { if (confirm('Reset semua poin murid menjadi 0?')) { db.students.forEach(s => { s.points = 0; s.log = []; }); save(); closeAll(); render(); toast('Semua poin direset'); } }
+      else if (a === 'del-all') { if (confirm('Hapus semua murid? Tindakan ini tidak bisa dibatalkan.')) { db.students = []; sel.clear(); save(); closeAll(); render(); } }
+    });
+    $('#set-class').addEventListener('input', e => { db.className = e.target.value.slice(0, 40); save(); renderHead(); });
+    $('#set-file').addEventListener('change', e => {
+      const f = e.target.files[0]; if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        try {
+          const d = JSON.parse(rd.result);
+          if (!d || !Array.isArray(d.students) || d.students.some(s => typeof s.name !== 'string' || typeof s.points !== 'number')) throw new Error('format');
+          if (confirm(`Pulihkan ${d.students.length} murid dari file? Data saat ini akan diganti.`)) {
+            db = { v: 1, className: String(d.className || 'Kelas Saya').slice(0, 40), students: d.students.map(s => ({ id: s.id || uid(), name: s.name.slice(0, 24), avatar: Math.abs(Math.round(s.avatar || 0)) % AV_COUNT, points: Math.max(0, Math.round(s.points)), log: Array.isArray(s.log) ? s.log.slice(0, 30) : [] })) };
+            save(); closeAll(); render(); toast('Data dipulihkan');
+          }
+        } catch (err) { toast('File tidak valid'); }
+        e.target.value = '';
+      };
+      rd.readAsText(f);
+    });
+    $('#st-name').addEventListener('keydown', e => { if (e.key === 'Enter') saveStudent(); });
+    $('#fb-cn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fb-cl').nextElementSibling.nextElementSibling.click(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+
+    load(); render();
+  })();
+  </script>
+</body>
+</html>

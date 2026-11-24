@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LesHub — Guru les terbaik. Sesimpel itu.</title>
+  <meta name="description" content="Les Privat 1-on-1 Terkurasi di Indonesia. Pilih guru terkurasi, coba 1 sesi trial gratis, lalu mulai belajar." />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:site_name" content="LesHub" />
+  <meta property="og:title" content="LesHub — Guru les terbaik. Sesimpel itu." />
+  <meta property="og:description" content="Les privat 1-on-1 terkurasi. Pilih guru, coba 1 sesi trial gratis, lalu mulai belajar." />
+  <!-- Tambahkan setelah punya domain: <link rel="canonical" href="https://DOMAIN-ANDA/"> dan <meta property="og:image" content="https://DOMAIN-ANDA/og.jpg"> -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231D1D1F'/%3E%3Ctext x='16' y='23' font-size='20' font-weight='700' text-anchor='middle' fill='white' font-family='Arial'%3EL%3C/text%3E%3C/svg%3E" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"EducationalOrganization","name":"LesHub","description":"Les privat 1-on-1 terkurasi di Indonesia, online dan tatap muka.","telephone":"+6282214837804","areaServed":"ID","inLanguage":"id"}</script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            apple: {
+              bg: '#FFFFFF',
+              surface: '#F5F5F7',
+              ink: '#1D1D1F',
+              muted: '#6E6E73',
+              blue: '#0071E3',
+              blueHover: '#0077ED',
+              border: '#E5E5EA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography and rendering */
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1D1D1F;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Subtle studio dot-grid background locked behind z-10 content */
+    .studio-dot-grid {
+      background-image: radial-gradient(#D2D2D7 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Frosted glass navigation */
+    .frosted-nav {
+      background-color: rgba(255, 255, 255, 0.82);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    /* Clean modal fade transition */
+    .modal-backdrop {
+      background-color: rgba(29, 29, 31, 0.48);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Hide scrollbar for horizontal pill filters on small screens */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* ===== Keterbacaan untuk orang tua: teks lebih besar & kontras lebih kuat ===== */
+    html{-webkit-text-size-adjust:100%}
+    html body .text-\[\#6E6E73\]{color:#55555A}
+    html body .text-\[10px\]{font-size:11.5px}
+    html body .text-\[11px\]{font-size:12.5px}
+    html body .text-xs{font-size:13px;line-height:1.25rem}
+    html body .text-sm{font-size:15px;line-height:1.5rem}
+    .legal h4{margin-top:1.2rem;font-size:15px;font-weight:700;color:#1D1D1F}
+    .legal p,.legal li{margin-top:.4rem;font-size:14px;line-height:1.65;color:#3A3A3C}
+    .legal ul{list-style:disc;padding-left:1.15rem}
+  </style>
+</head>
+<body class="relative bg-white text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+
+  <!-- Locked Studio Dot-Grid Background Layer (Strictly behind content) -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 studio-dot-grid opacity-55"></div>
+
+  <!-- Main Content Wrapper (z-10 above background) -->
+  <div class="relative z-10 flex min-h-screen flex-col">
+
+    <!-- 1. STICKY FROSTED GLASS NAVBAR -->
+    <header class="sticky top-0 z-40 w-full border-b border-black/[0.06] frosted-nav">
+      <!-- Top 2px Apple Blue Scroll Progress Bar -->
+      <div class="h-[2px] w-full bg-transparent">
+        <div id="scroll-progress" class="h-full w-0 bg-[#0071E3] transition-[width] duration-75 ease-out"></div>
+      </div>
+
+      <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <!-- Left: Logo -->
+        <a href="#" class="flex items-center gap-2.5 focus:outline-none">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D1D1F] text-sm font-bold tracking-tight text-white">
+            L
+          </span>
+          <span class="text-lg font-bold tracking-tight text-[#1D1D1F]">LesHub</span>
+        </a>
+
+        <!-- Center: Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#6E6E73]">
+          <a href="#cara-kerja" class="transition-colors hover:text-[#1D1D1F]">Cara Kerja</a>
+          <a href="#pilih-guru" class="transition-colors hover:text-[#1D1D1F]">Pilih Guru</a>
+          <a href="#harga" class="transition-colors hover:text-[#1D1D1F]">Harga</a>
+          <a href="#kidslab" class="transition-colors hover:text-[#1D1D1F]">KidsLab</a>
+          <a href="#testimoni" class="transition-colors hover:text-[#1D1D1F]">Testimoni</a>
+          <a href="#faq" class="transition-colors hover:text-[#1D1D1F]">FAQ</a>
+        </nav>
+
+        <!-- Right: CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            onclick="openBookingModal({ packageId: 1 })"
+            class="rounded-full bg-[#0071E3] px-4 py-2 text-xs sm:text-sm font-medium text-white shadow-sm transition hover:bg-[#0077ED] active:scale-[0.98]"
+          >
+            Coba Trial Gratis
+          </button>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            class="inline-flex md:hidden h-9 w-9 items-center justify-center rounded-full border border-[#E5E5EA] bg-white text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+          >
+            <svg id="icon-menu" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+            <svg id="icon-close" class="hidden h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden border-t border-[#E5E5EA] bg-white/95 px-4 py-4 md:hidden">
+        <nav class="flex flex-col space-y-2 text-sm font-medium text-[#1D1D1F]">
+          <a href="#cara-kerja" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">Cara Kerja</a>
+          <a href="#pilih-guru" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">Pilih Guru</a>
+          <a href="#harga" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">Harga</a>
+          <a href="#kidslab" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">KidsLab</a>
+          <a href="#testimoni" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">Testimoni</a>
+          <a href="#faq" class="mobile-nav-link rounded-xl px-3 py-2.5 hover:bg-[#F5F5F7]">FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section class="pt-12 pb-16 sm:pt-16 sm:pb-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <!-- Hero Typography Block -->
+          <div class="mx-auto max-w-3xl text-center">
+            <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-[#1D1D1F]">
+              <span class="h-2 w-2 rounded-full bg-[#0071E3]"></span>
+              Les Privat 1-on-1 Terkurasi
+            </div>
+
+            <h1 class="text-4xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-5xl lg:text-6xl lg:leading-[1.08]">
+              Guru les terbaik.<br class="hidden sm:inline" /> Sesimpel itu.
+            </h1>
+
+            <p class="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[#6E6E73] sm:text-lg">
+              Pilih guru terkurasi, coba 1 sesi trial gratis, lalu mulai belajar.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-5">
+              <button
+                type="button"
+                onclick="openBookingModal({ packageId: 1 })"
+                class="w-full sm:w-auto rounded-full bg-[#0071E3] px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-sm transition hover:bg-[#0077ED] active:scale-[0.98]"
+              >
+                Coba 1 Sesi Trial Gratis
+              </button>
+              <a
+                href="#harga"
+                class="inline-flex items-center gap-1 rounded-full px-4 py-2.5 text-sm sm:text-base font-medium text-[#0071E3] transition hover:underline"
+              >
+                Lihat Paket <span aria-hidden="true">&gt;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Mobile / Tablet Stacked Trust Pills (Visible below lg) -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-2.5 lg:hidden">
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] shadow-sm">
+              <svg class="h-3.5 w-3.5 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              100% Guru Terverifikasi
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] shadow-sm">
+              <svg class="h-3.5 w-3.5 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Harga Transparan All-In
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 text-xs font-medium text-[#1D1D1F] shadow-sm">
+              <svg class="h-3.5 w-3.5 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+              Garansi Ganti Guru Gratis
+            </span>
+          </div>
+
+          <!-- Centered iPhone Mockup Stage + Safe Desktop Side Trust Badges -->
+          <div class="relative mx-auto mt-10 sm:mt-12 flex max-w-5xl items-center justify-center">
+
+            <!-- Left Desktop Trust Badges (Strictly lg:flex, safely outside centered 380px mockup) -->
+            <div class="hidden lg:flex flex-col items-end gap-5 pr-10 w-64">
+              <div class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white/95 px-4 py-3 shadow-sm">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-semibold text-[#1D1D1F]">100% Guru Terverifikasi</p>
+                  <p class="text-[11px] text-[#6E6E73]">Seleksi mikro-teaching ketat</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white/95 px-4 py-3 shadow-sm">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-semibold text-[#1D1D1F]">Harga Transparan All-In</p>
+                  <p class="text-[11px] text-[#6E6E73]">Tanpa biaya admin tersembunyi</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Centered iPhone Frame (max-w-[380px]) -->
+            <div class="w-full max-w-[380px] rounded-[46px] border-[8px] border-[#1D1D1F] bg-white p-4 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.14)]">
+              <!-- Dynamic Island -->
+              <div class="mx-auto mb-4 flex h-6 w-28 items-center justify-between rounded-full bg-[#1D1D1F] px-3">
+                <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+                <span class="h-2 w-2 rounded-full bg-[#2C2C2E]"></span>
+              </div>
+
+              <!-- App Header inside iPhone -->
+              <div class="flex items-center justify-between px-1">
+                <div>
+                  <p class="text-[11px] font-medium text-[#6E6E73]">Sesi Privat 1-on-1</p>
+                  <p class="text-sm font-bold text-[#1D1D1F]">Pilih Mata Pelajaran</p>
+                </div>
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] font-semibold text-[#1D1D1F]">
+                  Live Preview
+                </span>
+              </div>
+
+              <!-- Interactive Subject Tabs -->
+              <div class="mt-3 grid grid-cols-3 gap-1.5 rounded-2xl bg-[#F5F5F7] p-1" role="tablist">
+                <button
+                  type="button"
+                  data-hero-tab="english"
+                  class="hero-tab-btn rounded-xl bg-white py-2 text-xs font-semibold text-[#1D1D1F] shadow-sm transition"
+                >
+                  B. Inggris
+                </button>
+                <button
+                  type="button"
+                  data-hero-tab="math"
+                  class="hero-tab-btn rounded-xl py-2 text-xs font-medium text-[#6E6E73] transition hover:text-[#1D1D1F]"
+                >
+                  Matematika
+                </button>
+                <button
+                  type="button"
+                  data-hero-tab="calistung"
+                  class="hero-tab-btn rounded-xl py-2 text-xs font-medium text-[#6E6E73] transition hover:text-[#1D1D1F]"
+                >
+                  Calistung
+                </button>
+              </div>
+
+              <!-- Dynamic Live 1-on-1 Preview Card -->
+              <div id="hero-preview-card" class="mt-3.5 rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-4 transition-all">
+                <!-- Populated by JS on load & tab click -->
+              </div>
+
+              <!-- Bottom CTA Card inside iPhone -->
+              <div class="mt-3.5 rounded-3xl bg-[#1D1D1F] p-4 text-white">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="text-xs font-semibold text-white">1 Sesi Trial • Gratis</p>
+                    <p class="mt-0.5 text-[11px] text-white/70">Tanpa biaya komitmen</p>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="openBookingModal({ packageId: 1 })"
+                    class="shrink-0 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0077ED]"
+                  >
+                    Coba Gratis
+                  </button>
+                </div>
+              </div>
+
+              <!-- iPhone Home Indicator -->
+              <div class="mx-auto mt-4 h-1 w-28 rounded-full bg-[#1D1D1F]/20"></div>
+            </div>
+
+            <!-- Right Desktop Trust Badge (Strictly lg:flex, safely outside centered 380px mockup) -->
+            <div class="hidden lg:flex flex-col items-start gap-5 pl-10 w-64">
+              <div class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white/95 px-4 py-3 shadow-sm">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0071E3]/10 text-[#0071E3]">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-semibold text-[#1D1D1F]">Garansi Ganti Guru Gratis</p>
+                  <p class="text-[11px] text-[#6E6E73]">Cocokkan ulang kapan saja</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white/95 px-4 py-3 shadow-sm">
+                <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div class="text-left">
+                  <p class="text-xs font-semibold text-[#1D1D1F]">Jadwal Fleksibel</p>
+                  <p class="text-[11px] text-[#6E6E73]">Online Zoom atau Tatap Muka</p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. "3 LANGKAH MUDAH" BENTO GRID (#cara-kerja) -->
+      <section id="cara-kerja" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-white py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Cara Kerja</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">
+              3 Langkah Mudah
+            </h2>
+            <p class="mt-3 text-base text-[#6E6E73]">
+              Proses pemesanan guru privat yang dirancang ringkas, transparan, dan nyaman bagi orang tua.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <!-- Step 1 -->
+            <div class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">
+                  1
+                </div>
+                <h3 class="mt-6 text-xl font-bold text-[#1D1D1F]">1. Pilih Guru</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
+                  Lihat profil, kredensial, dan gaya mengajarnya.
+                </p>
+              </div>
+              <div class="mt-8 border-t border-black/[0.06] pt-4 text-xs font-medium text-[#6E6E73]">
+                Kurasi ketat • Profil terverifikasi
+              </div>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0071E3] text-base font-bold text-white shadow-sm">
+                  2
+                </div>
+                <h3 class="mt-6 text-xl font-bold text-[#1D1D1F]">2. Coba Trial Gratis</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
+                  Kenalan 30 menit tanpa biaya komitmen.
+                </p>
+              </div>
+              <div class="mt-8 border-t border-black/[0.06] pt-4 text-xs font-medium text-[#0071E3]">
+                Rp 0 • Evaluasi kebutuhan belajar anak
+              </div>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">
+                  3
+                </div>
+                <h3 class="mt-6 text-xl font-bold text-[#1D1D1F]">3. Mulai Belajar</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-[#6E6E73]">
+                  Jadwal fleksibel via Zoom atau tatap muka.
+                </p>
+              </div>
+              <div class="mt-8 border-t border-black/[0.06] pt-4 text-xs font-medium text-[#6E6E73]">
+                Sesi 1-on-1 personal • Laporan berkala
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+            <!-- SELEKSI GURU -->
+      <section id="seleksi" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-white py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Standar Kualitas</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">Bagaimana Kami Menyeleksi Guru</h2>
+            <p class="mt-3 text-base text-[#6E6E73]">Hanya guru yang melewati seluruh tahap ini yang tampil di katalog LesHub.</p>
+          </div>
+          <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">1</div>
+              <h3 class="mt-5 text-lg font-bold text-[#1D1D1F]">Seleksi Kompetensi Materi</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#6E6E73]">Guru diuji penguasaan materi sesuai mata pelajaran dan jenjang yang diajarkan.</p>
+            </div>
+            <div class="rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">2</div>
+              <h3 class="mt-5 text-lg font-bold text-[#1D1D1F]">Penilaian Komunikasi Anak</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#6E6E73]">Kami menilai kesabaran, cara menjelaskan, dan kemampuan membangun suasana belajar yang nyaman.</p>
+            </div>
+            <div class="rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">3</div>
+              <h3 class="mt-5 text-lg font-bold text-[#1D1D1F]">Simulasi Mengajar</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#6E6E73]">Calon guru mempraktikkan mikro-teaching agar gaya mengajarnya bisa kami nilai langsung.</p>
+            </div>
+            <div class="rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-6">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl bg-white text-base font-bold text-[#1D1D1F] shadow-sm">4</div>
+              <h3 class="mt-5 text-lg font-bold text-[#1D1D1F]">Verifikasi Profil & Kredensial</h3>
+              <p class="mt-2 text-sm leading-relaxed text-[#6E6E73]">Latar belakang pendidikan dan pengalaman diperiksa sebelum profil ditampilkan.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. "PILIH GURU" CATALOG (#pilih-guru) -->
+      <section id="pilih-guru" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-[#F5F5F7]/60 py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col items-center text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Tutor Pilihan</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">
+              Pilih Guru Terkurasi
+            </h2>
+            <p class="mt-3 max-w-xl text-base text-[#6E6E73]">
+              Setiap pengajar telah melewati seleksi kompetensi materi, komunikasi anak, dan simulasi mengajar.
+            </p>
+
+            <!-- Pill Filter Tabs -->
+            <div id="teacher-filters" class="mt-8 flex w-full max-w-full items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+              <button
+                type="button"
+                data-filter="Semua"
+                class="filter-btn shrink-0 rounded-full bg-[#1D1D1F] px-5 py-2 text-sm font-medium text-white transition"
+              >
+                Semua
+              </button>
+              <button
+                type="button"
+                data-filter="Bahasa Inggris"
+                class="filter-btn shrink-0 rounded-full border border-[#E5E5EA] bg-white px-5 py-2 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+              >
+                Bahasa Inggris
+              </button>
+              <button
+                type="button"
+                data-filter="Matematika"
+                class="filter-btn shrink-0 rounded-full border border-[#E5E5EA] bg-white px-5 py-2 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+              >
+                Matematika
+              </button>
+              <button
+                type="button"
+                data-filter="Calistung"
+                class="filter-btn shrink-0 rounded-full border border-[#E5E5EA] bg-white px-5 py-2 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+              >
+                Calistung
+              </button>
+            </div>
+          </div>
+
+          <!-- Teacher Cards Grid (Rendered cleanly via JS) -->
+          <div id="teacher-grid" class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Teacher cards injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. "HARGA TRANSPARAN" SECTION (#harga) -->
+      <section id="harga" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-white py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Biaya Jelas & All-In</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">
+              Harga Transparan
+            </h2>
+            <p class="mt-3 text-base text-[#6E6E73]">
+              Mulai dari sesi trial gratis tanpa risiko, lanjutkan dengan paket belajar fleksibel sesuai kebutuhan anak.
+            </p>
+          </div>
+
+          <!-- Highlighted Horizontal Trial Banner Card -->
+          <div class="mx-auto mt-10 max-w-4xl rounded-3xl border border-[#0071E3]/25 bg-[#F5F5F7] p-6 sm:p-8">
+            <div class="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
+              <div>
+                <div class="inline-flex items-center gap-2 rounded-full bg-[#0071E3]/10 px-3 py-1 text-xs font-semibold text-[#0071E3]">
+                  Langkah Awal Terbaik
+                </div>
+                <h3 class="mt-2.5 text-xl sm:text-2xl font-bold text-[#1D1D1F]">
+                  1 Sesi Trial — Gratis
+                </h3>
+                <p class="mt-1 text-sm text-[#6E6E73]">
+                  30 menit evaluasi &amp; kenalan dengan guru • Tanpa biaya komitmen
+                </p>
+              </div>
+              <button
+                type="button"
+                onclick="openBookingModal({ packageId: 1 })"
+                class="w-full sm:w-auto shrink-0 rounded-full bg-[#0071E3] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ED] active:scale-[0.98]"
+              >
+                Coba Trial Gratis
+              </button>
+            </div>
+          </div>
+
+          <!-- 2 Side-by-Side Comparison Cards -->
+          <div class="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-6 md:grid-cols-2">
+            <!-- Card 1: Paket Fokus (4 Sesi) -->
+            <div class="flex flex-col justify-between rounded-3xl border border-[#E5E5EA] bg-white p-7 sm:p-8 shadow-sm">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-[#6E6E73]">Reguler</span>
+                </div>
+                <h3 class="mt-2 text-2xl font-bold text-[#1D1D1F]">Paket Fokus (4 Sesi)</h3>
+                <div class="mt-4 flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1D1D1F]">Rp 320.000</span>
+                  <span class="text-sm font-medium text-[#6E6E73]">/ paket</span>
+                </div>
+                <p class="mt-2 text-xs font-medium text-[#6E6E73]">
+                  Rp 80.000 per sesi • Sudah termasuk biaya layanan
+                </p>
+
+                <ul class="mt-6 space-y-3 border-t border-[#E5E5EA] pt-6 text-sm text-[#1D1D1F]">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Cocok untuk evaluasi awal</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Jadwal 1x seminggu fleksibel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Garansi ganti guru gratis</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="openBookingModal({ packageId: 4 })"
+                class="mt-8 w-full rounded-full border border-[#1D1D1F] bg-white py-3 text-sm font-semibold text-[#1D1D1F] transition hover:bg-[#1D1D1F] hover:text-white active:scale-[0.98]"
+              >
+                Pilih Paket Fokus
+              </button>
+            </div>
+
+            <!-- Card 2: Paket Intensif (8 Sesi) - Highlighted -->
+            <div class="flex flex-col justify-between rounded-3xl bg-white p-7 sm:p-8 ring-2 ring-[#0071E3] shadow-md">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-semibold text-[#0071E3]">Rekomendasi</span>
+                  <span class="rounded-full bg-[#0071E3] px-3 py-1 text-xs font-semibold text-white">
+                    Paling Diminati
+                  </span>
+                </div>
+                <h3 class="mt-2 text-2xl font-bold text-[#1D1D1F]">Paket Intensif (8 Sesi)</h3>
+                <div class="mt-4 flex items-baseline gap-1.5">
+                  <span class="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#1D1D1F]">Rp 600.000</span>
+                  <span class="text-sm font-medium text-[#6E6E73]">/ paket</span>
+                </div>
+                <p class="mt-2 text-xs font-medium text-[#0071E3]">
+                  Rp 75.000 per sesi • Hemat Rp 40.000 dibanding 2x Paket Fokus (Rp 640.000)
+                </p>
+
+                <ul class="mt-6 space-y-3 border-t border-[#E5E5EA] pt-6 text-sm text-[#1D1D1F]">
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Progres belajar lebih cepat</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Jadwal 2x seminggu fleksibel</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <svg class="mt-0.5 h-4 w-4 shrink-0 text-[#0071E3]" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" /></svg>
+                    <span>Laporan perkembangan bulanan</span>
+                  </li>
+                </ul>
+              </div>
+
+              <button
+                type="button"
+                onclick="openBookingModal({ packageId: 8 })"
+                class="mt-8 w-full rounded-full bg-[#0071E3] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ED] active:scale-[0.98]"
+              >
+                Pilih Paket Intensif
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. "CERITA ORANG TUA" TESTIMONIALS (#testimoni) -->
+      <!-- KIDSLAB (teaser): halaman lengkap ada di kidslab.html dan class-journey.html -->
+      <section id="kidslab" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-white py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col items-center text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">KidsLab</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">Belajar Sambil Bermain</h2>
+            <p class="mt-3 max-w-xl text-base text-[#6E6E73]">Mini game edukatif dan alat pencatat perjalanan belajar anak, dibuat khusus oleh LesHub.</p>
+          </div>
+          <div class="mt-10 grid gap-6 md:grid-cols-2">
+            <a href="kidslab.html" class="group flex flex-col overflow-hidden rounded-3xl border border-[#E5E5EA] bg-white transition hover:shadow-lg">
+              <div class="flex h-36 items-center justify-center bg-gradient-to-br from-[#FFE9D6] to-[#FFC9A0] text-6xl">🥕</div>
+              <div class="p-6">
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#6E6E73]">Mini game</span>
+                <h3 class="mt-2 text-xl font-bold text-[#1D1D1F]">KidsLab</h3>
+                <p class="mt-1 text-sm text-[#6E6E73]">Game seru untuk belajar bahasa Inggris, matematika, dan logika. Mulai dari Feed Cimol, si monster pemakan sayur.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0071E3] group-hover:underline">Buka KidsLab &rarr;</span>
+              </div>
+            </a>
+            <a href="class-journey.html" class="group flex flex-col overflow-hidden rounded-3xl border border-[#E5E5EA] bg-white transition hover:shadow-lg">
+              <div class="flex h-36 items-center justify-center bg-gradient-to-br from-[#DDEBFF] to-[#B9D6FF] text-6xl">🧭</div>
+              <div class="p-6">
+                <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#6E6E73]">Catatan belajar</span>
+                <h3 class="mt-2 text-xl font-bold text-[#1D1D1F]">Class Journey</h3>
+                <p class="mt-1 text-sm text-[#6E6E73]">Tambahkan nama murid, pilih avatar, lalu beri poin untuk setiap pencapaian. Cocok untuk guru dan orang tua.</p>
+                <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#0071E3] group-hover:underline">Buka Class Journey &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimoni" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-white py-16 sm:py-24">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="mx-auto max-w-2xl text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Pengalaman Nyata</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">
+              Cerita Orang Tua
+            </h2>
+            <p class="mt-3 text-base text-[#6E6E73]">
+              Kepercayaan keluarga Indonesia yang telah memulai sesi belajar bersama tutor pilihan LesHub.
+            </p>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <!-- Testimonial 1 -->
+            <article class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="Rating 5 dari 5 bintang">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[#1D1D1F]">
+                  “Suka banget karena bisa coba trial gratis 30 menit dulu sebelum bayar paket. Mr Hilman sabar banget ngajarin anak saya speaking, sekarang lebih percaya diri di sekolah.”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-black/[0.06] pt-4">
+                <p class="text-sm font-bold text-[#1D1D1F]">Ibu Maya Pratiwi</p>
+                <p class="text-xs text-[#6E6E73]">Orang Tua Siswa Kelas 4 SD • Jakarta Selatan</p>
+              </div>
+            </article>
+
+            <!-- Testimonial 2 -->
+            <article class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="Rating 5 dari 5 bintang">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[#1D1D1F]">
+                  “Dulu anak saya paling menghindar kalau ada PR Matematika. Sama Kak Dadang dijelasin pakai logika sederhana, nilai ulangan hariannya langsung naik signifikan.”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-black/[0.06] pt-4">
+                <p class="text-sm font-bold text-[#1D1D1F]">Bapak Hendra Wijaya</p>
+                <p class="text-xs text-[#6E6E73]">Orang Tua Siswa Kelas 7 SMP • Tangerang</p>
+              </div>
+            </article>
+
+            <!-- Testimonial 3 -->
+            <article class="flex flex-col justify-between rounded-3xl bg-[#F5F5F7] p-7 sm:p-8">
+              <div>
+                <div class="flex items-center gap-1 text-amber-500 text-sm" aria-label="Rating 5 dari 5 bintang">
+                  <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                </div>
+                <p class="mt-4 text-sm leading-relaxed text-[#1D1D1F]">
+                  “Harganya jelas dari awal tanpa biaya admin aneh-aneh. Kak Nabilah telaten melatih anak saya membaca tanpa bikin anak tertekan. Sangat direkomendasikan!”
+                </p>
+              </div>
+              <div class="mt-6 border-t border-black/[0.06] pt-4">
+                <p class="text-sm font-bold text-[#1D1D1F]">Ibu Sarah Larasati</p>
+                <p class="text-xs text-[#6E6E73]">Orang Tua Siswa TK B • Bandung</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. "PERTANYAAN UMUM" FAQ ACCORDION (#faq) -->
+      <section id="faq" class="scroll-mt-20 border-t border-[#E5E5EA]/70 bg-[#F5F5F7]/60 py-16 sm:py-24">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+          <div class="text-center">
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Bantuan &amp; Informasi</p>
+            <h2 class="mt-2 text-3xl font-bold tracking-tight text-[#1D1D1F] sm:text-4xl">
+              Pertanyaan Umum
+            </h2>
+            <p class="mt-3 text-base text-[#6E6E73]">
+              Jawaban singkat untuk hal-hal yang paling sering ditanyakan orang tua sebelum mendaftar.
+            </p>
+          </div>
+
+          <div id="faq-list" class="mt-10 space-y-3">
+            <!-- FAQ Item 1 -->
+            <div class="faq-item overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="text-sm sm:text-base font-semibold text-[#1D1D1F]">Bagaimana aturan reschedule jika anak berhalangan hadir?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#6E6E73] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm leading-relaxed text-[#6E6E73]">
+                Orang tua dapat mengajukan perubahan jadwal (reschedule) secara gratis maksimal 4 jam sebelum sesi dimulai melalui admin WhatsApp atau langsung koordinasi dengan guru, sehingga kuota sesi tidak hangus.
+              </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="text-sm sm:text-base font-semibold text-[#1D1D1F]">Platform apa yang digunakan untuk kelas online?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#6E6E73] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm leading-relaxed text-[#6E6E73]">
+                Kelas online dilaksanakan secara interaktif 1-on-1 melalui Zoom atau Google Meet menggunakan fitur screen sharing dan papan tulis digital. Tautan ruang kelas dikirimkan sebelum sesi dimulai.
+              </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="text-sm sm:text-base font-semibold text-[#1D1D1F]">Bagaimana mekanisme garansi ganti guru gratis?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#6E6E73] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm leading-relaxed text-[#6E6E73]">
+                Jika gaya mengajar guru dirasa kurang cocok dengan karakter belajar anak, Anda cukup menghubungi tim LesHub kapan saja. Kami akan mencarikan pengganti yang lebih sesuai tanpa biaya tambahan dan sisa sesi tetap utuh.
+              </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="text-sm sm:text-base font-semibold text-[#1D1D1F]">Apa saja yang dilakukan saat 1 Sesi Trial Gratis?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#6E6E73] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm leading-relaxed text-[#6E6E73]">
+                Sesi Trial berdurasi 30 menit berisi perkenalan guru dengan anak, simulasi belajar singkat, serta pemetaan kebutuhan dan target belajar anak. Sepenuhnya gratis dan tanpa kewajiban membeli paket setelahnya.
+              </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item overflow-hidden rounded-2xl border border-[#E5E5EA] bg-white">
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-6 py-5 text-left" aria-expanded="false">
+                <span class="text-sm sm:text-base font-semibold text-[#1D1D1F]">Apa perbedaan Paket Fokus (Rp 320.000) dan Paket Intensif (Rp 600.000)?</span>
+                <svg class="faq-chevron h-5 w-5 shrink-0 text-[#6E6E73] transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </button>
+              <div class="faq-content hidden px-6 pb-5 text-sm leading-relaxed text-[#6E6E73]">
+                Paket Fokus berisi 4 sesi (Rp 80.000/sesi) yang ideal untuk evaluasi awal dengan jadwal 1x seminggu. Paket Intensif berisi 8 sesi (Rp 75.000/sesi) sehingga Anda hemat Rp 40.000 dibanding mengambil 2x Paket Fokus (Rp 640.000), sekaligus mendapatkan laporan perkembangan bulanan.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 8. MINIMALIST APPLE-STYLE FOOTER -->
+    <footer class="border-t border-[#E5E5EA] bg-[#F5F5F7] py-12">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 md:grid-cols-3">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D1D1F] text-sm font-bold text-white">L</span>
+              <span class="text-lg font-bold tracking-tight text-[#1D1D1F]">LesHub</span>
+            </div>
+            <p class="mt-4 max-w-xs text-sm leading-relaxed text-[#6E6E73]">Les privat 1-on-1 terkurasi untuk anak Indonesia. Pilih guru, coba trial gratis, lalu mulai belajar.</p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-[#1D1D1F]">Hubungi Kami</h4>
+            <ul id="footer-contact" class="mt-4 space-y-3 text-sm text-[#6E6E73]"></ul>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-[#1D1D1F]">Informasi</h4>
+            <ul class="mt-4 space-y-2.5 text-sm text-[#6E6E73]">
+              <li><a href="#cara-kerja" class="hover:text-[#1D1D1F]">Cara Kerja</a></li>
+              <li><a href="#harga" class="hover:text-[#1D1D1F]">Harga</a></li>
+              <li><a href="kidslab.html" class="hover:text-[#1D1D1F]">KidsLab</a></li>
+              <li><a href="class-journey.html" class="hover:text-[#1D1D1F]">Class Journey</a></li>
+              <li><a href="#faq" class="hover:text-[#1D1D1F]">Pertanyaan Umum</a></li>
+              <li><button type="button" data-legal="privacy" class="hover:text-[#1D1D1F]">Kebijakan Privasi</button></li>
+              <li><button type="button" data-legal="terms" class="hover:text-[#1D1D1F]">Syarat &amp; Ketentuan</button></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-10 border-t border-black/[0.06] pt-6 text-xs text-[#6E6E73]">
+          <p>&copy; 2026 LesHub Indonesia. Seluruh hak cipta dilindungi.</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- 9. INTERACTIVE 1-SCREEN BOOKING MODAL (#booking-modal) -->
+  <div
+    id="booking-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop"
+  >
+    <div class="relative w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-3xl bg-white p-6 sm:p-7 shadow-2xl border border-[#E5E5EA]">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between border-b border-[#E5E5EA] pb-4">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">Reservasi Sesi</p>
+          <h3 id="modal-title" class="text-lg sm:text-xl font-bold text-[#1D1D1F]">Jadwalkan Les Privat</h3>
+        </div>
+        <button
+          type="button"
+          id="close-modal-btn"
+          aria-label="Tutup modal"
+          class="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition hover:bg-[#E5E5EA]"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Validation Alert Box (Replaces browser alert()) -->
+      <div id="modal-error-box" class="mt-4 hidden rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700">
+        Mohon lengkapi Nama Orang Tua, Jenjang Kelas Anak, dan Nomor WhatsApp terlebih dahulu.
+      </div>
+
+      <!-- STEP 1: BOOKING FORM VIEW -->
+      <div id="booking-form-view" class="mt-5 space-y-5">
+        <!-- Teacher Selector + Avatar Preview -->
+        <div>
+          <label for="modal-teacher-select" class="block text-xs font-semibold text-[#1D1D1F] mb-2">
+            Pilih Guru
+          </label>
+          <div class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-[#F5F5F7] p-2.5">
+            <div id="modal-teacher-avatar" class="h-11 w-11 shrink-0 overflow-hidden rounded-xl bg-white"></div>
+            <select
+              id="modal-teacher-select"
+              class="w-full bg-transparent pr-2 text-sm font-semibold text-[#1D1D1F] focus:outline-none"
+            >
+              <!-- Options populated by JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- 3 Package Selector Pills -->
+        <div>
+          <span class="block text-xs font-semibold text-[#1D1D1F] mb-2">Pilih Paket Belajar</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              data-pkg="1"
+              class="pkg-pill flex flex-col items-start rounded-2xl border border-[#E5E5EA] bg-white p-3 text-left transition"
+            >
+              <span class="text-xs font-bold text-[#1D1D1F]">1 Sesi Trial</span>
+              <span class="mt-0.5 text-xs font-semibold text-[#0071E3]">Gratis</span>
+              <span class="mt-1 text-[10px] text-[#6E6E73]">Tanpa Risiko</span>
+            </button>
+
+            <button
+              type="button"
+              data-pkg="4"
+              class="pkg-pill flex flex-col items-start rounded-2xl border border-[#E5E5EA] bg-white p-3 text-left transition"
+            >
+              <span class="text-xs font-bold text-[#1D1D1F]">4 Sesi</span>
+              <span class="mt-0.5 text-xs font-semibold text-[#1D1D1F]">Rp 320.000</span>
+              <span class="mt-1 text-[10px] text-[#6E6E73]">Fokus</span>
+            </button>
+
+            <button
+              type="button"
+              data-pkg="8"
+              class="pkg-pill flex flex-col items-start rounded-2xl border border-[#E5E5EA] bg-white p-3 text-left transition"
+            >
+              <span class="text-xs font-bold text-[#1D1D1F]">8 Sesi</span>
+              <span class="mt-0.5 text-xs font-semibold text-[#1D1D1F]">Rp 600.000</span>
+              <span class="mt-1 text-[10px] text-emerald-600 font-medium">Hemat Rp 40rb</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Learning Mode Toggle Pills -->
+        <div>
+          <span class="block text-xs font-semibold text-[#1D1D1F] mb-2">Metode Belajar</span>
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              data-mode="Online (Zoom / Meet)"
+              class="mode-pill rounded-full border border-[#0071E3] bg-[#0071E3]/10 py-2.5 px-3 text-xs font-semibold text-[#0071E3] transition"
+            >
+              Online (Zoom / Meet)
+            </button>
+            <button
+              type="button"
+              data-mode="Tatap Muka"
+              class="mode-pill rounded-full border border-[#E5E5EA] bg-white py-2.5 px-3 text-xs font-medium text-[#1D1D1F] transition"
+            >
+              Tatap Muka
+            </button>
+          </div>
+        </div>
+
+        <!-- Time Preference Pills -->
+        <div>
+          <span class="block text-xs font-semibold text-[#1D1D1F] mb-2">Preferensi Waktu</span>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              type="button"
+              data-time="Sore (15.00–17.30)"
+              class="time-pill rounded-full border border-[#0071E3] bg-[#0071E3]/10 py-2 px-2 text-[11px] font-semibold text-[#0071E3] transition"
+            >
+              Sore (15.00–17.30)
+            </button>
+            <button
+              type="button"
+              data-time="Malam (18.30–20.30)"
+              class="time-pill rounded-full border border-[#E5E5EA] bg-white py-2 px-2 text-[11px] font-medium text-[#1D1D1F] transition"
+            >
+              Malam (18.30–20.30)
+            </button>
+            <button
+              type="button"
+              data-time="Akhir Pekan"
+              class="time-pill rounded-full border border-[#E5E5EA] bg-white py-2 px-2 text-[11px] font-medium text-[#1D1D1F] transition"
+            >
+              Akhir Pekan
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Clean Inputs -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="input-parent-name" class="block text-xs font-semibold text-[#1D1D1F] mb-1">
+              Nama Orang Tua
+            </label>
+            <input
+              id="input-parent-name"
+              type="text"
+              placeholder="Contoh: Ibu Nabilah"
+              class="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F] placeholder-[#6E6E73] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label for="input-grade" class="block text-xs font-semibold text-[#1D1D1F] mb-1">
+              Jenjang Kelas Anak
+            </label>
+            <select
+              id="input-grade"
+              class="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+            >
+              <option value="SD">SD</option>
+              <option value="SMP">SMP</option>
+              <option value="SMA">SMA</option>
+              <option value="Umum / Anak Usia Dini">Umum / Anak Usia Dini</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="input-whatsapp" class="block text-xs font-semibold text-[#1D1D1F] mb-1">
+              Nomor WhatsApp
+            </label>
+            <input
+              id="input-whatsapp"
+              type="tel"
+              placeholder="Contoh: 081234567890"
+              class="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F] placeholder-[#6E6E73] focus:border-[#0071E3] focus:bg-white focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Data anak (opsional) -->
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="input-child-name" class="block text-xs font-semibold text-[#1D1D1F] mb-1">Nama Anak <span class="font-normal text-[#6E6E73]">(opsional)</span></label>
+            <input id="input-child-name" type="text" placeholder="Contoh: Aisyah" class="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F] placeholder-[#6E6E73] focus:border-[#0071E3] focus:bg-white focus:outline-none" />
+          </div>
+          <div>
+            <label for="input-goal" class="block text-xs font-semibold text-[#1D1D1F] mb-1">Tujuan Belajar <span class="font-normal text-[#6E6E73]">(opsional)</span></label>
+            <select id="input-goal" class="w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm text-[#1D1D1F] focus:border-[#0071E3] focus:bg-white focus:outline-none">
+              <option value="">Pilih tujuan</option>
+              <option>Mengejar ketertinggalan pelajaran</option>
+              <option>Persiapan ujian / tes sekolah</option>
+              <option>Menambah percaya diri</option>
+              <option>Pengayaan / belajar lebih lanjut</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Real-Time Total Bar + Submit -->
+        <div class="rounded-2xl bg-[#F5F5F7] p-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-[#6E6E73]">Total Biaya</p>
+              <p id="modal-total-price" class="text-lg font-extrabold text-[#1D1D1F]">Gratis</p>
+              <p id="modal-total-sub" class="text-[11px] font-medium text-[#0071E3]">Tanpa biaya komitmen</p>
+            </div>
+            <button
+              type="button"
+              id="submit-booking-btn"
+              class="rounded-full bg-[#0071E3] px-6 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ED] active:scale-[0.98]"
+            >
+              Konfirmasi Jadwal
+            </button>
+          </div>
+        </div>
+        <p class="-mt-1 text-xs leading-relaxed text-[#6E6E73]">Dengan menekan &ldquo;Konfirmasi Jadwal&rdquo;, Anda menyetujui <button type="button" data-legal="privacy" class="font-semibold text-[#0071E3] hover:underline">Kebijakan Privasi</button> dan <button type="button" data-legal="terms" class="font-semibold text-[#0071E3] hover:underline">Syarat &amp; Ketentuan</button> LesHub.</p>
+      </div>
+
+      <!-- STEP 2: CONFIRMATION SCREEN VIEW -->
+      <div id="booking-confirm-view" class="mt-5 hidden space-y-5">
+        <div class="rounded-2xl bg-[#F5F5F7] p-5">
+          <div class="flex items-center gap-2 text-emerald-600">
+            <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd" />
+            </svg>
+            <span class="text-sm font-bold text-[#1D1D1F]">Ringkasan Reservasi Siap</span>
+          </div>
+
+          <dl id="confirm-summary-list" class="mt-4 space-y-2.5 border-t border-black/[0.06] pt-4 text-xs sm:text-sm">
+            <!-- Populated by JS -->
+          </dl>
+        </div>
+
+        <!-- QRIS Payment Box (Hidden by default, toggled via button on paid packages) -->
+        <div id="qris-box" class="hidden rounded-2xl border border-[#E5E5EA] bg-white p-4 text-center">
+          <p class="text-xs font-bold text-[#1D1D1F]">Pembayaran QRIS LesHub</p>
+          <p class="mt-0.5 text-[11px] text-[#6E6E73]">Scan kode QR di bawah lalu kirim bukti transfer ke WhatsApp Admin</p>
+          <div id="qris-image-container" class="mx-auto mt-3 flex h-44 w-44 items-center justify-center rounded-2xl border border-[#E5E5EA] bg-[#F5F5F7] p-3">
+            <!-- QRIS image or clean SVG QR rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="space-y-2.5">
+          <a
+            id="wa-admin-link"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex w-full items-center justify-center gap-2 rounded-full bg-[#0071E3] py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ED]"
+          >
+            Lanjut ke WhatsApp Admin
+          </a>
+
+          <!-- Shown ONLY for paid packages (4 & 8), HIDDEN for package 1 (Trial Gratis) -->
+          <button
+            type="button"
+            id="toggle-qris-btn"
+            class="hidden w-full rounded-full border border-[#E5E5EA] bg-white py-3 text-sm font-semibold text-[#1D1D1F] transition hover:bg-[#F5F5F7]"
+          >
+            Tampilkan Pembayaran QRIS
+          </button>
+
+          <button
+            type="button"
+            id="back-to-form-btn"
+            class="w-full py-2 text-xs font-medium text-[#6E6E73] hover:text-[#1D1D1F]"
+          >
+            &larr; Ubah Detail Pemesanan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KEBIJAKAN PRIVASI & SYARAT (template: mohon ditinjau konsultan hukum sebelum rilis) -->
+  <div id="legal-modal" role="dialog" aria-modal="true" aria-labelledby="legal-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 modal-backdrop">
+    <div class="relative w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border border-[#E5E5EA] bg-white p-6 shadow-2xl sm:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h3 id="legal-title" class="text-xl font-bold text-[#1D1D1F]">Kebijakan Privasi</h3>
+        <button type="button" id="legal-close" aria-label="Tutup" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E5E5EA]">&times;</button>
+      </div>
+      <div class="mt-4 grid grid-cols-2 gap-1.5 rounded-2xl bg-[#F5F5F7] p-1">
+        <button type="button" data-legal-tab="privacy" class="rounded-xl py-2 text-sm font-semibold">Kebijakan Privasi</button>
+        <button type="button" data-legal-tab="terms" class="rounded-xl py-2 text-sm font-semibold">Syarat &amp; Ketentuan</button>
+      </div>
+      <div id="legal-privacy" class="legal mt-2"><h4>Data yang kami kumpulkan</h4><p>Nama orang tua, nomor WhatsApp, jenjang kelas anak, preferensi guru, paket, metode, dan waktu belajar. Nama anak dan tujuan belajar bersifat opsional.</p><h4>Untuk apa data digunakan</h4><p>Menghubungi Anda, mencocokkan guru, mengonfirmasi jadwal dan pembayaran, serta meningkatkan layanan. Guru hanya menerima informasi yang diperlukan untuk menjalankan sesi.</p><h4>Bagaimana data dikirim dan disimpan</h4><ul><li>Detail reservasi dikirim ke admin LesHub melalui WhatsApp atas tindakan Anda sendiri.</li><li>Nama, nomor WhatsApp, dan jenjang disimpan di peramban perangkat Anda agar tidak perlu mengisi ulang. Hapus dengan membersihkan data situs di peramban.</li></ul><h4>Perlindungan data anak</h4><p>Kami hanya meminta data anak seperlunya, dan formulir diisi oleh orang tua atau wali.</p><h4>Hak Anda</h4><p>Anda dapat meminta akses, perbaikan, atau penghapusan data dengan menghubungi admin LesHub. Kami tidak menjual data pribadi Anda.</p><p class="!mt-5 text-xs !text-[#6E6E73]">Terakhir diperbarui: 16 November 2026.</p></div>
+      <div id="legal-terms" class="legal mt-2 hidden"><h4>Layanan</h4><p>LesHub mempertemukan orang tua dengan guru privat untuk sesi 1-on-1, secara online (Zoom/Google Meet) atau tatap muka.</p><h4>Sesi Trial</h4><p>Sesi trial berdurasi 30 menit, gratis, dan tanpa kewajiban membeli paket.</p><h4>Paket dan harga</h4><ul><li>Paket Fokus (4 sesi): Rp 320.000.</li><li>Paket Intensif (8 sesi): Rp 600.000.</li><li>Harga sudah termasuk biaya layanan.</li></ul><h4>Reschedule</h4><p>Perubahan jadwal gratis jika diajukan maksimal 4 jam sebelum sesi dimulai melalui admin WhatsApp atau langsung ke guru. Kuota sesi tidak hangus.</p><h4>Ganti guru</h4><p>Jika gaya mengajar kurang cocok, hubungi LesHub kapan saja. Pengganti dicarikan tanpa biaya tambahan dan sisa sesi tetap utuh.</p><h4>Pembayaran</h4><p>Pembayaran melalui QRIS, lalu kirim bukti ke WhatsApp admin. Jadwal dikonfirmasi oleh admin.</p><div id="legal-terms-extra"></div><p class="!mt-5 text-xs !text-[#6E6E73]">Terakhir diperbarui: 16 November 2026.</p></div>
+    </div>
+  </div>
+
+  <!-- APPLICATION SCRIPT -->
+  <script>
+    // =========================================================================
+    // 1. TOP CONFIGURATION BLOCK
+    // =========================================================================
+    const nomorAdmin = '6282214837804';
+    const QRIS_IMAGE_URL = '';
+
+    // Info kontak footer: isi yang ada saja, yang kosong tidak ditampilkan.
+    const KONTAK = { email: '', alamat: '', jamOperasional: '', instagram: '' };
+    // Kebijakan tambahan di Syarat & Ketentuan (kosong = tidak ditampilkan).
+    const KEBIJAKAN = { masaBerlaku: '', refund: '' };
+    // URL Google Apps Script Web App untuk mencatat pendaftaran ke Google Sheets (kosong = nonaktif).
+    const SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbw45XyUdKLJtjTDeOUqAsWPMUe4b4vn8Cz2vE9TGTLmY5W2Mtn_r1qNyWSXsZXPiDS-/exec';
+
+    // =========================================================================
+    // 2. DATA: TEACHERS, PACKAGES & HERO PREVIEW
+    // =========================================================================
+    const TEACHERS = [
+      {
+        id: 'Hilman',
+        name: 'Mr Hilman',
+        subject: 'Bahasa Inggris',
+        category: 'Bahasa Inggris',
+        rating: '4.9',
+        credential: 'Lulusan Pendidikan B. Inggris • Bersertifikat Pendidik',
+        highlight: 'Sabar, interaktif, dan mudah dipahami anak.',
+        previewGreeting: '“Halo! Di kelas B. Inggris, kita belajar kosakata dan percakapan sehari-hari lewat cerita visual dan game ringan supaya anak berani bicara tanpa takut salah.”',
+        accentColor: '#0071E3',
+        photoUrl: '',
+        avatarSvg: `
+          <svg viewBox="0 0 80 80" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="80" height="80" rx="20" fill="#E8F2FF"/>
+            <circle cx="40" cy="31" r="14" fill="#1D1D1F"/>
+            <path d="M22 68C22 56.9543 30.0589 48 40 48C49.9411 48 58 56.9543 58 68" fill="#0071E3"/>
+            <circle cx="40" cy="32" r="10" fill="#FAD7C3"/>
+            <path d="M30 28C32 22 48 22 50 28" stroke="#1D1D1F" stroke-width="4" stroke-linecap="round"/>
+          </svg>`
+      },
+      {
+        id: 'dadang',
+        name: 'Kak Dadang',
+        subject: 'Matematika',
+        category: 'Matematika',
+        rating: '5.0',
+        credential: 'Sarjana Matematika • 5 Thn Pengalaman',
+        highlight: 'Logika sederhana bikin matematika terasa menyenangkan.',
+        previewGreeting: '“Halo! Saya membantu siswa memahami konsep dasar matematika dari akarnya, bukan sekadar menghafal rumus, agar soal cerita terasa jauh lebih mudah.”',
+        accentColor: '#1D1D1F',
+        photoUrl: '',
+        avatarSvg: `
+          <svg viewBox="0 0 80 80" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="80" height="80" rx="20" fill="#EFEFF4"/>
+            <path d="M22 68C22 56.9543 30.0589 48 40 48C49.9411 48 58 56.9543 58 68" fill="#1D1D1F"/>
+            <circle cx="40" cy="32" r="11" fill="#F3C6AE"/>
+            <path d="M29 28C30 20 50 20 51 28" fill="#1D1D1F"/>
+            <rect x="33" y="29" width="6" height="4" rx="1" stroke="#1D1D1F" stroke-width="1.5"/>
+            <rect x="41" y="29" width="6" height="4" rx="1" stroke="#1D1D1F" stroke-width="1.5"/>
+          </svg>`
+      },
+      {
+        id: 'Nabilah',
+        name: 'Kak Nabilah',
+        subject: 'Calistung & SD',
+        category: 'Calistung',
+        rating: '4.9',
+        credential: 'Spesialis PAUD & SD • Ramah Anak',
+        highlight: 'Telaten melatih baca tulis sejak dini.',
+        previewGreeting: '“Halo Ayah & Bunda! Sesi Calistung dirancang bertahap dengan kartu huruf bergambar dan latihan menulis singkat agar anak tetap antusias dan fokus.”',
+        accentColor: '#059669',
+        photoUrl: '',
+        avatarSvg: `
+          <svg viewBox="0 0 80 80" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="80" height="80" rx="20" fill="#E6F6F0"/>
+            <circle cx="40" cy="31" r="14" fill="#3A2E2A"/>
+            <path d="M22 68C22 56.9543 30.0589 48 40 48C49.9411 48 58 56.9543 58 68" fill="#10B981"/>
+            <circle cx="40" cy="32" r="10" fill="#FAD7C3"/>
+          </svg>`
+      },
+      {
+        id: 'bagas',
+        name: 'Kak Bagas',
+        subject: 'English Conversation',
+        category: 'Bahasa Inggris',
+        rating: '4.8',
+        credential: 'IELTS 8.0 • Tutor Speaking Anak & Remaja',
+        highlight: 'Bikin anak percaya diri bicara Inggris.',
+        previewGreeting: '“Hi! Fokus kelas kita adalah melatih pelafalan dan kelancaran speaking lewat topik favorit siswa seperti hobi, film, dan aktivitas harian.”',
+        accentColor: '#0071E3',
+        photoUrl: '',
+        avatarSvg: `
+          <svg viewBox="0 0 80 80" class="h-full w-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="80" height="80" rx="20" fill="#E8F2FF"/>
+            <path d="M22 68C22 56.9543 30.0589 48 40 48C49.9411 48 58 56.9543 58 68" fill="#0071E3"/>
+            <circle cx="40" cy="32" r="11" fill="#E9B89C"/>
+            <path d="M29 27C31 19 49 19 51 27" fill="#1D1D1F"/>
+          </svg>`
+      }
+    ];
+
+    const PACKAGES = {
+      1: {
+        id: 1,
+        label: '1 Sesi Trial (30 Menit)',
+        priceText: 'Gratis',
+        subText: 'Tanpa biaya komitmen',
+        isFree: true
+      },
+      4: {
+        id: 4,
+        label: 'Paket Fokus (4 Sesi)',
+        priceText: 'Rp 320.000',
+        subText: 'Rp 80.000 / sesi • All-in',
+        isFree: false
+      },
+      8: {
+        id: 8,
+        label: 'Paket Intensif (8 Sesi)',
+        priceText: 'Rp 600.000',
+        subText: 'Rp 75.000 / sesi • Hemat Rp 40.000',
+        isFree: false
+      }
+    };
+
+    const HERO_PREVIEW_DATA = {
+      english: {
+        teacherId: 'Hilman',
+        teacherName: 'Mr Hilman',
+        rating: '4.9',
+        badge: 'Bahasa Inggris • SD & SMP',
+        topicTitle: 'Daily Conversation & Vocabulary',
+        topicDesc: 'Latihan dialog interaktif & pelafalan percaya diri.',
+        status: 'Tersedia Minggu Ini'
+      },
+      math: {
+        teacherId: 'dadang',
+        teacherName: 'Kak Dadang',
+        rating: '5.0',
+        badge: 'Matematika • SD, SMP & SMA',
+        topicTitle: 'Logika Pemecahan Soal Cerita',
+        topicDesc: 'Pemahaman konsep langkah demi langkah tanpa menghafal.',
+        status: 'Tersedia Minggu Ini'
+      },
+      calistung: {
+        teacherId: 'Nabilah',
+        teacherName: 'Kak Nabilah',
+        rating: '4.9',
+        badge: 'Calistung • PAUD & SD Awal',
+        topicTitle: 'Membaca Lancar & Menulis Rapi',
+        topicDesc: 'Metode visual bertahap yang menyenangkan untuk anak.',
+        status: 'Tersedia Minggu Ini'
+      }
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    let activeFilter = 'Semua';
+    let bookingState = {
+      teacherId: 'Hilman',
+      packageId: 1,
+      mode: 'Online (Zoom / Meet)',
+      time: 'Sore (15.00–17.30)'
+    };
+
+    // =========================================================================
+    // 4. HELPER: RENDER AVATAR (PHOTO URL OR CLEAN SVG)
+    // =========================================================================
+    function getTeacherAvatarHtml(teacher) {
+      if (teacher.photoUrl) {
+        return `<img src="${teacher.photoUrl}" alt="${teacher.name}" class="h-full w-full object-cover" onerror="this.style.display='none'" />`;
+      }
+      return teacher.avatarSvg;
+    }
+
+    // =========================================================================
+    // 5. HERO INTERACTIVE PREVIEW CARD
+    // =========================================================================
+    function renderHeroPreview(subjectKey) {
+      const data = HERO_PREVIEW_DATA[subjectKey] || HERO_PREVIEW_DATA.english;
+      const teacher = TEACHERS.find(t => t.id === data.teacherId) || TEACHERS[0];
+      const container = document.getElementById('hero-preview-card');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="h-11 w-11 shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm">
+              ${getTeacherAvatarHtml(teacher)}
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <p class="text-sm font-bold text-[#1D1D1F]">${data.teacherName}</p>
+                <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[10px] font-bold text-amber-800">★ ${data.rating}</span>
+              </div>
+              <p class="text-[11px] font-medium text-[#6E6E73]">${data.badge}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-3.5 rounded-2xl bg-white p-3.5 shadow-sm">
+          <p class="text-[10px] font-semibold uppercase tracking-wider text-[#0071E3]">Topik Sesi 1-on-1</p>
+          <p class="mt-1 text-xs font-bold text-[#1D1D1F]">${data.topicTitle}</p>
+          <p class="mt-1 text-[11px] leading-relaxed text-[#6E6E73]">${data.topicDesc}</p>
+        </div>
+
+        <div class="mt-3 flex items-center justify-between text-[11px]">
+          <span class="inline-flex items-center gap-1.5 font-medium text-emerald-700">
+            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+            ${data.status}
+          </span>
+          <button
+            type="button"
+            onclick="openBookingModal({ teacherId: '${teacher.id}', packageId: 1 })"
+            class="font-semibold text-[#0071E3] hover:underline"
+          >
+            Pilih ${data.teacherName} &rarr;
+          </button>
+        </div>
+      `;
+
+      // Update active tab styling
+      document.querySelectorAll('.hero-tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-hero-tab') === subjectKey;
+        if (isActive) {
+          btn.className = 'hero-tab-btn rounded-xl bg-white py-2 text-xs font-semibold text-[#1D1D1F] shadow-sm transition';
+        } else {
+          btn.className = 'hero-tab-btn rounded-xl py-2 text-xs font-medium text-[#6E6E73] transition hover:text-[#1D1D1F]';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. TEACHER CATALOG RENDERING & FILTERING
+    // =========================================================================
+    function renderTeachers() {
+      const grid = document.getElementById('teacher-grid');
+      if (!grid) return;
+
+      const filtered = activeFilter === 'Semua'
+        ? TEACHERS
+        : TEACHERS.filter(t => t.category === activeFilter);
+
+      grid.innerHTML = filtered.map(teacher => `
+        <article class="flex flex-col justify-between rounded-3xl border border-[#E5E5EA] bg-white p-6 sm:p-7 shadow-sm transition hover:shadow-md">
+          <div>
+            <!-- Top Row: Avatar, Name, Subject, Rating -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="h-14 w-14 shrink-0 overflow-hidden rounded-2xl border border-[#E5E5EA] bg-[#F5F5F7]">
+                  ${getTeacherAvatarHtml(teacher)}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-lg font-bold text-[#1D1D1F]">${teacher.name}</h3>
+                    <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-xs font-semibold text-[#1D1D1F]">
+                      ${teacher.subject}
+                    </span>
+                  </div>
+                  <p class="mt-1 text-xs font-medium text-[#6E6E73]">${teacher.credential}</p>
+                </div>
+              </div>
+
+              <span class="shrink-0 rounded-full bg-amber-50 border border-amber-200/70 px-2.5 py-1 text-xs font-bold text-amber-800">
+                ★ ${teacher.rating}
+              </span>
+            </div>
+
+            <!-- Short Highlight -->
+            <p class="mt-4 text-sm leading-relaxed text-[#1D1D1F]">
+              “${teacher.highlight}”
+            </p>
+
+            <!-- Collapsible Inline Preview Kelas Box -->
+            <div id="preview-box-${teacher.id}" class="mt-4 hidden rounded-2xl border border-[#0071E3]/20 bg-[#F5F5F7] p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-[#0071E3]">Gaya Mengajar &amp; Sapaan</p>
+              <p class="mt-1 text-xs leading-relaxed text-[#1D1D1F]">${teacher.previewGreeting}</p>
+            </div>
+          </div>
+
+          <!-- Bottom Price & Actions -->
+          <div class="mt-6 border-t border-[#E5E5EA] pt-4">
+            <p class="text-xs font-medium text-[#6E6E73]">
+              Mulai <span class="font-bold text-[#1D1D1F]">Rp 320.000</span> / 4 sesi (All-in)
+            </p>
+
+            <div class="mt-3.5 flex flex-col sm:flex-row gap-2.5">
+              <button
+                type="button"
+                onclick="toggleTeacherPreview('${teacher.id}', this)"
+                class="w-full sm:w-auto flex-1 rounded-full border border-[#E5E5EA] bg-[#F5F5F7] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#1D1D1F] transition hover:bg-[#E5E5EA]"
+              >
+                Preview Kelas
+              </button>
+              <button
+                type="button"
+                onclick="openBookingModal({ teacherId: '${teacher.id}', packageId: 1 })"
+                class="w-full sm:w-auto flex-1 rounded-full bg-[#0071E3] px-4 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition hover:bg-[#0077ED]"
+              >
+                Pilih Guru
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function toggleTeacherPreview(teacherId, btn) {
+      const box = document.getElementById(`preview-box-${teacherId}`);
+      if (!box) return;
+      const isHidden = box.classList.contains('hidden');
+      box.classList.toggle('hidden');
+      btn.textContent = isHidden ? 'Tutup Preview' : 'Preview Kelas';
+    }
+
+    // =========================================================================
+    // 7. BOOKING MODAL LOGIC
+    // =========================================================================
+    function populateModalTeacherSelect() {
+      const select = document.getElementById('modal-teacher-select');
+      if (!select) return;
+      select.innerHTML = TEACHERS.map(t => `
+        <option value="${t.id}">${t.name} — ${t.subject} (★ ${t.rating})</option>
+      `).join('');
+    }
+
+    function syncModalUI() {
+      // Teacher select & avatar
+      const select = document.getElementById('modal-teacher-select');
+      const avatarBox = document.getElementById('modal-teacher-avatar');
+      const selectedTeacher = TEACHERS.find(t => t.id === bookingState.teacherId) || TEACHERS[0];
+      if (select) select.value = selectedTeacher.id;
+      if (avatarBox) avatarBox.innerHTML = getTeacherAvatarHtml(selectedTeacher);
+
+      // Package pills
+      document.querySelectorAll('.pkg-pill').forEach(pill => {
+        const pkgId = Number(pill.getAttribute('data-pkg'));
+        const active = pkgId === bookingState.packageId;
+        pill.className = active
+          ? 'pkg-pill flex flex-col items-start rounded-2xl border-2 border-[#0071E3] bg-[#0071E3]/[0.06] p-3 text-left transition'
+          : 'pkg-pill flex flex-col items-start rounded-2xl border border-[#E5E5EA] bg-white p-3 text-left transition hover:bg-[#F5F5F7]';
+      });
+
+      // Mode pills
+      document.querySelectorAll('.mode-pill').forEach(pill => {
+        const active = pill.getAttribute('data-mode') === bookingState.mode;
+        pill.className = active
+          ? 'mode-pill rounded-full border border-[#0071E3] bg-[#0071E3]/10 py-2.5 px-3 text-xs font-semibold text-[#0071E3] transition'
+          : 'mode-pill rounded-full border border-[#E5E5EA] bg-white py-2.5 px-3 text-xs font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]';
+      });
+
+      // Time pills
+      document.querySelectorAll('.time-pill').forEach(pill => {
+        const active = pill.getAttribute('data-time') === bookingState.time;
+        pill.className = active
+          ? 'time-pill rounded-full border border-[#0071E3] bg-[#0071E3]/10 py-2 px-2 text-[11px] font-semibold text-[#0071E3] transition'
+          : 'time-pill rounded-full border border-[#E5E5EA] bg-white py-2 px-2 text-[11px] font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]';
+      });
+
+      // Real-time Total Bar
+      const pkg = PACKAGES[bookingState.packageId] || PACKAGES[1];
+      const totalPriceEl = document.getElementById('modal-total-price');
+      const totalSubEl = document.getElementById('modal-total-sub');
+      if (totalPriceEl) totalPriceEl.textContent = pkg.priceText;
+      if (totalSubEl) {
+        totalSubEl.textContent = pkg.subText;
+        totalSubEl.className = pkg.isFree
+          ? 'text-[11px] font-medium text-[#0071E3]'
+          : 'text-[11px] font-medium text-[#6E6E73]';
+      }
+    }
+
+    function openBookingModal(options = {}) {
+      if (options.teacherId) bookingState.teacherId = options.teacherId;
+      if (options.packageId) bookingState.packageId = Number(options.packageId);
+
+      // Reset views to Form View
+      document.getElementById('modal-error-box').classList.add('hidden');
+      document.getElementById('booking-form-view').classList.remove('hidden');
+      document.getElementById('booking-confirm-view').classList.add('hidden');
+      document.getElementById('qris-box').classList.add('hidden');
+
+      syncModalUI();
+
+      const modal = document.getElementById('booking-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('booking-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function renderQrisContent() {
+      const container = document.getElementById('qris-image-container');
+      if (!container) return;
+
+      if (QRIS_IMAGE_URL && QRIS_IMAGE_URL.trim() !== '') {
+        container.innerHTML = `<img src="${QRIS_IMAGE_URL}" alt="QRIS LesHub" class="h-full w-full object-contain rounded-xl" />`;
+      } else {
+        // Clean generated SVG QR placeholder when QRIS_IMAGE_URL is empty
+        container.innerHTML = `
+          <svg viewBox="0 0 120 120" class="h-full w-full text-[#1D1D1F]" fill="currentColor">
+            <rect x="10" y="10" width="30" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="19" y="19" width="12" height="12" rx="2"/>
+            <rect x="80" y="10" width="30" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="89" y="19" width="12" height="12" rx="2"/>
+            <rect x="10" y="80" width="30" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+            <rect x="19" y="89" width="12" height="12" rx="2"/>
+            <rect x="52" y="12" width="8" height="8"/><rect x="64" y="22" width="8" height="14"/>
+            <rect x="12" y="52" width="14" height="8"/><rect x="34" y="56" width="10" height="10"/>
+            <rect x="52" y="52" width="16" height="16" rx="3" fill="#0071E3"/>
+            <rect x="76" y="52" width="10" height="16"/><rect x="94" y="54" width="14" height="8"/>
+            <rect x="52" y="78" width="8" height="14"/><rect x="66" y="86" width="16" height="8"/>
+            <rect x="88" y="78" width="20" height="10"/><rect x="88" y="96" width="12" height="12"/>
+          </svg>
+        `;
+      }
+    }
+
+    function handleBookingSubmit() {
+      const parentName = document.getElementById('input-parent-name').value.trim();
+      const grade = document.getElementById('input-grade').value;
+      const whatsapp = document.getElementById('input-whatsapp').value.trim();
+      const errorBox = document.getElementById('modal-error-box');
+
+      if (!parentName || !grade || !whatsapp) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+
+      const teacher = TEACHERS.find(t => t.id === bookingState.teacherId) || TEACHERS[0];
+      const pkg = PACKAGES[bookingState.packageId] || PACKAGES[1];
+
+      // Build confirmation summary list
+      const summaryList = document.getElementById('confirm-summary-list');
+      summaryList.innerHTML = `
+        <div class="flex justify-between gap-2">
+          <dt class="text-[#6E6E73]">Guru Pilihan</dt>
+          <dd class="font-semibold text-[#1D1D1F] text-right">${teacher.name} (${teacher.subject})</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+          <dt class="text-[#6E6E73]">Paket</dt>
+          <dd class="font-semibold text-[#1D1D1F] text-right">${pkg.label}</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+          <dt class="text-[#6E6E73]">Metode &amp; Waktu</dt>
+          <dd class="font-semibold text-[#1D1D1F] text-right">${bookingState.mode} • ${bookingState.time}</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+          <dt class="text-[#6E6E73]">Orang Tua / Siswa</dt>
+          <dd class="font-semibold text-[#1D1D1F] text-right">${parentName} (${grade})</dd>
+        </div>
+        <div class="flex justify-between gap-2">
+          <dt class="text-[#6E6E73]">No. WhatsApp</dt>
+          <dd class="font-semibold text-[#1D1D1F] text-right">${whatsapp}</dd>
+        </div>
+        <div class="flex justify-between gap-2 border-t border-black/[0.06] pt-2.5">
+          <dt class="font-semibold text-[#1D1D1F]">Total Biaya</dt>
+          <dd class="font-extrabold text-[#0071E3] text-right">${pkg.priceText}</dd>
+        </div>
+      `;
+
+      // Build prefilled WhatsApp message
+      const waMessage = [
+        `Halo Admin LesHub, saya ingin reservasi les privat:`,
+        `• Nama Orang Tua: ${parentName}`,
+        `• Jenjang Anak: ${grade}`,
+        `• No. WhatsApp: ${whatsapp}`,
+        `• Guru Pilihan: ${teacher.name} (${teacher.subject})`,
+        `• Paket: ${pkg.label} (${pkg.priceText})`,
+        `• Metode: ${bookingState.mode}`,
+        `• Preferensi Waktu: ${bookingState.time}`,
+        `Mohon info konfirmasi jadwalnya. Terima kasih!`
+      ].join('\n');
+
+      const waLink = document.getElementById('wa-admin-link');
+      waLink.href = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(waMessage)}`;
+
+      // Hide QRIS button when package 1 (Trial Gratis) is selected; show for paid packages 4 & 8
+      const qrisBtn = document.getElementById('toggle-qris-btn');
+      const qrisBox = document.getElementById('qris-box');
+      qrisBox.classList.add('hidden');
+      if (pkg.isFree) {
+        qrisBtn.classList.add('hidden');
+      } else {
+        qrisBtn.classList.remove('hidden');
+        qrisBtn.textContent = 'Tampilkan Pembayaran QRIS';
+        renderQrisContent();
+      }
+
+      // Switch views
+      document.getElementById('booking-form-view').classList.add('hidden');
+      document.getElementById('booking-confirm-view').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 8. INITIALIZATION & EVENT LISTENERS
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initial renders
+      renderHeroPreview('english');
+      renderTeachers();
+      populateModalTeacherSelect();
+      syncModalUI();
+
+      // Scroll progress bar
+      const progressBar = document.getElementById('scroll-progress');
+      window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+        if (progressBar) progressBar.style.width = `${percent}%`;
+      }, { passive: true });
+
+      // Mobile hamburger toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconMenu = document.getElementById('icon-menu');
+      const iconClose = document.getElementById('icon-close');
+
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isHidden = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          iconMenu.classList.toggle('hidden', isHidden);
+          iconClose.classList.toggle('hidden', !isHidden);
+          mobileMenuBtn.setAttribute('aria-expanded', String(isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            iconMenu.classList.remove('hidden');
+            iconClose.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Hero interactive subject tabs
+      document.querySelectorAll('.hero-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const subject = btn.getAttribute('data-hero-tab');
+          renderHeroPreview(subject);
+        });
+      });
+
+      // Teacher catalog filter tabs
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            const isSelected = b === btn;
+            b.className = isSelected
+              ? 'filter-btn shrink-0 rounded-full bg-[#1D1D1F] px-5 py-2 text-sm font-medium text-white transition'
+              : 'filter-btn shrink-0 rounded-full border border-[#E5E5EA] bg-white px-5 py-2 text-sm font-medium text-[#1D1D1F] transition hover:bg-[#F5F5F7]';
+          });
+          renderTeachers();
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-trigger').forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.faq-item');
+          const content = item.querySelector('.faq-content');
+          const chevron = item.querySelector('.faq-chevron');
+          const isOpen = !content.classList.contains('hidden');
+
+          // Close all others for clean single-open behavior
+          document.querySelectorAll('.faq-item').forEach(other => {
+            other.querySelector('.faq-content').classList.add('hidden');
+            other.querySelector('.faq-chevron').classList.remove('rotate-180');
+            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isOpen) {
+            content.classList.remove('hidden');
+            chevron.classList.add('rotate-180');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      // Modal controls
+      document.getElementById('close-modal-btn').addEventListener('click', closeBookingModal);
+      document.getElementById('booking-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'booking-modal') closeBookingModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeBookingModal();
+      });
+
+      document.getElementById('modal-teacher-select').addEventListener('change', (e) => {
+        bookingState.teacherId = e.target.value;
+        syncModalUI();
+      });
+
+      document.querySelectorAll('.pkg-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          bookingState.packageId = Number(pill.getAttribute('data-pkg'));
+          syncModalUI();
+        });
+      });
+
+      document.querySelectorAll('.mode-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          bookingState.mode = pill.getAttribute('data-mode');
+          syncModalUI();
+        });
+      });
+
+      document.querySelectorAll('.time-pill').forEach(pill => {
+        pill.addEventListener('click', () => {
+          bookingState.time = pill.getAttribute('data-time');
+          syncModalUI();
+        });
+      });
+
+      document.getElementById('submit-booking-btn').addEventListener('click', handleBookingSubmit);
+
+      document.getElementById('back-to-form-btn').addEventListener('click', () => {
+        document.getElementById('booking-confirm-view').classList.add('hidden');
+        document.getElementById('booking-form-view').classList.remove('hidden');
+      });
+
+      document.getElementById('toggle-qris-btn').addEventListener('click', (e) => {
+        const qrisBox = document.getElementById('qris-box');
+        const isHidden = qrisBox.classList.contains('hidden');
+        qrisBox.classList.toggle('hidden');
+        e.target.textContent = isHidden ? 'Sembunyikan Pembayaran QRIS' : 'Tampilkan Pembayaran QRIS';
+      });
+    });
+  </script>
+  <!-- LESHUB ENHANCE: interaktivitas tambahan -->
+  <script>
+(() => {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const safe = fn => { try { fn(); } catch (e) { console.warn('[leshub-enhance]', e); } };
+
+  /* ---------- 1. CSS tambahan ---------- */
+  const style = document.createElement('style');
+  style.textContent = `
+    :focus-visible{outline:2px solid #0071E3;outline-offset:3px;border-radius:12px}
+    .rv{opacity:0;transform:translateY(26px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+    .rv.in{opacity:1;transform:none}
+    @keyframes lhRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+    .lh-rise{animation:lhRise .5s cubic-bezier(.2,.7,.2,1) backwards}
+    @keyframes lhFade{from{opacity:0}to{opacity:1}}
+    @keyframes lhPop{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+    #booking-modal.flex{animation:lhFade .2s ease}
+    #booking-modal.flex>div{animation:lhPop .3s cubic-bezier(.2,.8,.2,1)}
+    header.is-scrolled{box-shadow:0 8px 30px -12px rgba(0,0,0,.12)}
+    header nav a{position:relative}
+    header nav a.is-active{color:#1D1D1F}
+    header nav.md\\:flex a.is-active::after,header .hidden.md\\:flex a.is-active::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:#0071E3}
+    .lh-glow{position:absolute;inset:-40px 0 auto 0;height:520px;z-index:-1;pointer-events:none;
+      background:radial-gradient(600px 300px at 50% 0%,rgba(0,113,227,.14),transparent 70%),radial-gradient(400px 260px at 85% 30%,rgba(16,185,129,.08),transparent 70%)}
+    #teacher-grid article,#cara-kerja .grid>div,#harga .grid>div,#testimoni article{transition:transform .3s ease,box-shadow .3s ease}
+    #teacher-grid article:hover,#cara-kerja .grid>div:hover,#harga .grid>div:hover,#testimoni article:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px rgba(0,0,0,.18)}
+    .is-invalid{border-color:#DC2626!important;background:#FEF2F2!important}
+    .lh-fab{position:fixed;right:16px;bottom:16px;z-index:30;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+    .lh-fab-btn{display:inline-flex;align-items:center;gap:8px;border-radius:9999px;font-size:13px;font-weight:600;box-shadow:0 10px 30px -10px rgba(0,0,0,.35);transition:transform .2s,opacity .25s,background .2s}
+    .lh-fab-btn:active{transform:scale(.96)}
+    .lh-wa{background:#1D1D1F;color:#fff;padding:12px 18px}
+    .lh-wa:hover{background:#000}
+    .lh-top{width:44px;height:44px;justify-content:center;background:#fff;color:#1D1D1F;border:1px solid #E5E5EA;opacity:0;pointer-events:none;transform:translateY(8px)}
+    .lh-fab.show .lh-top{opacity:1;pointer-events:auto;transform:none}
+    .lh-toast{position:fixed;left:50%;bottom:28px;z-index:70;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#1D1D1F;color:#fff;font-size:13px;font-weight:500;padding:10px 18px;border-radius:9999px;transition:.3s}
+    .lh-toast.show{opacity:1;transform:translate(-50%,0)}
+    @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.lh-rise,#booking-modal.flex,#booking-modal.flex>div{animation:none}}
+  `;
+  document.head.appendChild(style);
+
+  /* ---------- 2. Toast ---------- */
+  const toastEl = document.createElement('div');
+  toastEl.className = 'lh-toast';
+  toastEl.setAttribute('role', 'status');
+  toastEl.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toastEl);
+  let toastTimer;
+  const toast = msg => {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+  };
+
+  /* ---------- 3. Tombol melayang: WhatsApp + kembali ke atas ---------- */
+  const waNum = typeof nomorAdmin === 'string' ? nomorAdmin : '';
+  const fab = document.createElement('div');
+  fab.className = 'lh-fab';
+  fab.innerHTML = `
+    <button type="button" id="lh-top" aria-label="Kembali ke atas" class="lh-fab-btn lh-top">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+    <a class="lh-fab-btn lh-wa" target="_blank" rel="noopener noreferrer"
+       href="https://wa.me/${waNum}?text=${encodeURIComponent('Halo Admin LesHub, saya ingin bertanya tentang les privat.')}">
+      <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4-.8L3 20l1.3-3.9C3.5 14.9 3 13.5 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+      Tanya Admin
+    </a>`;
+  document.body.appendChild(fab);
+  $('#lh-top').addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+  /* ---------- 4. Navbar: bayangan saat scroll + penanda section aktif ---------- */
+  safe(() => {
+    const header = $('header');
+    const onScroll = () => {
+      header.classList.toggle('is-scrolled', scrollY > 8);
+      fab.classList.toggle('show', scrollY > 600);
+    };
+    addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const links = $$('header nav a[href^="#"]');
+    const spy = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        links.forEach(a => {
+          const on = a.getAttribute('href') === '#' + en.target.id;
+          a.classList.toggle('is-active', on);
+          on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+        });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['cara-kerja', 'pilih-guru', 'harga', 'testimoni', 'faq'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
+  });
+
+  /* ---------- 5. Hero: glow, tilt 3D, auto-rotate tab mata pelajaran ---------- */
+  safe(() => {
+    const hero = $('main section');
+    hero.style.position = 'relative';
+    const glow = document.createElement('div');
+    glow.className = 'lh-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    hero.prepend(glow);
+
+    const phone = $('[class*="46px"]', hero);
+    if (phone && fine && !reduce) {
+      phone.style.transition = 'transform .2s ease-out';
+      hero.addEventListener('pointermove', e => {
+        const r = phone.getBoundingClientRect();
+        const x = (e.clientX - (r.left + r.width / 2)) / innerWidth;
+        const y = (e.clientY - (r.top + r.height / 2)) / innerHeight;
+        phone.style.transform = `perspective(1200px) rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+      });
+      hero.addEventListener('pointerleave', () => { phone.style.transform = ''; });
+    }
+
+    const tabs = $$('.hero-tab-btn');
+    if (tabs.length && !reduce) {
+      let i = 0, paused = false;
+      const timer = setInterval(() => {
+        if (paused || document.hidden) return;
+        i = (i + 1) % tabs.length;
+        tabs[i].click();
+      }, 5000);
+      tabs.forEach(t => t.addEventListener('click', e => { if (e.isTrusted) clearInterval(timer); }));
+      if (phone) {
+        phone.addEventListener('pointerenter', () => { paused = true; });
+        phone.addEventListener('pointerleave', () => { paused = false; });
+      }
+    }
+  });
+
+  /* ---------- 6. Strip angka (dihitung dari data nyata di halaman) ---------- */
+  safe(() => {
+    const T = typeof TEACHERS !== 'undefined' ? TEACHERS : [];
+    const items = [
+      { to: T.length || 4, pre: '', suf: '', label: 'Guru terkurasi' },
+      { to: new Set(T.map(t => t.category)).size || 3, pre: '', suf: '', label: 'Mata pelajaran' },
+      { to: 30, pre: '', suf: ' mnt', label: 'Sesi trial' },
+      { to: 0, pre: 'Rp ', suf: '', label: 'Biaya trial' }
+    ];
+    const sec = document.createElement('section');
+    sec.id = 'stats';
+    sec.className = 'border-t border-[#E5E5EA]/70 bg-white py-10';
+    sec.innerHTML = `<div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 text-center sm:px-6 md:grid-cols-4 lg:px-8">
+      ${items.map(it => `<div><p class="text-3xl font-extrabold tracking-tight text-[#1D1D1F] sm:text-4xl">${it.pre}<span data-to="${it.to}">0</span>${it.suf}</p>
+      <p class="mt-1 text-xs font-medium text-[#6E6E73] sm:text-sm">${it.label}</p></div>`).join('')}</div>`;
+    $('#cara-kerja').before(sec);
+
+    const run = el => {
+      const to = +el.dataset.to;
+      if (reduce) { el.textContent = to; return; }
+      const t0 = performance.now(), dur = 1100;
+      const step = t => {
+        const p = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+    const io = new IntersectionObserver((es, o) => es.forEach(e => {
+      if (e.isIntersecting) { $$('[data-to]', sec).forEach(run); o.disconnect(); }
+    }), { threshold: 0.4 });
+    io.observe(sec);
+  });
+
+  /* ---------- 7. Animasi muncul saat scroll ---------- */
+  safe(() => {
+    if (reduce) return;
+    const targets = $$([
+      '#cara-kerja .text-center', '#pilih-guru .text-center', '#harga .text-center',
+      '#testimoni .text-center', '#faq .text-center',
+      '#cara-kerja .grid > div', '#harga .max-w-4xl', '#testimoni article', '#faq-list .faq-item'
+    ].join(','));
+    const io = new IntersectionObserver((es, o) => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); }
+    }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    targets.forEach((el, i) => {
+      el.classList.add('rv');
+      el.style.setProperty('--d', (i % 3) * 90 + 'ms');
+      io.observe(el);
+    });
+  });
+
+  /* ---------- 8. Katalog guru: pencarian + animasi render ---------- */
+  safe(() => {
+    $('#teacher-filters').insertAdjacentHTML('afterend', `
+      <div class="mx-auto mt-5 w-full max-w-md">
+        <label for="teacher-search" class="sr-only">Cari guru</label>
+        <div class="relative">
+          <svg class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6E6E73]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input id="teacher-search" type="search" autocomplete="off" placeholder="Cari nama guru atau mata pelajaran…"
+            class="w-full rounded-full border border-[#E5E5EA] bg-white py-2.5 pl-11 pr-4 text-sm text-[#1D1D1F] placeholder-[#6E6E73] focus:border-[#0071E3] focus:outline-none"/>
+        </div>
+      </div>`);
+    $('#teacher-grid').insertAdjacentHTML('afterend', `
+      <div id="teacher-empty" class="mt-10 hidden text-center text-sm text-[#6E6E73]">
+        Belum ada guru yang cocok.
+        <button type="button" id="teacher-reset" class="font-semibold text-[#0071E3] hover:underline">Tampilkan semua guru</button>
+      </div>`);
+
+    const decorate = animate => {
+      const q = ($('#teacher-search').value || '').trim().toLowerCase();
+      let shown = 0;
+      $$('#teacher-grid > article').forEach(a => {
+        const ok = !q || a.textContent.toLowerCase().includes(q);
+        a.style.display = ok ? '' : 'none';
+        if (ok && animate && !reduce) {
+          a.style.animationDelay = shown * 70 + 'ms';
+          a.classList.add('lh-rise');
+        }
+        if (ok) shown++;
+      });
+      $('#teacher-empty').classList.toggle('hidden', shown > 0);
+    };
+
+    const orig = window.renderTeachers;
+    if (typeof orig === 'function') {
+      window.renderTeachers = function () { orig.apply(this, arguments); decorate(true); };
+      decorate(true);
+    }
+    $('#teacher-search').addEventListener('input', () => decorate(false));
+    $('#teacher-reset').addEventListener('click', () => {
+      $('#teacher-search').value = '';
+      const all = $('.filter-btn[data-filter="Semua"]');
+      all ? all.click() : decorate(false);
+    });
+  });
+
+  /* ---------- 9. Modal booking: fokus, validasi, simpan data, salin ringkasan ---------- */
+  safe(() => {
+    const modal = $('#booking-modal');
+    const nameEl = $('#input-parent-name'), waEl = $('#input-whatsapp'), gradeEl = $('#input-grade');
+    const errBox = $('#modal-error-box');
+    const KEY = 'leshub:form';
+    let lastFocus = null;
+
+    const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } };
+    const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* abaikan */ } };
+
+    // Fokus masuk/keluar modal + isi otomatis dari kunjungan sebelumnya
+    new MutationObserver(() => {
+      const open = !modal.classList.contains('hidden');
+      if (open && !modal.dataset.open) {
+        modal.dataset.open = '1';
+        lastFocus = document.activeElement;
+        const s = load();
+        if (!nameEl.value && s.name) nameEl.value = s.name;
+        if (!waEl.value && s.wa) waEl.value = s.wa;
+        if (s.grade) gradeEl.value = s.grade;
+        const panel = $('div', modal);
+        panel.setAttribute('tabindex', '-1');
+        panel.focus({ preventScroll: true });
+      } else if (!open && modal.dataset.open) {
+        delete modal.dataset.open;
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }
+    }).observe(modal, { attributes: true, attributeFilter: ['class'] });
+
+    // Focus trap
+    modal.addEventListener('keydown', e => {
+      if (e.key !== 'Tab') return;
+      const f = $$('button,a[href],input,select', modal).filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1], cur = document.activeElement;
+      if (e.shiftKey && (cur === first || cur === $('div', modal))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && cur === last) { e.preventDefault(); first.focus(); }
+    });
+
+    // Validasi inline
+    waEl.addEventListener('input', () => { waEl.value = waEl.value.replace(/[^\d+\s-]/g, ''); });
+    [nameEl, waEl].forEach(el => el.addEventListener('input', () => {
+      el.classList.remove('is-invalid');
+      if (!$$('.is-invalid', modal).length) errBox.classList.add('hidden');
+    }));
+    const phoneOk = v => /^(\+?62|0)8\d{7,12}$/.test(v.replace(/[\s-]/g, ''));
+
+    $('#submit-booking-btn').addEventListener('click', e => {
+      const name = nameEl.value.trim(), wa = waEl.value.trim();
+      const badName = name.length < 2, badWa = !phoneOk(wa);
+      nameEl.classList.toggle('is-invalid', badName);
+      waEl.classList.toggle('is-invalid', badWa);
+      if (badName || badWa) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        errBox.textContent = badName
+          ? 'Mohon isi Nama Orang Tua dengan benar.'
+          : 'Nomor WhatsApp belum valid. Contoh: 081234567890 atau +6281234567890.';
+        errBox.classList.remove('hidden');
+        (badName ? nameEl : waEl).focus();
+        return;
+      }
+      save({ name, wa, grade: gradeEl.value });
+      // Setelah handler asli menampilkan layar konfirmasi, tambahkan tombol salin
+      setTimeout(() => {
+        if ($('#booking-confirm-view').classList.contains('hidden') || $('#lh-copy')) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.id = 'lh-copy';
+        b.className = 'w-full rounded-full border border-[#E5E5EA] bg-white py-3 text-sm font-semibold text-[#1D1D1F] transition hover:bg-[#F5F5F7]';
+        b.textContent = 'Salin Ringkasan Pesanan';
+        b.addEventListener('click', () => {
+          let text = '';
+          try { text = new URL($('#wa-admin-link').href).searchParams.get('text') || ''; } catch (err) { /* abaikan */ }
+          (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+            .then(() => toast('Ringkasan pesanan disalin'), () => toast('Gagal menyalin, silakan salin manual'));
+        });
+        $('#back-to-form-btn').before(b);
+      }, 0);
+    }, true); // capture: berjalan sebelum handler asli
+  });
+})();
+
+  </script>
+
+  <!-- LESHUB EXTRAS: footer, legal modal, data anak, Google Sheets -->
+  <script>
+  (() => {
+    const $ = (s, r = document) => r.querySelector(s);
+    const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    // Kontak footer
+    const li = (label, html) => `<li><span class="font-semibold text-[#1D1D1F]">${label}</span><br>${html}</li>`;
+    const link = 'class="hover:text-[#1D1D1F] hover:underline" target="_blank" rel="noopener noreferrer"';
+    const pretty = nomorAdmin.replace(/(\d{2})(\d{3})(\d{4})(\d+)/, '+$1 $2-$3-$4');
+    const rows = [li('WhatsApp Admin', `<a ${link} href="https://wa.me/${nomorAdmin}">${pretty}</a>`)];
+    if (KONTAK.email) rows.push(li('Email', `<a class="hover:underline" href="mailto:${esc(KONTAK.email)}">${esc(KONTAK.email)}</a>`));
+    if (KONTAK.jamOperasional) rows.push(li('Jam Operasional Admin', esc(KONTAK.jamOperasional)));
+    if (KONTAK.alamat) rows.push(li('Alamat', esc(KONTAK.alamat)));
+    if (KONTAK.instagram) rows.push(li('Instagram', `<a ${link} href="https://instagram.com/${esc(KONTAK.instagram.replace('@', ''))}">@${esc(KONTAK.instagram.replace('@', ''))}</a>`));
+    $('#footer-contact').innerHTML = rows.join('');
+
+    // Kebijakan tambahan
+    const extra = [];
+    if (KEBIJAKAN.masaBerlaku) extra.push(`<h4>Masa berlaku paket</h4><p>${esc(KEBIJAKAN.masaBerlaku)}</p>`);
+    if (KEBIJAKAN.refund) extra.push(`<h4>Pengembalian dana</h4><p>${esc(KEBIJAKAN.refund)}</p>`);
+    $('#legal-terms-extra').innerHTML = extra.join('');
+
+    // Modal legal
+    const modal = $('#legal-modal');
+    let last = null;
+    const show = tab => {
+      const priv = tab === 'privacy';
+      $('#legal-privacy').classList.toggle('hidden', !priv);
+      $('#legal-terms').classList.toggle('hidden', priv);
+      $('#legal-title').textContent = priv ? 'Kebijakan Privasi' : 'Syarat & Ketentuan';
+      $$('[data-legal-tab]').forEach(b => {
+        const on = b.dataset.legalTab === tab;
+        b.className = 'rounded-xl py-2 text-sm ' + (on ? 'bg-white font-semibold text-[#1D1D1F] shadow-sm' : 'font-medium text-[#55555A] hover:text-[#1D1D1F]');
+        b.setAttribute('aria-pressed', on);
+      });
+    };
+    const open = tab => {
+      last = document.activeElement;
+      show(tab);
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      modal.firstElementChild.scrollTop = 0;
+      $('#legal-close').focus();
+    };
+    const close = () => {
+      modal.classList.add('hidden'); modal.classList.remove('flex');
+      if (last && last.focus) last.focus();
+    };
+    document.addEventListener('click', e => {
+      const t = e.target.closest('[data-legal]');
+      if (t) { e.preventDefault(); open(t.dataset.legal); }
+      const tab = e.target.closest('[data-legal-tab]');
+      if (tab) show(tab.dataset.legalTab);
+      if (e.target === modal || e.target.closest('#legal-close')) close();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('flex')) { e.stopImmediatePropagation(); close(); }
+    }, true);
+
+    // Data anak + pencatatan ke Google Sheets (berjalan setelah handler booking asli)
+    $('#submit-booking-btn').addEventListener('click', () => setTimeout(() => {
+      if ($('#booking-confirm-view').classList.contains('hidden')) return;
+      const child = $('#input-child-name').value.trim();
+      const goal = $('#input-goal').value;
+      const add = [child && ['Nama Anak', child], goal && ['Tujuan Belajar', goal]].filter(Boolean);
+      if (add.length) {
+        const a = $('#wa-admin-link');
+        const lines = (new URL(a.href).searchParams.get('text') || '').split('\n');
+        lines.splice(Math.max(lines.length - 1, 0), 0, ...add.map(([k, v]) => `• ${k}: ${v}`));
+        a.href = `https://wa.me/${nomorAdmin}?text=${encodeURIComponent(lines.join('\n'))}`;
+        const total = $('#confirm-summary-list').lastElementChild;
+        total.insertAdjacentHTML('beforebegin', add.map(([k, v]) => `<div class="flex justify-between gap-2"><dt class="text-[#6E6E73]">${k}</dt><dd class="text-right font-semibold text-[#1D1D1F]">${esc(v)}</dd></div>`).join(''));
+      }
+      if (SHEETS_WEBHOOK_URL) {
+        const t = TEACHERS.find(x => x.id === bookingState.teacherId) || TEACHERS[0];
+        const p = PACKAGES[bookingState.packageId] || PACKAGES[1];
+        fetch(SHEETS_WEBHOOK_URL, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            waktu: new Date().toISOString(),
+            orangTua: $('#input-parent-name').value.trim(), whatsapp: $('#input-whatsapp').value.trim(),
+            jenjang: $('#input-grade').value, namaAnak: child, tujuan: goal,
+            guru: t.name, paket: p.label, harga: p.priceText,
+            metode: bookingState.mode, waktuBelajar: bookingState.time
+          })
+        }).catch(() => {});
+      }
+    }, 0));
+  })();
+  </script>
+</body>
+</html>

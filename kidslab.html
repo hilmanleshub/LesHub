@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KidsLab — Mini Game Belajar | LesHub</title>
+  <meta name="description" content="KidsLab dari LesHub: mini game edukatif untuk belajar bahasa Inggris, matematika, dan logika." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🥕%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+    .frosted-nav { background-color: rgba(255,255,255,.82); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; } .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  </style>
+</head>
+<body class="bg-white text-[#1D1D1F] selection:bg-[#0071E3] selection:text-white">
+  <header class="sticky top-0 z-40 w-full border-b border-black/[0.06] frosted-nav">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1D1D1F] text-sm font-bold text-white">L</span>
+        <span class="text-lg font-bold tracking-tight">LesHub <span class="ml-1 rounded-full bg-[#0071E3]/10 px-2 py-0.5 text-[11px] font-bold text-[#0071E3]">KidsLab</span></span>
+      </a>
+      <nav class="flex items-center gap-2 text-sm font-semibold">
+        <a href="index.html" class="rounded-full px-3 py-1.5 text-[#55555A] hover:bg-[#F5F5F7]">&larr; Beranda</a>
+        <a href="class-journey.html" class="rounded-full bg-[#0071E3] px-4 py-1.5 text-white hover:bg-[#0077ED]">Class Journey</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="border-b border-[#E5E5EA]/70 bg-[#F5F5F7]/60 py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">KidsLab</p>
+        <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Belajar Sambil Bermain</h1>
+        <p class="mx-auto mt-4 max-w-xl text-base text-[#55555A]">Mini game edukatif dari LesHub untuk melatih bahasa Inggris, berhitung, dan logika. Pilih satu game dan mulai bermain.</p>
+      </div>
+    </section>
+
+    <section class="py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 class="text-xl font-bold">Pilih Game</h2>
+          <div id="filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+        <div id="games" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+
+        <div class="mt-12 flex flex-col items-start justify-between gap-4 rounded-3xl border border-[#E5E5EA] bg-[#F5F5F7] p-6 sm:flex-row sm:items-center">
+          <div>
+            <h3 class="text-lg font-bold">Catat perjalanan belajar anak</h3>
+            <p class="mt-1 text-sm text-[#55555A]">Buka Class Journey untuk menambah murid, memilih avatar, dan memberi poin.</p>
+          </div>
+          <a href="class-journey.html" class="shrink-0 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Buka Class Journey</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#E5E5EA] bg-[#F5F5F7] py-8">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#55555A] sm:px-6 lg:px-8">
+      <p>&copy; 2026 LesHub Indonesia. Seluruh hak cipta dilindungi.</p>
+      <a href="index.html" class="font-semibold text-[#0071E3] hover:underline">Kembali ke LesHub</a>
+    </div>
+  </footer>
+
+  <div id="game-modal" role="dialog" aria-modal="true" aria-labelledby="game-title" class="fixed inset-0 z-[70] hidden flex-col bg-white">
+    <div class="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-[#E5E5EA] px-4">
+      <button type="button" id="game-close" class="inline-flex items-center gap-1.5 rounded-full border border-[#E5E5EA] px-3.5 py-1.5 text-sm font-semibold hover:bg-[#F5F5F7]">&larr; Kembali ke KidsLab</button>
+      <p id="game-title" class="truncate text-sm font-bold"></p>
+      <span class="w-4"></span>
+    </div>
+    <iframe id="frame" title="Game KidsLab" allow="autoplay; fullscreen" class="w-full flex-1 border-0"></iframe>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+    const $ = s => document.querySelector(s);
+    const GAMES = [
+      { id: 'feed-cimol', title: 'Feed Cimol', cat: 'English', emoji: '🥕', grad: 'from-[#FFE9D6] to-[#FFC9A0]', ready: true, url: 'feed-cimol.html',
+        desc: 'Jawab kuis untuk dapat sekop, gali kebun, lalu beri makan Cimol yang lapar. Belajar nama sayuran dalam bahasa Inggris.' },
+      { id: 'word-hunt', title: 'Word Hunt', cat: 'English', emoji: '🔎', grad: 'from-[#DDEBFF] to-[#B9D6FF]', ready: false, desc: 'Temukan kata-kata tersembunyi di dalam kotak huruf sebelum waktu habis.' },
+      { id: 'spell-it', title: 'Spell It!', cat: 'English', emoji: '✏️', grad: 'from-[#E8F7DF] to-[#C5EBAE]', ready: false, desc: 'Susun huruf yang teracak menjadi kata yang benar dari gambar petunjuk.' },
+      { id: 'count-catch', title: 'Count & Catch', cat: 'Matematika', emoji: '🍎', grad: 'from-[#FFE0E0] to-[#FFB9B9]', ready: false, desc: 'Tangkap buah yang jatuh sesuai angka yang diminta. Latihan berhitung yang seru.' },
+      { id: 'number-jump', title: 'Number Jump', cat: 'Matematika', emoji: '🐸', grad: 'from-[#E4F6E8] to-[#B6E6C1]', ready: false, desc: 'Bantu si kodok melompat ke jawaban penjumlahan dan pengurangan yang benar.' },
+      { id: 'memory-match', title: 'Memory Match', cat: 'Logika', emoji: '🃏', grad: 'from-[#EEE4FF] to-[#D3BFFF]', ready: false, desc: 'Cocokkan pasangan kartu gambar dan kata. Melatih daya ingat dan fokus.' },
+      { id: 'shape-sorter', title: 'Shape Sorter', cat: 'Logika', emoji: '🔷', grad: 'from-[#FFF3CF] to-[#FFE18F]', ready: false, desc: 'Seret bentuk dan warna ke tempat yang tepat sebelum waktu habis.' }
+    ];
+    const CATS = ['Semua', 'English', 'Matematika', 'Logika'];
+    let filter = 'Semua';
+
+    function renderFilters() {
+      $('#filters').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" class="shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${c === filter ? 'border-[#1D1D1F] bg-[#1D1D1F] text-white' : 'border-[#E5E5EA] bg-white hover:bg-[#F5F5F7]'}">${c}</button>`).join('');
+    }
+    function renderGames() {
+      $('#games').innerHTML = GAMES.filter(g => filter === 'Semua' || g.cat === filter).map(g => `
+        <article class="flex flex-col overflow-hidden rounded-3xl border border-[#E5E5EA] bg-white">
+          <div class="flex h-32 items-center justify-center bg-gradient-to-br ${g.grad} text-6xl">${g.emoji}</div>
+          <div class="flex flex-1 flex-col p-5">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#55555A]">${g.cat}</span>
+              ${g.ready ? '<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Tersedia</span>' : '<span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">Segera hadir</span>'}
+            </div>
+            <h3 class="mt-2 text-lg font-bold">${g.title}</h3>
+            <p class="mt-1 flex-1 text-sm text-[#55555A]">${g.desc}</p>
+            ${g.ready ? `<button type="button" data-g="${g.id}" class="mt-4 rounded-full bg-[#0071E3] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0077ED] active:scale-[0.98]">Main sekarang</button>`
+              : `<button type="button" disabled class="mt-4 cursor-not-allowed rounded-full bg-[#F5F5F7] px-4 py-2.5 text-sm font-semibold text-[#6E6E73]">Segera hadir</button>`}
+          </div>
+        </article>`).join('');
+    }
+    function launch(id) {
+      const g = GAMES.find(x => x.id === id); if (!g || !g.ready) return;
+      $('#game-title').textContent = g.title;
+      $('#frame').src = g.url + '?embed=1';
+      const m = $('#game-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeGame() {
+      $('#frame').src = 'about:blank';
+      const m = $('#game-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    document.addEventListener('click', e => {
+      const f = e.target.closest('[data-c]'); if (f) { filter = f.dataset.c; renderFilters(); renderGames(); return; }
+      const p = e.target.closest('[data-g]'); if (p) launch(p.dataset.g);
+    });
+    $('#game-close').addEventListener('click', closeGame);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#game-modal').classList.contains('hidden')) closeGame(); });
+    renderFilters(); renderGames();
+  })();
+  </script>
+</body>
+</html>
