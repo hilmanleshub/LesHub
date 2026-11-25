@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Class Journey — Catat Perjalanan Belajar | LesHub</title>
-  <meta name="description" content="Class Journey dari LesHub: tambahkan murid, pilih avatar, dan beri poin untuk setiap pencapaian." />
+  <meta name="description" content="Class Journey dari LesHub: guru memberi poin dan orang tua memantau progres serta pencapaian anak." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🧭%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,43 +28,55 @@
         <span class="leading-tight"><span class="block text-base font-extrabold tracking-tight">Class Journey</span><span class="block text-[11px] font-medium text-[#6E6E73]">oleh LesHub</span></span>
       </a>
       <nav class="flex items-center gap-1.5 text-sm font-semibold">
-        <a href="kidslab.html" class="hidden rounded-full px-3 py-1.5 text-[#55555A] hover:bg-[#F5F5F7] sm:inline-block">KidsLab</a>
-        <a href="index.html" class="hidden rounded-full px-3 py-1.5 text-[#55555A] hover:bg-[#F5F5F7] sm:inline-block">LesHub</a>
-        <button type="button" data-act="settings" class="rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 hover:bg-[#F5F5F7]">Pengaturan</button>
+        <span id="role-chip" class="hidden rounded-full bg-[#EAF3FF] px-3 py-1.5 text-xs font-bold text-[#0071E3]"></span>
+        <button type="button" id="btn-sound" data-act="sound" aria-label="Suara" class="rounded-full border border-[#E5E5EA] bg-white px-3 py-1.5 hover:bg-[#F5F5F7]">🔊</button>
+        <button type="button" id="btn-settings" data-act="settings" class="hidden rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 hover:bg-[#F5F5F7]">Pengaturan</button>
+        <button type="button" id="btn-switch" data-act="switch" class="hidden rounded-full border border-[#E5E5EA] bg-white px-3.5 py-1.5 hover:bg-[#F5F5F7]">Ganti peran</button>
       </nav>
     </div>
   </header>
 
   <main class="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-    <div class="flex flex-wrap items-end justify-between gap-4">
-      <div class="min-w-0">
-        <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Kelas</p>
-        <h1 id="class-title" class="mt-1 truncate text-3xl font-extrabold tracking-tight sm:text-4xl">Kelas Saya</h1>
-        <p id="class-sub" class="mt-1 text-sm text-[#55555A]"></p>
+    <!-- Pilih peran -->
+    <section id="gate">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Class Journey</p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Selamat datang! Kamu masuk sebagai siapa?</h1>
+        <p class="mt-3 text-base text-[#55555A]">Guru mengelola kelas dan memberi poin. Orang tua memantau progres dan pencapaian anak.</p>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" id="btn-select" data-act="select-toggle" class="rounded-full border border-[#E5E5EA] bg-white px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Pilih beberapa</button>
-        <button type="button" data-act="class-award" class="rounded-full bg-[#FF9F1C] px-4 py-2 text-sm font-semibold text-white hover:brightness-95">⭐ Beri poin satu kelas</button>
-        <button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid</button>
+      <div class="mx-auto mt-8 grid max-w-3xl gap-5 sm:grid-cols-2">
+        <button type="button" data-act="role-teacher" class="rounded-3xl border border-[#E5E5EA] bg-white p-7 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#DDEBFF] text-4xl">🧑‍🏫</span>
+          <span class="mt-4 block text-xl font-bold">Saya Guru</span>
+          <span class="mt-1 block text-sm text-[#55555A]">Buat kelas, tambah dan hapus murid, beri poin, lihat peringkat, dan bagikan progres ke orang tua.</span>
+        </button>
+        <button type="button" data-act="role-parent" class="rounded-3xl border border-[#E5E5EA] bg-white p-7 text-left transition hover:-translate-y-0.5 hover:shadow-lg">
+          <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#FFE9D6] text-4xl">👨‍👩‍👧</span>
+          <span class="mt-4 block text-xl font-bold">Saya Orang Tua</span>
+          <span class="mt-1 block text-sm text-[#55555A]">Lihat poin, pencapaian, dan aktivitas belajar anak.</span>
+        </button>
       </div>
-    </div>
 
-    <div class="mt-6 inline-flex rounded-full border border-[#E5E5EA] bg-white p-1 text-sm font-semibold" role="tablist">
-      <button type="button" data-act="tab" data-t="class" id="tab-class" role="tab" class="rounded-full px-4 py-1.5">Kelas</button>
-      <button type="button" data-act="tab" data-t="board" id="tab-board" role="tab" class="rounded-full px-4 py-1.5">Peringkat</button>
-    </div>
-
-    <div id="selbar" class="mt-4 hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0071E3]/30 bg-[#EAF3FF] px-4 py-3">
-      <p class="text-sm font-semibold text-[#0071E3]"><span id="sel-count">0</span> murid dipilih</p>
-      <div class="flex flex-wrap gap-2">
-        <button type="button" data-act="sel-all" class="rounded-full border border-[#0071E3]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0071E3]">Pilih semua</button>
-        <button type="button" data-act="sel-award" class="rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-semibold text-white">Beri poin</button>
-        <button type="button" data-act="select-toggle" class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold text-[#1D1D1F]">Selesai</button>
+      <div id="parent-panel" class="mx-auto mt-6 hidden max-w-3xl rounded-3xl border border-[#E5E5EA] bg-white p-6">
+        <h2 class="text-lg font-bold">Lihat progres anak</h2>
+        <p class="mt-1 text-sm text-[#55555A]">Tempel link atau kode progres yang dikirim guru.</p>
+        <div class="mt-3 flex flex-wrap gap-2">
+          <input id="pc-code" type="text" autocomplete="off" placeholder="Tempel link atau kode di sini" class="min-w-0 flex-1 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+          <button type="button" data-act="parent-open" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Buka</button>
+        </div>
+        <p id="pc-err" class="mt-2 hidden text-xs font-medium text-red-600">Link atau kode tidak valid. Minta guru mengirim ulang.</p>
+        <div id="pc-local" class="mt-5 hidden"></div>
       </div>
-    </div>
+    </section>
 
-    <section id="view-class" class="mt-5" aria-label="Daftar murid"></section>
-    <section id="view-board" class="mt-5 hidden" aria-label="Peringkat kelas"></section>
+    <!-- Tampilan guru -->
+    <section id="teacher" class="hidden">
+      <div id="class-bar" class="flex flex-wrap items-center gap-2"></div>
+      <div id="t-body" class="mt-5"></div>
+    </section>
+
+    <!-- Tampilan orang tua -->
+    <section id="parent" class="hidden"></section>
   </main>
 
   <!-- Modal: tambah / edit murid -->
@@ -87,7 +99,7 @@
       </div>
       <p id="st-err" class="mt-3 hidden text-xs font-medium text-red-600"></p>
       <div class="mt-6 flex flex-wrap items-center gap-2">
-        <button type="button" id="st-save" data-act="st-save" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Simpan</button>
+        <button type="button" data-act="st-save" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Simpan</button>
         <button type="button" data-act="close" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Batal</button>
         <button type="button" id="st-bulk-toggle" data-act="bulk-toggle" class="rounded-full px-3 py-2.5 text-sm font-semibold text-[#0071E3] hover:underline">Tambah banyak sekaligus</button>
         <button type="button" id="st-del" data-act="st-del" class="ml-auto hidden rounded-full px-3 py-2.5 text-sm font-semibold text-red-600 hover:underline">Hapus murid</button>
@@ -95,35 +107,65 @@
     </div>
   </div>
 
-  <!-- Modal: beri poin -->
+  <!-- Modal: tambah / edit kelas -->
+  <div id="m-class" role="dialog" aria-modal="true" aria-labelledby="cl-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+      <h2 id="cl-title" class="text-xl font-bold">Tambah Kelas</h2>
+      <label for="cl-name" class="mt-5 block text-sm font-semibold">Nama kelas</label>
+      <input id="cl-name" type="text" maxlength="40" autocomplete="off" placeholder="Contoh: English Kids A" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+      <p id="cl-err" class="mt-2 hidden text-xs font-medium text-red-600">Nama kelas tidak boleh kosong.</p>
+      <div class="mt-6 flex flex-wrap items-center gap-2">
+        <button type="button" data-act="cl-save" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Simpan</button>
+        <button type="button" data-act="close" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Batal</button>
+        <button type="button" id="cl-del" data-act="cl-del" class="ml-auto hidden rounded-full px-3 py-2.5 text-sm font-semibold text-red-600 hover:underline">Hapus kelas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: give points (English) -->
   <div id="m-fb" role="dialog" aria-modal="true" aria-labelledby="fb-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
     <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
     <div class="relative max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div id="fb-title" class="flex min-w-0 items-center gap-3"></div>
-        <button type="button" data-act="close" aria-label="Tutup" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] hover:bg-[#F5F5F7]">&times;</button>
+        <button type="button" data-act="close" aria-label="Close" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#E5E5EA] hover:bg-[#F5F5F7]">&times;</button>
       </div>
-      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-emerald-700">Hebat!</p>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-emerald-700">Great job!</p>
       <div id="fb-pos" class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
-      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-red-700">Perlu ditingkatkan</p>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-red-700">Needs work</p>
       <div id="fb-neg" class="mt-2 grid grid-cols-2 gap-2.5 sm:grid-cols-3"></div>
-      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Poin bebas</p>
+      <p class="mt-5 text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Custom points</p>
       <div class="mt-2 flex flex-wrap gap-2">
-        <input id="fb-cl" type="text" maxlength="40" placeholder="Alasan (opsional)" class="min-w-0 flex-1 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
-        <input id="fb-cn" type="number" min="-50" max="50" value="1" aria-label="Jumlah poin" class="w-24 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
-        <button type="button" data-act="custom" class="rounded-full bg-[#1D1D1F] px-4 py-2 text-sm font-semibold text-white">Beri</button>
+        <input id="fb-cl" type="text" maxlength="40" placeholder="Reason (optional)" class="min-w-0 flex-1 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+        <input id="fb-cn" type="number" min="-50" max="50" value="1" aria-label="Points" class="w-24 rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3 py-2 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+        <button type="button" id="fb-give" data-act="custom" class="rounded-full bg-[#1D1D1F] px-4 py-2 text-sm font-semibold text-white">Give</button>
       </div>
       <div id="fb-hist" class="mt-5 hidden"></div>
     </div>
   </div>
 
-  <!-- Modal: pengaturan -->
+  <!-- Modal: bagikan ke orang tua -->
+  <div id="m-share" role="dialog" aria-modal="true" aria-labelledby="sh-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
+    <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
+    <div class="relative w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl">
+      <h2 id="sh-title" class="text-xl font-bold">Bagikan ke orang tua</h2>
+      <p class="mt-1 text-sm text-[#55555A]">Link ini menampilkan progres <b id="sh-name"></b> saat ini. Orang tua cukup membukanya, tanpa perlu akun.</p>
+      <input id="sh-link" type="text" readonly class="mt-4 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-xs outline-none" />
+      <div class="mt-3 flex flex-wrap gap-2">
+        <button type="button" data-act="copy" class="rounded-full bg-[#0071E3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0077ED]">Salin link</button>
+        <a id="sh-wa" href="#" target="_blank" rel="noopener" class="rounded-full border border-[#E5E5EA] px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Kirim lewat WhatsApp</a>
+      </div>
+      <p class="mt-4 rounded-xl bg-amber-50 px-3 py-2 text-xs text-amber-800">Link berisi data progres pada saat dibuat. Setelah ada poin baru, buat dan kirim link baru supaya orang tua melihat yang terbaru.</p>
+      <div class="mt-5"><button type="button" data-act="close" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Tutup</button></div>
+    </div>
+  </div>
+
+  <!-- Modal: pengaturan guru -->
   <div id="m-set" role="dialog" aria-modal="true" aria-labelledby="set-title" class="fixed inset-0 z-[60] hidden items-center justify-center p-4">
     <div class="absolute inset-0 modal-backdrop" data-act="close"></div>
     <div class="relative max-h-[92vh] w-full max-w-md overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl">
-      <h2 id="set-title" class="text-xl font-bold">Pengaturan Kelas</h2>
-      <label for="set-class" class="mt-5 block text-sm font-semibold">Nama kelas</label>
-      <input id="set-class" type="text" maxlength="40" class="mt-1.5 w-full rounded-xl border border-[#E5E5EA] bg-[#F5F5F7] px-3.5 py-2.5 text-sm outline-none focus:border-[#0071E3] focus:bg-white" />
+      <h2 id="set-title" class="text-xl font-bold">Pengaturan</h2>
       <p class="mt-5 text-sm font-semibold">Cadangan data</p>
       <p class="mt-1 text-xs text-[#6E6E73]">Data tersimpan di browser perangkat ini. Unduh cadangan agar aman, atau pindahkan ke perangkat lain.</p>
       <div class="mt-3 flex flex-wrap gap-2">
@@ -133,8 +175,8 @@
       </div>
       <p class="mt-5 text-sm font-semibold">Atur ulang</p>
       <div class="mt-3 flex flex-wrap gap-2">
-        <button type="button" data-act="reset-points" class="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">Reset semua poin</button>
-        <button type="button" data-act="del-all" class="rounded-full border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">Hapus semua murid</button>
+        <button type="button" data-act="reset-points" class="rounded-full border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-800">Reset poin kelas ini</button>
+        <button type="button" data-act="del-all" class="rounded-full border border-red-300 bg-red-50 px-4 py-2 text-sm font-semibold text-red-700">Hapus semua data</button>
       </div>
       <div class="mt-6"><button type="button" data-act="close" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">Selesai</button></div>
     </div>
@@ -145,11 +187,12 @@
   <script>
   (function () {
     'use strict';
-    const KEY = 'leshub_classjourney_v1';
+    const KEY = 'leshub_classjourney_v2', OLD = 'leshub_classjourney_v1', SKEY = 'leshub_cj_sound';
     const $ = (s, r = document) => r.querySelector(s);
     const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-    /* ---------- Avatar monster (18 pilihan) ---------- */
+    /* ---------- Avatar ---------- */
     const AV_COLORS = [["#f58673","#7b5fe0","#f9a996"],["#7aa7ff","#ffb02e","#c7dbff"],["#6fd08c","#7b5fe0","#c4f0d0"],["#ffc857","#ff7a59","#ffe6a8"],["#c08cf0","#ffb02e","#e6d0fa"],["#5ed3d3","#f58673","#bff0f0"],["#ff8fb1","#7b5fe0","#ffd0df"],["#a0b4c8","#ff7a59","#dde6ee"],["#b9d94a","#7b5fe0","#e3f1a8"],["#f2a65a","#2f7d6b","#fbd3a5"],["#7fd1f7","#ff6b9a","#c9ecfc"],["#e9707a","#ffc857","#f8c0c4"]];
     const AV_BG = ['#FFE9D6', '#DDEBFF', '#E4F6E8', '#FFF3CF', '#EEE4FF', '#D6F5F5'];
     const AV_COUNT = 18;
@@ -161,100 +204,238 @@
       return `<svg viewBox="0 0 64 64" aria-hidden="true" class="h-full w-full">${top}<rect x="8" y="12" width="48" height="46" rx="22" fill="${c[0]}"/><ellipse cx="32" cy="48" rx="15" ry="9" fill="${c[2]}"/><circle cx="23" cy="31" r="7" fill="#fbf8e6"/><circle cx="41" cy="31" r="7" fill="#fbf8e6"/><circle cx="24.5" cy="32" r="3.6" fill="#4b3a66"/><circle cx="39.5" cy="32" r="3.6" fill="#4b3a66"/><circle cx="25.8" cy="30.6" r="1.1" fill="#fff"/><circle cx="40.8" cy="30.6" r="1.1" fill="#fff"/><circle cx="15" cy="41" r="4" fill="#fff" opacity=".28"/><circle cx="49" cy="41" r="4" fill="#fff" opacity=".28"/><path d="M26 42q6 6 12 0" stroke="#2b2350" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
     }
 
-    /* ---------- Tingkat perjalanan & keterampilan ---------- */
-    const RANKS = [{ min: 0, name: 'Pemula', emoji: '🌱' }, { min: 50, name: 'Bintang', emoji: '⭐' }, { min: 100, name: 'Juara', emoji: '🏅' }, { min: 200, name: 'Pahlawan', emoji: '🦸' }, { min: 500, name: 'Legenda', emoji: '👑' }];
+    /* ---------- Journey, skills, achievements ---------- */
+    const RANKS = [{ min: 0, name: 'Sprout', emoji: '🌱' }, { min: 50, name: 'Star', emoji: '⭐' }, { min: 100, name: 'Champion', emoji: '🏅' }, { min: 200, name: 'Hero', emoji: '🦸' }, { min: 500, name: 'Legend', emoji: '👑' }];
     function rankOf(p) { let r = RANKS[0], nx = null; RANKS.forEach((x, i) => { if (p >= x.min) { r = x; nx = RANKS[i + 1] || null; } }); return { r, nx }; }
-    const POS = [{ l: 'Membantu teman', p: 1, e: '🤝' }, { l: 'Jawaban hebat', p: 2, e: '💡' }, { l: 'Kerja sama', p: 1, e: '👥' }, { l: 'Fokus belajar', p: 1, e: '🎯' },
-      { l: 'Aktif bertanya', p: 1, e: '🙋' }, { l: 'Pantang menyerah', p: 2, e: '💪' }, { l: 'Sopan & santun', p: 1, e: '💛' }, { l: 'Tugas selesai', p: 2, e: '📘' }];
-    const NEG = [{ l: 'Kurang fokus', p: -1, e: '😶' }, { l: 'Berbicara saat belajar', p: -1, e: '🗣️' }, { l: 'Terlambat', p: -1, e: '⏰' }];
+    const POS = [{ l: 'Helping others', p: 1, e: '🤝' }, { l: 'Great answer', p: 2, e: '💡' }, { l: 'Teamwork', p: 1, e: '👥' }, { l: 'On task', p: 1, e: '🎯' },
+      { l: 'Participating', p: 1, e: '🙋' }, { l: 'Never giving up', p: 2, e: '💪' }, { l: 'Being polite', p: 1, e: '💛' }, { l: 'Homework done', p: 2, e: '📘' }];
+    const NEG = [{ l: 'Off task', p: -1, e: '😶' }, { l: 'Talking out of turn', p: -1, e: '🗣️' }, { l: 'Late', p: -1, e: '⏰' }];
+    const EMO = {}; POS.concat(NEG).forEach(x => { EMO[x.l] = x.e; });
+    const BADGES = [
+      { e: '🤝', n: 'Super Helper', d: 'Help others 5 times', k: 'Helping others', need: 5 },
+      { e: '💡', n: 'Bright Mind', d: 'Give 5 great answers', k: 'Great answer', need: 5 },
+      { e: '👥', n: 'Team Player', d: 'Show teamwork 5 times', k: 'Teamwork', need: 5 },
+      { e: '🎯', n: 'Focus Master', d: 'Stay on task 5 times', k: 'On task', need: 5 },
+      { e: '🙋', n: 'Active Learner', d: 'Participate 5 times', k: 'Participating', need: 5 },
+      { e: '💪', n: 'Never Give Up', d: 'Keep trying 3 times', k: 'Never giving up', need: 3 },
+      { e: '💛', n: 'Polite Star', d: 'Be polite 5 times', k: 'Being polite', need: 5 },
+      { e: '📘', n: 'Homework Hero', d: 'Finish homework 5 times', k: 'Homework done', need: 5 }
+    ];
+    const OLDMAP = { 'Membantu teman': 'Helping others', 'Jawaban hebat': 'Great answer', 'Kerja sama': 'Teamwork', 'Fokus belajar': 'On task', 'Aktif bertanya': 'Participating', 'Pantang menyerah': 'Never giving up', 'Sopan & santun': 'Being polite', 'Tugas selesai': 'Homework done', 'Kurang fokus': 'Off task', 'Berbicara saat belajar': 'Talking out of turn', 'Terlambat': 'Late' };
+
+    /* ---------- Suara ---------- */
+    let soundOn = true; try { soundOn = localStorage.getItem(SKEY) !== '0'; } catch (e) {}
+    let AC = null;
+    function ac() { if (!soundOn) return null; try { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { return null; } return AC; }
+    function bell(f, t0, d, vol) {
+      const c = ac(); if (!c) return; const t = c.currentTime + t0;
+      [[1, 1], [2.76, 0.35], [5.4, 0.12]].forEach(([m, a]) => {
+        const o = c.createOscillator(), g = c.createGain();
+        o.type = 'sine'; o.frequency.value = f * m;
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * a, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+      });
+    }
+    function sndPlus(n) { const notes = [784, 988, 1175, 1568], k = n >= 5 ? 4 : n >= 2 ? 3 : 2; for (let i = 0; i < k; i++) bell(notes[i], i * 0.09, 0.65, 0.2); }
+    function sndMinus() {
+      const c = ac(); if (!c) return;
+      [[330, 200, 0], [247, 150, 0.2]].forEach(([f1, f2, t0]) => {
+        const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + t0;
+        o.type = 'triangle'; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + 0.3);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.2, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.36);
+        o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.4);
+      });
+    }
 
     /* ---------- Data ---------- */
-    let db = { v: 1, className: 'Kelas Saya', students: [] };
-    let tab = 'class', selMode = false, sel = new Set(), editId = null, selAv = 0, bulk = false, targets = [], lastAward = null;
-    function load() { try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && Array.isArray(d.students)) db = d; } catch (e) {} }
+    let db = { v: 2, classes: [], activeClass: null };
+    let role = null, parentRef = null, parentSnap = null;
+    let tab = 'class', selMode = false, sel = new Set(), editId = null, editClassId = null, selAv = 0, bulk = false, targets = [], lastAward = null;
+    const cls = () => db.classes.find(c => c.id === db.activeClass) || null;
+    const stu = id => { const c = cls(); return c ? c.students.find(s => s.id === id) : null; };
+    function fixStudent(s) {
+      s.log = (Array.isArray(s.log) ? s.log : []).map(x => ({ t: +x.t || 0, l: OLDMAP[x.l] || String(x.l || ''), p: Math.round(+x.p || 0) })).slice(0, 50);
+      if (!s.sk || typeof s.sk !== 'object') { s.sk = {}; s.log.forEach(x => { if (x.p > 0 && POS.some(p => p.l === x.l)) s.sk[x.l] = (s.sk[x.l] || 0) + 1; }); }
+      return s;
+    }
+    function load() {
+      try {
+        let d = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if (!d) { const o = JSON.parse(localStorage.getItem(OLD) || 'null'); if (o && Array.isArray(o.students)) d = { v: 2, classes: [{ id: uid(), name: o.className || 'My Class', students: o.students }], activeClass: null }; }
+        if (d && Array.isArray(d.classes)) {
+          d.classes.forEach(c => { c.students = (c.students || []).map(fixStudent); });
+          if (!d.classes.find(c => c.id === d.activeClass)) d.activeClass = d.classes[0] ? d.classes[0].id : null;
+          db = d;
+        }
+      } catch (e) {}
+    }
     function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} }
-    const uid = () => 's' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const get = id => db.students.find(s => s.id === id);
     let toastT;
     function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2400); }
 
-    /* ---------- Render ---------- */
-    function renderHead() {
-      $('#class-title').textContent = db.className || 'Kelas Saya';
-      const total = db.students.reduce((a, s) => a + s.points, 0);
-      $('#class-sub').textContent = db.students.length ? `${db.students.length} murid • total ${total} poin` : 'Belum ada murid';
-      $('#btn-select').textContent = selMode ? 'Batal memilih' : 'Pilih beberapa';
-      ['class', 'board'].forEach(t => { const b = $('#tab-' + t); b.className = 'rounded-full px-4 py-1.5 ' + (t === tab ? 'bg-[#1D1D1F] text-white' : 'text-[#55555A] hover:bg-[#F5F5F7]'); b.setAttribute('aria-selected', t === tab); });
-      const bar = $('#selbar'); bar.classList.toggle('hidden', !selMode); bar.classList.toggle('flex', selMode); $('#sel-count').textContent = sel.size;
+    /* ---------- Link progres untuk orang tua ---------- */
+    const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+    const snapOf = (s, c) => ({ n: s.name, a: s.avatar, p: s.points, c: c.name, l: s.log.slice(0, 25).map(x => [x.t, x.l, x.p]), k: s.sk, t: Date.now() });
+    function cleanSnap(o) {
+      if (!o || typeof o.n !== 'string') return null;
+      const sk = {}; if (o.k && typeof o.k === 'object') Object.entries(o.k).slice(0, 20).forEach(([k, v]) => { sk[String(k).slice(0, 40)] = Math.max(0, Math.round(+v || 0)); });
+      return { name: o.n.slice(0, 24), avatar: Math.abs(Math.round(+o.a || 0)) % AV_COUNT, points: Math.max(0, Math.round(+o.p || 0)), className: String(o.c || '').slice(0, 40),
+        log: (Array.isArray(o.l) ? o.l : []).slice(0, 25).map(x => ({ t: +x[0] || 0, l: String(x[1] || '').slice(0, 40), p: Math.round(+x[2] || 0) })), sk, updated: +o.t || 0 };
     }
-    function renderClass() {
-      const box = $('#view-class');
-      if (!db.students.length) {
-        box.innerHTML = `<div class="rounded-3xl border border-dashed border-[#C7C7CC] bg-white px-6 py-14 text-center">
-          <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#EAF3FF] text-4xl">🧭</div>
-          <h2 class="mt-4 text-xl font-bold">Mulai perjalanan kelasmu</h2>
-          <p class="mx-auto mt-1 max-w-sm text-sm text-[#55555A]">Tambahkan nama murid dan pilih avatarnya, lalu beri poin untuk setiap pencapaian.</p>
-          <div class="mt-5 flex flex-wrap justify-center gap-2">
-            <button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid pertama</button>
-            <button type="button" data-act="add-bulk" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Tambah banyak sekaligus</button>
-          </div></div>`;
+    function parseCode(str) {
+      str = String(str || '').trim(); const i = str.indexOf('#parent='); if (i >= 0) str = str.slice(i + 8);
+      try { return cleanSnap(b64d(str)); } catch (e) { return null; }
+    }
+
+    /* ---------- Tampilan: peran ---------- */
+    function setRole(r) { role = r; try { r ? sessionStorage.setItem('cj_role', r) : sessionStorage.removeItem('cj_role'); } catch (e) {} }
+    function renderLocalChildren() {
+      const box = $('#pc-local'), items = [];
+      db.classes.forEach(c => c.students.forEach(s => items.push({ c, s })));
+      if (!items.length) { box.classList.add('hidden'); return; }
+      box.classList.remove('hidden');
+      box.innerHTML = `<p class="text-sm font-semibold">Atau pilih anak di perangkat ini</p><div class="mt-3 flex flex-wrap gap-2">` + items.map(({ c, s }) => `<button type="button" data-act="parent-pick" data-c="${c.id}" data-s="${s.id}" class="flex items-center gap-2 rounded-full border border-[#E5E5EA] bg-[#F5F5F7] py-1 pl-1 pr-3.5 text-sm font-semibold hover:bg-[#EAF3FF]"><span class="h-8 w-8">${avatarSVG(s.avatar)}</span>${esc(s.name)}<span class="text-xs font-normal text-[#6E6E73]">${esc(c.name)}</span></button>`).join('') + `</div>`;
+    }
+
+    /* ---------- Tampilan: guru ---------- */
+    function renderTeacher() {
+      const c = cls();
+      $('#class-bar').innerHTML = db.classes.map(x => `<button type="button" data-act="class-pick" data-id="${x.id}" class="rounded-full border px-4 py-1.5 text-sm font-semibold ${x.id === db.activeClass ? 'border-[#1D1D1F] bg-[#1D1D1F] text-white' : 'border-[#E5E5EA] bg-white hover:bg-[#F5F5F7]'}">${esc(x.name)} <span class="opacity-60">${x.students.length}</span></button>`).join('')
+        + `<button type="button" data-act="class-add" class="rounded-full border border-dashed border-[#0071E3] px-4 py-1.5 text-sm font-semibold text-[#0071E3] hover:bg-[#EAF3FF]">+ Kelas</button>`;
+      const body = $('#t-body');
+      if (!c) {
+        body.innerHTML = `<div class="rounded-3xl border border-dashed border-[#C7C7CC] bg-white px-6 py-14 text-center"><div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#EAF3FF] text-4xl">🏫</div>
+          <h2 class="mt-4 text-xl font-bold">Buat kelas pertamamu</h2><p class="mx-auto mt-1 max-w-sm text-sm text-[#55555A]">Mulai dengan membuat kelas, lalu tambahkan murid dan beri poin.</p>
+          <button type="button" data-act="class-add" class="mt-5 rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Buat kelas</button></div>`;
         return;
       }
-      box.innerHTML = `<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">` + db.students.map(s => {
+      const total = c.students.reduce((a, s) => a + s.points, 0);
+      let h = `<div class="flex flex-wrap items-end justify-between gap-4"><div class="min-w-0"><h1 class="truncate text-3xl font-extrabold tracking-tight sm:text-4xl">${esc(c.name)}</h1>
+        <p class="mt-1 text-sm text-[#55555A]">${c.students.length ? `${c.students.length} murid • total ${total} poin` : 'Belum ada murid'}</p></div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-act="select-toggle" class="rounded-full border border-[#E5E5EA] bg-white px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">${selMode ? 'Batal memilih' : 'Pilih beberapa'}</button>
+          <button type="button" data-act="class-award" class="rounded-full bg-[#FF9F1C] px-4 py-2 text-sm font-semibold text-white hover:brightness-95">⭐ Give points to class</button>
+          <button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-4 py-2 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid</button>
+          <button type="button" data-act="class-edit" class="rounded-full border border-[#E5E5EA] bg-white px-4 py-2 text-sm font-semibold hover:bg-[#F5F5F7]">Edit kelas</button></div></div>
+        <div class="mt-6 inline-flex rounded-full border border-[#E5E5EA] bg-white p-1 text-sm font-semibold" role="tablist">
+          ${[['class', 'Kelas'], ['board', 'Peringkat']].map(([t, n]) => `<button type="button" data-act="tab" data-t="${t}" role="tab" aria-selected="${t === tab}" class="rounded-full px-4 py-1.5 ${t === tab ? 'bg-[#1D1D1F] text-white' : 'text-[#55555A] hover:bg-[#F5F5F7]'}">${n}</button>`).join('')}</div>`;
+      if (selMode) h += `<div class="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#0071E3]/30 bg-[#EAF3FF] px-4 py-3"><p class="text-sm font-semibold text-[#0071E3]">${sel.size} murid dipilih</p>
+        <div class="flex flex-wrap gap-2"><button type="button" data-act="sel-all" class="rounded-full border border-[#0071E3]/30 bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0071E3]">Pilih semua</button>
+        <button type="button" data-act="sel-award" class="rounded-full bg-[#0071E3] px-3.5 py-1.5 text-xs font-semibold text-white">Give points</button>
+        <button type="button" data-act="select-toggle" class="rounded-full bg-white px-3.5 py-1.5 text-xs font-semibold">Selesai</button></div></div>`;
+      h += `<div class="mt-5">` + (tab === 'class' ? classGrid(c) : board(c)) + `</div>`;
+      body.innerHTML = h;
+      if (lastAward) {
+        lastAward.ids.forEach(id => { const el = body.querySelector(`[data-id="${id}"]`); if (!el) return;
+          const f = document.createElement('span'); f.className = 'float-pts'; f.style.color = lastAward.pts >= 0 ? '#16a34a' : '#dc2626'; f.textContent = (lastAward.pts > 0 ? '+' : '') + lastAward.pts; el.appendChild(f); el.classList.add('bump'); });
+        lastAward = null;
+      }
+    }
+    function classGrid(c) {
+      if (!c.students.length) return `<div class="rounded-3xl border border-dashed border-[#C7C7CC] bg-white px-6 py-12 text-center"><div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EAF3FF] text-3xl">🧭</div>
+        <h2 class="mt-3 text-lg font-bold">Kelas ini masih kosong</h2><p class="mt-1 text-sm text-[#55555A]">Tambahkan murid dan pilih avatarnya.</p>
+        <div class="mt-4 flex flex-wrap justify-center gap-2"><button type="button" data-act="add" class="rounded-full bg-[#0071E3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#0077ED]">+ Tambah murid</button>
+        <button type="button" data-act="add-bulk" class="rounded-full border border-[#E5E5EA] px-5 py-2.5 text-sm font-semibold hover:bg-[#F5F5F7]">Tambah banyak sekaligus</button></div></div>`;
+      return `<div class="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">` + c.students.map(s => {
         const { r } = rankOf(s.points), on = selMode && sel.has(s.id);
         return `<button type="button" data-act="card" data-id="${s.id}" class="relative rounded-3xl border bg-white p-4 text-center shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${on ? 'border-[#0071E3] ring-4 ring-[#0071E3]/25' : 'border-[#E5E5EA]'}">
           ${selMode ? `<span class="absolute left-3 top-3 flex h-6 w-6 items-center justify-center rounded-full border-2 text-xs font-bold ${on ? 'border-[#0071E3] bg-[#0071E3] text-white' : 'border-[#D2D2D7] bg-white'}">${on ? '✓' : ''}</span>` : ''}
           <div class="mx-auto h-24 w-24 rounded-full p-2" style="background:${AV_BG[s.avatar % 6]}">${avatarSVG(s.avatar)}</div>
-          <p class="mt-3 truncate text-base font-bold">${esc(s.name)}</p>
-          <p class="mt-0.5 text-xs text-[#55555A]">${r.emoji} ${r.name}</p>
+          <p class="mt-3 truncate text-base font-bold">${esc(s.name)}</p><p class="mt-0.5 text-xs text-[#55555A]">${r.emoji} ${r.name}</p>
           <span class="mt-2 inline-block rounded-full bg-[#FFF3CF] px-3 py-1 text-sm font-extrabold text-[#B45309]">⭐ ${s.points}</span></button>`;
       }).join('') + `</div>`;
-      if (lastAward) {
-        lastAward.ids.forEach(id => {
-          const el = box.querySelector(`[data-id="${id}"]`); if (!el) return;
-          const f = document.createElement('span'); f.className = 'float-pts'; f.style.color = lastAward.pts >= 0 ? '#16a34a' : '#dc2626';
-          f.textContent = (lastAward.pts > 0 ? '+' : '') + lastAward.pts; el.appendChild(f); el.classList.add('bump');
-        });
-        lastAward = null;
-      }
     }
-    function renderBoard() {
-      const box = $('#view-board');
-      if (!db.students.length) { box.innerHTML = `<p class="rounded-3xl bg-white p-8 text-center text-sm text-[#55555A]">Belum ada murid. Tambahkan murid untuk melihat peringkat.</p>`; return; }
-      const list = [...db.students].sort((a, b) => b.points - a.points), max = Math.max(1, list[0].points), medals = ['🥇', '🥈', '🥉'];
-      box.innerHTML = `<ol class="space-y-2.5">` + list.map((s, i) => {
-        const { r } = rankOf(s.points);
-        return `<li class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3">
-          <span class="w-7 text-center text-lg font-bold">${medals[i] || (i + 1)}</span>
+    function board(c) {
+      if (!c.students.length) return `<p class="rounded-3xl bg-white p-8 text-center text-sm text-[#55555A]">Belum ada murid di kelas ini.</p>`;
+      const list = [...c.students].sort((a, b) => b.points - a.points), max = Math.max(1, list[0].points), medals = ['🥇', '🥈', '🥉'];
+      return `<ol class="space-y-2.5">` + list.map((s, i) => { const { r } = rankOf(s.points);
+        return `<li class="flex items-center gap-3 rounded-2xl border border-[#E5E5EA] bg-white px-4 py-3"><span class="w-7 text-center text-lg font-bold">${medals[i] || (i + 1)}</span>
           <span class="h-12 w-12 shrink-0 rounded-full p-1" style="background:${AV_BG[s.avatar % 6]}">${avatarSVG(s.avatar)}</span>
           <span class="min-w-0 flex-1"><span class="flex items-baseline justify-between gap-2"><span class="truncate text-sm font-bold">${esc(s.name)}</span><span class="shrink-0 text-xs text-[#55555A]">${r.emoji} ${r.name}</span></span>
-            <span class="mt-1.5 block h-2 overflow-hidden rounded-full bg-[#F5F5F7]"><span class="block h-full rounded-full bg-[#0071E3]" style="width:${Math.round(s.points / max * 100)}%"></span></span></span>
-          <span class="w-14 text-right text-base font-extrabold text-[#B45309]">⭐ ${s.points}</span></li>`;
-      }).join('') + `</ol>`;
+          <span class="mt-1.5 block h-2 overflow-hidden rounded-full bg-[#F5F5F7]"><span class="block h-full rounded-full bg-[#0071E3]" style="width:${Math.round(s.points / max * 100)}%"></span></span></span>
+          <span class="w-14 text-right text-base font-extrabold text-[#B45309]">⭐ ${s.points}</span></li>`; }).join('') + `</ol>`;
     }
+
+    /* ---------- Tampilan: orang tua ---------- */
+    function childData() {
+      if (parentRef) { const c = db.classes.find(x => x.id === parentRef.c), s = c && c.students.find(x => x.id === parentRef.s); if (s) return { name: s.name, avatar: s.avatar, points: s.points, className: c.name, log: s.log, sk: s.sk, updated: Date.now() }; }
+      return parentSnap;
+    }
+    const fdate = t => t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : '';
+    function renderParent() {
+      const d = childData(), box = $('#parent');
+      if (!d) { box.innerHTML = ''; return; }
+      const { r, nx } = rankOf(d.points);
+      const pct = nx ? Math.round((d.points - r.min) / (nx.min - r.min) * 100) : 100;
+      const pos = d.log.filter(x => x.p > 0).length, neg = d.log.filter(x => x.p < 0).length;
+      const top = Object.entries(d.sk).sort((a, b) => b[1] - a[1])[0];
+      const unlocked = BADGES.filter(b => (d.sk[b.k] || 0) >= b.need).length;
+      box.innerHTML = `
+        <div class="rounded-3xl border border-[#E5E5EA] bg-white p-6">
+          <div class="flex flex-wrap items-center gap-5">
+            <div class="h-28 w-28 shrink-0 rounded-full p-2.5" style="background:${AV_BG[d.avatar % 6]}">${avatarSVG(d.avatar)}</div>
+            <div class="min-w-0 flex-1"><p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">Progres belajar</p>
+              <h1 class="truncate text-3xl font-extrabold tracking-tight">${esc(d.name)}</h1>
+              <p class="text-sm text-[#55555A]">${esc(d.className)}${d.updated ? ` • Updated ${fdate(d.updated)}` : ''}</p></div>
+            <div class="rounded-2xl bg-[#FFF3CF] px-6 py-4 text-center"><p class="text-4xl font-extrabold text-[#B45309]">⭐ ${d.points}</p><p class="text-xs font-semibold text-[#92400E]">total points</p></div>
+          </div>
+        </div>
+        <div class="mt-5 grid gap-5 lg:grid-cols-5">
+          <div class="rounded-3xl border border-[#E5E5EA] bg-white p-6 lg:col-span-3">
+            <h2 class="text-lg font-bold">Journey Progress</h2>
+            <p class="mt-0.5 text-sm text-[#55555A]">Perjalanan belajar naik tingkat seiring bertambahnya poin.</p>
+            <div class="mt-5 flex items-start justify-between">${RANKS.map(x => `<div class="flex w-16 flex-col items-center text-center"><span class="flex h-12 w-12 items-center justify-center rounded-full text-2xl ${d.points >= x.min ? 'bg-[#FFF3CF] ring-2 ring-[#FF9F1C]' : 'bg-[#F5F5F7] opacity-50 grayscale'}">${x.emoji}</span><span class="mt-1 text-xs font-bold">${x.name}</span><span class="text-[10px] text-[#6E6E73]">${x.min} pts</span></div>`).join('')}</div>
+            <div class="mt-5 h-3 overflow-hidden rounded-full bg-[#F5F5F7]"><div class="h-full rounded-full bg-[#0071E3]" style="width:${pct}%"></div></div>
+            <p class="mt-2 text-sm font-semibold">${r.emoji} ${r.name}${nx ? ` <span class="font-normal text-[#55555A]">• ${nx.min - d.points} points to ${nx.name} ${nx.emoji}</span>` : ' <span class="font-normal text-[#55555A]">• Top rank reached!</span>'}</p>
+          </div>
+          <div class="grid grid-cols-3 gap-3 lg:col-span-2 lg:grid-cols-1">
+            <div class="rounded-3xl border border-[#E5E5EA] bg-white p-4"><p class="text-2xl font-extrabold text-emerald-600">${pos}</p><p class="text-xs text-[#55555A]">great moments</p></div>
+            <div class="rounded-3xl border border-[#E5E5EA] bg-white p-4"><p class="text-2xl font-extrabold text-red-600">${neg}</p><p class="text-xs text-[#55555A]">needs-work moments</p></div>
+            <div class="rounded-3xl border border-[#E5E5EA] bg-white p-4"><p class="truncate text-base font-extrabold">${top ? `${EMO[top[0]] || '⭐'} ${esc(top[0])}` : '—'}</p><p class="text-xs text-[#55555A]">top strength${top ? ` (${top[1]}x)` : ''}</p></div>
+          </div>
+        </div>
+        <div class="mt-5 rounded-3xl border border-[#E5E5EA] bg-white p-6">
+          <div class="flex items-baseline justify-between gap-2"><h2 class="text-lg font-bold">Achievements</h2><p class="text-sm font-semibold text-[#55555A]">${unlocked}/${BADGES.length} unlocked</p></div>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">${BADGES.map(b => { const n = d.sk[b.k] || 0, on = n >= b.need;
+            return `<div class="rounded-2xl border p-4 text-center ${on ? 'border-[#FF9F1C]/50 bg-[#FFF8E6]' : 'border-[#E5E5EA] bg-[#F5F5F7]'}"><span class="flex h-14 w-14 mx-auto items-center justify-center rounded-full text-3xl ${on ? 'bg-white shadow' : 'bg-white opacity-50 grayscale'}">${b.e}</span>
+              <p class="mt-2 text-sm font-bold">${b.n}</p><p class="text-[11px] text-[#55555A]">${b.d}</p>
+              <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white"><div class="h-full rounded-full ${on ? 'bg-[#FF9F1C]' : 'bg-[#0071E3]'}" style="width:${Math.min(100, Math.round(n / b.need * 100))}%"></div></div>
+              <p class="mt-1 text-[11px] font-semibold ${on ? 'text-[#B45309]' : 'text-[#6E6E73]'}">${on ? 'Unlocked!' : Math.min(n, b.need) + '/' + b.need}</p></div>`; }).join('')}</div>
+        </div>
+        <div class="mt-5 rounded-3xl border border-[#E5E5EA] bg-white p-6">
+          <h2 class="text-lg font-bold">Recent Activities</h2>
+          ${d.log.length ? `<ul class="mt-4 space-y-2">` + d.log.map(x => `<li class="flex items-center gap-3 rounded-2xl bg-[#F5F5F7] px-4 py-2.5"><span class="text-xl">${EMO[x.l] || '⭐'}</span><span class="min-w-0 flex-1 truncate text-sm font-semibold">${esc(x.l)}</span><span class="text-xs text-[#6E6E73]">${fdate(x.t)}</span><span class="w-10 text-right text-sm font-extrabold ${x.p >= 0 ? 'text-emerald-600' : 'text-red-600'}">${x.p > 0 ? '+' : ''}${x.p}</span></li>`).join('') + `</ul>` : `<p class="mt-3 text-sm text-[#55555A]">Belum ada aktivitas tercatat.</p>`}
+        </div>
+        <p class="mt-5 text-center text-xs text-[#6E6E73]">Progres ini dibagikan oleh guru. Untuk data terbaru, minta guru mengirim link baru.</p>`;
+    }
+
+    /* ---------- Render utama ---------- */
     function render() {
-      renderHead();
-      $('#view-class').classList.toggle('hidden', tab !== 'class'); $('#view-board').classList.toggle('hidden', tab !== 'board');
-      if (tab === 'class') renderClass(); else renderBoard();
+      const show = id => ['#gate', '#teacher', '#parent'].forEach(s => $(s).classList.toggle('hidden', s !== id));
+      $('#role-chip').classList.toggle('hidden', !role); $('#role-chip').textContent = role === 'teacher' ? '🧑‍🏫 Guru' : '👨‍👩‍👧 Orang tua';
+      $('#btn-switch').classList.toggle('hidden', !role); $('#btn-settings').classList.toggle('hidden', role !== 'teacher');
+      $('#btn-sound').textContent = soundOn ? '🔊' : '🔇';
+      if (role === 'teacher') { show('#teacher'); renderTeacher(); }
+      else if (role === 'parent' && childData()) { show('#parent'); renderParent(); }
+      else { show('#gate'); renderLocalChildren(); }
     }
 
     /* ---------- Modal ---------- */
-    const MODALS = ['#m-student', '#m-fb', '#m-set'];
-    function openM(sel) { const m = $(sel); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden'; }
+    const MODALS = ['#m-student', '#m-class', '#m-fb', '#m-share', '#m-set'];
+    function openM(s) { const m = $(s); m.classList.remove('hidden'); m.classList.add('flex'); document.body.style.overflow = 'hidden'; }
     function closeAll() { MODALS.forEach(s => { const m = $(s); m.classList.add('hidden'); m.classList.remove('flex'); }); document.body.style.overflow = ''; }
 
     function drawAvs() {
       $('#st-avs').innerHTML = Array.from({ length: AV_COUNT }, (_, i) => `<button type="button" data-act="av" data-i="${i}" aria-label="Avatar ${i + 1}" class="aspect-square rounded-2xl border p-1 transition ${i === selAv ? 'border-[#0071E3] bg-[#EAF3FF] ring-2 ring-[#0071E3]/40' : 'border-[#E5E5EA] bg-white hover:bg-[#F5F5F7]'}">${avatarSVG(i)}</button>`).join('');
     }
     function setBulk(on) {
-      bulk = on;
-      $('#st-single').classList.toggle('hidden', on); $('#st-bulkbox').classList.toggle('hidden', !on);
-      $('#st-bulk-toggle').textContent = on ? 'Tambah satu murid' : 'Tambah banyak sekaligus';
-      $('#st-err').classList.add('hidden');
+      bulk = on; $('#st-single').classList.toggle('hidden', on); $('#st-bulkbox').classList.toggle('hidden', !on);
+      $('#st-bulk-toggle').textContent = on ? 'Tambah satu murid' : 'Tambah banyak sekaligus'; $('#st-err').classList.add('hidden');
     }
     function openStudent(id, bulkOn) {
-      const s = id ? get(id) : null; editId = s ? s.id : null;
-      selAv = s ? s.avatar : Math.floor(Math.random() * AV_COUNT);
+      if (!cls()) return;
+      const s = id ? stu(id) : null; editId = s ? s.id : null; selAv = s ? s.avatar : Math.floor(Math.random() * AV_COUNT);
       $('#st-title').textContent = s ? 'Edit Murid' : 'Tambah Murid';
       $('#st-name').value = s ? s.name : ''; $('#st-pts').value = s ? s.points : 0; $('#st-bulk').value = '';
       $('#st-del').classList.toggle('hidden', !s); $('#st-bulk-toggle').classList.toggle('hidden', !!s);
@@ -263,88 +444,118 @@
     }
     function stErr(m) { const e = $('#st-err'); e.textContent = m; e.classList.remove('hidden'); }
     function saveStudent() {
+      const c = cls(); if (!c) return;
       if (!editId && bulk) {
         const names = $('#st-bulk').value.split('\n').map(x => x.trim().slice(0, 24)).filter(Boolean).slice(0, 60);
         if (!names.length) return stErr('Tulis minimal satu nama.');
         const start = Math.floor(Math.random() * AV_COUNT);
-        names.forEach((n, k) => db.students.push({ id: uid(), name: n, avatar: (start + k) % AV_COUNT, points: 0, log: [] }));
+        names.forEach((n, k) => c.students.push({ id: uid(), name: n, avatar: (start + k) % AV_COUNT, points: 0, log: [], sk: {} }));
         save(); closeAll(); render(); toast(`${names.length} murid ditambahkan`); return;
       }
       const name = $('#st-name').value.trim(); if (!name) return stErr('Nama tidak boleh kosong.');
       const pts = Math.max(0, Math.min(99999, Math.round(Number($('#st-pts').value) || 0)));
-      let s = editId && get(editId);
-      if (s) { s.name = name; s.avatar = selAv; s.points = pts; }
-      else db.students.push({ id: uid(), name, avatar: selAv, points: pts, log: [] });
+      const s = editId && stu(editId);
+      if (s) { s.name = name; s.avatar = selAv; s.points = pts; } else c.students.push({ id: uid(), name, avatar: selAv, points: pts, log: [], sk: {} });
       save(); closeAll(); render(); toast(s ? 'Profil diperbarui' : `${name} ditambahkan`);
+    }
+    function openClass(id) {
+      const c = id ? db.classes.find(x => x.id === id) : null; editClassId = c ? c.id : null;
+      $('#cl-title').textContent = c ? 'Edit Kelas' : 'Tambah Kelas'; $('#cl-name').value = c ? c.name : '';
+      $('#cl-del').classList.toggle('hidden', !c); $('#cl-err').classList.add('hidden'); closeAll(); openM('#m-class'); setTimeout(() => $('#cl-name').focus(), 30);
+    }
+    function saveClass() {
+      const name = $('#cl-name').value.trim(); if (!name) { $('#cl-err').classList.remove('hidden'); return; }
+      const c = editClassId && db.classes.find(x => x.id === editClassId);
+      if (c) c.name = name; else { const n = { id: uid(), name, students: [] }; db.classes.push(n); db.activeClass = n.id; }
+      sel.clear(); selMode = false; save(); closeAll(); render(); toast(c ? 'Kelas diperbarui' : `Kelas ${name} dibuat`);
     }
 
     function skillBtn(x, k, i) {
       const pos = x.p > 0;
-      return `<button type="button" data-act="skill" data-k="${k}" data-i="${i}" class="flex flex-col items-center gap-1 rounded-2xl border p-3 text-center transition active:scale-95 ${pos ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100' : 'border-red-200 bg-red-50 hover:bg-red-100'}">
-        <span class="text-2xl">${x.e}</span><span class="text-xs font-semibold leading-tight">${x.l}</span><span class="text-sm font-extrabold ${pos ? 'text-emerald-700' : 'text-red-700'}">${pos ? '+' : ''}${x.p}</span></button>`;
+      return `<button type="button" data-act="skill" data-k="${k}" data-i="${i}" class="flex flex-col items-center gap-1 rounded-2xl border p-3 text-center transition active:scale-95 ${pos ? 'border-emerald-200 bg-emerald-50 hover:bg-emerald-100' : 'border-red-200 bg-red-50 hover:bg-red-100'}"><span class="text-2xl">${x.e}</span><span class="text-xs font-semibold leading-tight">${x.l}</span><span class="text-sm font-extrabold ${pos ? 'text-emerald-700' : 'text-red-700'}">${pos ? '+' : ''}${x.p}</span></button>`;
     }
     function openFb(ids) {
-      if (!ids.length) { toast('Pilih atau tambahkan murid dulu'); return; }
-      targets = ids; const one = ids.length === 1 ? get(ids[0]) : null;
+      const c = cls(); if (!c || !ids.length) { toast('Pilih atau tambahkan murid dulu'); return; }
+      targets = ids; const one = ids.length === 1 ? stu(ids[0]) : null;
       $('#fb-title').innerHTML = one
-        ? `<span class="h-14 w-14 shrink-0 rounded-full p-1.5" style="background:${AV_BG[one.avatar % 6]}">${avatarSVG(one.avatar)}</span><span class="min-w-0"><span class="block truncate text-lg font-extrabold">${esc(one.name)}</span><span class="text-sm text-[#55555A]">⭐ ${one.points} poin • <button type="button" data-act="edit" data-id="${one.id}" class="font-semibold text-[#0071E3] hover:underline">Edit profil</button></span></span>`
-        : `<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FFF3CF] text-2xl">⭐</span><span class="min-w-0"><span class="block text-lg font-extrabold">${ids.length === db.students.length ? 'Seluruh kelas' : ids.length + ' murid terpilih'}</span><span class="text-sm text-[#55555A]">Poin diberikan ke semua murid ini</span></span>`;
-      $('#fb-pos').innerHTML = POS.map((x, i) => skillBtn(x, 'pos', i)).join('');
-      $('#fb-neg').innerHTML = NEG.map((x, i) => skillBtn(x, 'neg', i)).join('');
+        ? `<span class="h-14 w-14 shrink-0 rounded-full p-1.5" style="background:${AV_BG[one.avatar % 6]}">${avatarSVG(one.avatar)}</span><span class="min-w-0"><span class="block truncate text-lg font-extrabold">${esc(one.name)}</span><span class="text-sm text-[#55555A]">⭐ ${one.points} points • <button type="button" data-act="edit" data-id="${one.id}" class="font-semibold text-[#0071E3] hover:underline">Edit</button> • <button type="button" data-act="share" data-id="${one.id}" class="font-semibold text-[#0071E3] hover:underline">Parent link</button></span></span>`
+        : `<span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#FFF3CF] text-2xl">⭐</span><span class="min-w-0"><span class="block text-lg font-extrabold">${ids.length === c.students.length ? 'Whole class' : ids.length + ' students selected'}</span><span class="text-sm text-[#55555A]">Points go to everyone selected</span></span>`;
+      $('#fb-pos').innerHTML = POS.map((x, i) => skillBtn(x, 'pos', i)).join(''); $('#fb-neg').innerHTML = NEG.map((x, i) => skillBtn(x, 'neg', i)).join('');
       const h = $('#fb-hist');
-      if (one && one.log && one.log.length) {
-        h.classList.remove('hidden');
-        h.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Riwayat terakhir</p><ul class="mt-2 space-y-1.5">` + one.log.slice(0, 6).map(l => `<li class="flex items-center justify-between rounded-xl bg-[#F5F5F7] px-3 py-1.5 text-xs"><span class="truncate">${esc(l.l)}</span><span class="ml-2 shrink-0 font-bold ${l.p >= 0 ? 'text-emerald-700' : 'text-red-700'}">${l.p > 0 ? '+' : ''}${l.p} • ${new Date(l.t).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}</span></li>`).join('') + `</ul>`;
+      if (one && one.log.length) { h.classList.remove('hidden');
+        h.innerHTML = `<p class="text-xs font-bold uppercase tracking-wider text-[#6E6E73]">Recent activity</p><ul class="mt-2 space-y-1.5">` + one.log.slice(0, 6).map(l => `<li class="flex items-center justify-between rounded-xl bg-[#F5F5F7] px-3 py-1.5 text-xs"><span class="truncate">${EMO[l.l] || '⭐'} ${esc(l.l)}</span><span class="ml-2 shrink-0 font-bold ${l.p >= 0 ? 'text-emerald-700' : 'text-red-700'}">${l.p > 0 ? '+' : ''}${l.p} • ${fdate(l.t)}</span></li>`).join('') + `</ul>`;
       } else h.classList.add('hidden');
       $('#fb-cl').value = ''; $('#fb-cn').value = 1; closeAll(); openM('#m-fb');
     }
     function give(label, pts) {
-      if (!pts) return;
-      targets.forEach(id => { const s = get(id); if (!s) return; s.points = Math.max(0, s.points + pts); (s.log = s.log || []).unshift({ t: Date.now(), l: label, p: pts }); s.log = s.log.slice(0, 30); });
+      const c = cls(); if (!c || !pts) return;
+      targets.forEach(id => { const s = stu(id); if (!s) return;
+        s.points = Math.max(0, s.points + pts); s.log.unshift({ t: Date.now(), l: label, p: pts }); s.log = s.log.slice(0, 50);
+        if (pts > 0 && POS.some(p => p.l === label)) s.sk[label] = (s.sk[label] || 0) + 1; });
       lastAward = { ids: [...targets], pts }; save(); closeAll(); tab = 'class'; render();
-      toast(`${pts > 0 ? '+' : ''}${pts} poin • ${label}`);
+      pts > 0 ? sndPlus(pts) : sndMinus();
+      toast(`${pts > 0 ? '+' : ''}${pts} point${Math.abs(pts) > 1 ? 's' : ''} • ${label}`);
+    }
+    function openShare(id) {
+      const c = cls(), s = stu(id); if (!c || !s) return;
+      const url = location.href.split('#')[0] + '#parent=' + b64e(snapOf(s, c));
+      $('#sh-name').textContent = s.name; $('#sh-link').value = url;
+      $('#sh-wa').href = 'https://wa.me/?text=' + encodeURIComponent(`Halo! Berikut progres belajar ${s.name} di Class Journey LesHub:\n${url}`);
+      closeAll(); openM('#m-share');
     }
 
     /* ---------- Aksi ---------- */
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-act]'); if (!b) return;
       const a = b.dataset.act;
-      if (a === 'add') openStudent(null, false);
+      if (a === 'role-teacher') { setRole('teacher'); render(); }
+      else if (a === 'role-parent') { $('#parent-panel').classList.remove('hidden'); renderLocalChildren(); setTimeout(() => $('#pc-code').focus(), 30); }
+      else if (a === 'parent-open') { const s = parseCode($('#pc-code').value); if (!s) { $('#pc-err').classList.remove('hidden'); return; } $('#pc-err').classList.add('hidden'); parentRef = null; parentSnap = s; setRole('parent'); render(); }
+      else if (a === 'parent-pick') { parentRef = { c: b.dataset.c, s: b.dataset.s }; parentSnap = null; setRole('parent'); render(); }
+      else if (a === 'switch') { setRole(null); parentRef = null; parentSnap = null; sel.clear(); selMode = false; history.replaceState(null, '', location.pathname + location.search); $('#parent-panel').classList.add('hidden'); render(); }
+      else if (a === 'sound') { soundOn = !soundOn; try { localStorage.setItem(SKEY, soundOn ? '1' : '0'); } catch (x) {} render(); if (soundOn) sndPlus(2); }
+      else if (a === 'class-pick') { db.activeClass = b.dataset.id; sel.clear(); selMode = false; save(); render(); }
+      else if (a === 'class-add') openClass(null);
+      else if (a === 'class-edit') openClass(db.activeClass);
+      else if (a === 'cl-save') saveClass();
+      else if (a === 'cl-del') { const c = db.classes.find(x => x.id === editClassId); if (c && confirm(`Hapus kelas ${c.name} beserta ${c.students.length} murid di dalamnya?`)) { db.classes = db.classes.filter(x => x.id !== c.id); db.activeClass = db.classes[0] ? db.classes[0].id : null; sel.clear(); selMode = false; save(); closeAll(); render(); } }
+      else if (a === 'add') openStudent(null, false);
       else if (a === 'add-bulk') openStudent(null, true);
       else if (a === 'edit') openStudent(b.dataset.id);
       else if (a === 'close') closeAll();
       else if (a === 'av') { selAv = +b.dataset.i; drawAvs(); }
       else if (a === 'bulk-toggle') setBulk(!bulk);
       else if (a === 'st-save') saveStudent();
-      else if (a === 'st-del') { const s = get(editId); if (s && confirm(`Hapus ${s.name}? Poinnya ikut terhapus.`)) { db.students = db.students.filter(x => x.id !== s.id); sel.delete(s.id); save(); closeAll(); render(); } }
+      else if (a === 'st-del') { const s = stu(editId), c = cls(); if (s && confirm(`Hapus ${s.name}? Poinnya ikut terhapus.`)) { c.students = c.students.filter(x => x.id !== s.id); sel.delete(s.id); save(); closeAll(); render(); } }
       else if (a === 'card') { const id = b.dataset.id; if (selMode) { sel.has(id) ? sel.delete(id) : sel.add(id); render(); } else openFb([id]); }
       else if (a === 'select-toggle') { selMode = !selMode; sel.clear(); tab = 'class'; render(); }
-      else if (a === 'sel-all') { db.students.forEach(s => sel.add(s.id)); render(); }
+      else if (a === 'sel-all') { const c = cls(); c.students.forEach(s => sel.add(s.id)); render(); }
       else if (a === 'sel-award') openFb([...sel]);
-      else if (a === 'class-award') openFb(db.students.map(s => s.id));
+      else if (a === 'class-award') { const c = cls(); openFb(c ? c.students.map(s => s.id) : []); }
       else if (a === 'skill') { const x = (b.dataset.k === 'pos' ? POS : NEG)[+b.dataset.i]; give(x.l, x.p); }
-      else if (a === 'custom') { const n = Math.max(-50, Math.min(50, Math.round(Number($('#fb-cn').value) || 0))); give($('#fb-cl').value.trim() || 'Poin bebas', n); }
+      else if (a === 'custom') { const n = Math.max(-50, Math.min(50, Math.round(Number($('#fb-cn').value) || 0))); give($('#fb-cl').value.trim() || 'Custom points', n); }
       else if (a === 'tab') { tab = b.dataset.t; render(); }
-      else if (a === 'settings') { $('#set-class').value = db.className; closeAll(); openM('#m-set'); }
+      else if (a === 'share') openShare(b.dataset.id);
+      else if (a === 'copy') { const i = $('#sh-link'); i.select(); try { navigator.clipboard.writeText(i.value).then(() => toast('Link disalin'), () => { document.execCommand('copy'); toast('Link disalin'); }); } catch (x) { document.execCommand('copy'); toast('Link disalin'); } }
+      else if (a === 'settings') { closeAll(); openM('#m-set'); }
       else if (a === 'export') {
         const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }), l = document.createElement('a');
         l.href = URL.createObjectURL(blob); l.download = 'class-journey-' + new Date().toISOString().slice(0, 10) + '.json'; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1000);
       }
       else if (a === 'import') $('#set-file').click();
-      else if (a === 'reset-points') { if (confirm('Reset semua poin murid menjadi 0?')) { db.students.forEach(s => { s.points = 0; s.log = []; }); save(); closeAll(); render(); toast('Semua poin direset'); } }
-      else if (a === 'del-all') { if (confirm('Hapus semua murid? Tindakan ini tidak bisa dibatalkan.')) { db.students = []; sel.clear(); save(); closeAll(); render(); } }
+      else if (a === 'reset-points') { const c = cls(); if (c && confirm(`Reset semua poin di ${c.name} menjadi 0?`)) { c.students.forEach(s => { s.points = 0; s.log = []; s.sk = {}; }); save(); closeAll(); render(); toast('Poin direset'); } }
+      else if (a === 'del-all') { if (confirm('Hapus semua kelas dan murid? Tindakan ini tidak bisa dibatalkan.')) { db = { v: 2, classes: [], activeClass: null }; sel.clear(); selMode = false; save(); closeAll(); render(); } }
     });
-    $('#set-class').addEventListener('input', e => { db.className = e.target.value.slice(0, 40); save(); renderHead(); });
     $('#set-file').addEventListener('change', e => {
-      const f = e.target.files[0]; if (!f) return;
-      const rd = new FileReader();
+      const f = e.target.files[0]; if (!f) return; const rd = new FileReader();
       rd.onload = () => {
         try {
           const d = JSON.parse(rd.result);
-          if (!d || !Array.isArray(d.students) || d.students.some(s => typeof s.name !== 'string' || typeof s.points !== 'number')) throw new Error('format');
-          if (confirm(`Pulihkan ${d.students.length} murid dari file? Data saat ini akan diganti.`)) {
-            db = { v: 1, className: String(d.className || 'Kelas Saya').slice(0, 40), students: d.students.map(s => ({ id: s.id || uid(), name: s.name.slice(0, 24), avatar: Math.abs(Math.round(s.avatar || 0)) % AV_COUNT, points: Math.max(0, Math.round(s.points)), log: Array.isArray(s.log) ? s.log.slice(0, 30) : [] })) };
-            save(); closeAll(); render(); toast('Data dipulihkan');
+          const classes = Array.isArray(d.classes) ? d.classes : (Array.isArray(d.students) ? [{ name: d.className || 'My Class', students: d.students }] : null);
+          if (!classes || classes.some(c => !Array.isArray(c.students) || c.students.some(s => typeof s.name !== 'string' || typeof s.points !== 'number'))) throw new Error('format');
+          if (confirm(`Pulihkan ${classes.length} kelas dari file? Data saat ini akan diganti.`)) {
+            db = { v: 2, activeClass: null, classes: classes.map(c => ({ id: c.id || uid(), name: String(c.name || 'Kelas').slice(0, 40), students: c.students.map(s => fixStudent({ id: s.id || uid(), name: s.name.slice(0, 24), avatar: Math.abs(Math.round(s.avatar || 0)) % AV_COUNT, points: Math.max(0, Math.round(s.points)), log: s.log, sk: s.sk })) })) };
+            db.activeClass = db.classes[0] ? db.classes[0].id : null; save(); closeAll(); render(); toast('Data dipulihkan');
           }
         } catch (err) { toast('File tidak valid'); }
         e.target.value = '';
@@ -352,10 +563,22 @@
       rd.readAsText(f);
     });
     $('#st-name').addEventListener('keydown', e => { if (e.key === 'Enter') saveStudent(); });
-    $('#fb-cn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fb-cl').nextElementSibling.nextElementSibling.click(); });
+    $('#cl-name').addEventListener('keydown', e => { if (e.key === 'Enter') saveClass(); });
+    $('#fb-cn').addEventListener('keydown', e => { if (e.key === 'Enter') $('#fb-give').click(); });
+    $('#pc-code').addEventListener('keydown', e => { if (e.key === 'Enter') document.querySelector('[data-act="parent-open"]').click(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
 
-    load(); render();
+    /* ---------- Mulai ---------- */
+    function enterFromHash() {
+      if (location.hash.indexOf('#parent=') === 0) {
+        const s = parseCode(location.hash);
+        if (s) { parentRef = null; parentSnap = s; setRole('parent'); render(); return true; }
+      }
+      return false;
+    }
+    window.addEventListener('hashchange', enterFromHash);
+    load();
+    if (!enterFromHash()) { try { role = sessionStorage.getItem('cj_role'); } catch (e) {} render(); }
   })();
   </script>
 </body>
