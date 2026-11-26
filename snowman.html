@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Snowman — KidsLab | LesHub</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E⛄%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{--night:#0E2A52;--sky:#2F6FB5;--ice:#BFE6FF;--ice2:#E9F6FF;--ink:#12315A;--scarf:#E63946;--carrot:#FF8A3D;--ok:#2FBF71;--bad:#FF5A5F;color-scheme:light}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;color:var(--ink);min-height:100vh;
+  background:linear-gradient(#0E2A52 0,#2F6FB5 38%,#9FD3F7 72%,#EAF6FF 100%) fixed;
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button{font-family:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:4px solid #FFD166;outline-offset:2px}
+[hidden]{display:none!important}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-12px;color:#fff;opacity:.85;animation:snowfall linear infinite;font-style:normal;text-shadow:0 0 6px rgba(255,255,255,.7)}
+@keyframes snowfall{to{transform:translate3d(var(--dx),108vh,0) rotate(180deg)}}
+.wrap{position:relative;z-index:1;max-width:640px;margin:0 auto;padding:12px 14px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.brand{font-weight:700;color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px;font-size:1rem}
+.brand b{background:#fff;color:var(--night);border-radius:8px;width:26px;height:26px;display:grid;place-items:center;font-size:.9rem}
+.embed .standalone{display:none}
+.tg{display:flex;gap:6px}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:999px;padding:3px 12px;font-weight:600;font-size:.9rem;box-shadow:0 3px 0 var(--ink)}
+.pill:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.pill.off{opacity:.55}
+h1{margin:0;font-size:2.3rem;line-height:1.05;color:#fff;text-shadow:0 3px 0 rgba(14,42,82,.55)}
+.sub{margin:4px 0 0;color:#EAF6FF;font-size:1.05rem}
+.hero{display:flex;align-items:center;gap:6px;margin:4px 0 10px}
+.hero .sm{width:130px;height:auto;flex:none}
+.panel{background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:14px}
+.how{margin:0;padding-left:20px;font-size:1rem;line-height:1.55}
+.big{display:block;width:100%;margin-top:14px;background:#FFD166;border:4px solid var(--ink);border-radius:999px;padding:12px;font-size:1.3rem;font-weight:700;box-shadow:0 5px 0 var(--ink)}
+.big:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ink)}
+.big.alt{background:#fff}
+/* play */
+.hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.dots{display:flex;gap:5px;align-items:center}
+.dot{width:20px;height:20px;border-radius:50%;border:3px solid #fff;background:transparent}
+.dot.cur{background:#FFD166;border-color:#fff;box-shadow:0 0 0 3px rgba(255,209,102,.5)}
+.dot.done{background:#fff}
+.lives{display:flex;gap:2px;font-size:1.25rem;filter:drop-shadow(0 1px 0 rgba(14,42,82,.6))}
+.fl{opacity:.25;filter:grayscale(1);transition:.3s}
+.fl.on{opacity:1;filter:none}
+.board{display:flex;gap:10px;align-items:stretch}
+.snowcard{flex:none;width:44%;max-width:230px;background:linear-gradient(#CFE9FF,#EAF6FF);border:4px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:6px;display:grid;place-items:end center;overflow:hidden;position:relative}
+.snowcard .ground{position:absolute;left:-10%;right:-10%;bottom:-26px;height:60px;background:#fff;border-radius:50% 50% 0 0;box-shadow:0 -4px 0 #D6ECFF}
+.snowcard .sm{position:relative;width:100%;height:auto;max-height:260px}
+.cluecard{flex:1;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:0 5px 0 var(--ink);padding:10px 12px;display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:0}
+.cluecard .lab{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sky)}
+.cluecard .txt{font-weight:600;font-size:1.02rem;line-height:1.3}
+.cluecard .em{font-size:3rem;text-align:center;animation:pop .35s}
+.hintbtn{background:var(--ice2);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.88rem}
+#slots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:14px 0 6px;min-height:60px}
+.grp{display:flex;gap:4px}
+.slot{width:clamp(22px,7.4vw,36px);height:clamp(32px,10vw,48px);border-radius:10px;border:3px solid var(--ink);background:var(--ice2);display:grid;place-items:center;font-weight:700;font-size:clamp(1.1rem,4.6vw,1.6rem);box-shadow:0 3px 0 var(--ink);text-transform:uppercase}
+.slot.on{background:#fff}
+.slot.new{animation:pop .22s}
+.slot.show{background:#FFD3D3}
+.slot.ok{background:#B6F0CF}
+.fb{min-height:1.6em;text-align:center;font-weight:700;font-size:1.05rem;margin:2px 0 6px;color:#fff;text-shadow:0 2px 0 rgba(14,42,82,.55)}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.key{aspect-ratio:1;border-radius:50%;border:3px solid var(--ink);background:#fff;font-weight:700;font-size:1.1rem;padding:0;box-shadow:0 3px 0 var(--ink);text-transform:uppercase}
+.key:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.key.hit{background:#B6F0CF;pointer-events:none}
+.key.miss{background:#C9D6E6;color:#6C7C93;pointer-events:none;box-shadow:none;transform:translateY(3px)}
+.nextwrap{margin-top:10px}
+@keyframes pop{from{transform:scale(.5)}60%{transform:scale(1.12)}}
+/* snowman svg */
+.sm{overflow:visible}
+.sm *{transform-box:fill-box}
+.sm .snowman{transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.4,1.4,.5,1);transform:scale(var(--sx,1),var(--sy,1))}
+.sm .part{transform-origin:center;transition:transform .8s ease,opacity .8s ease}
+.sm.lost-hat .p-hat{transform:translate(70px,-90px) rotate(55deg);opacity:0}
+.sm.lost-scarf .p-scarf{transform:translateY(60px) rotate(-12deg);opacity:0}
+.sm.lost-nose .p-nose{transform:translate(48px,-28px) rotate(50deg);opacity:0}
+.sm.lost-arms .p-arms{transform:translateY(70px) rotate(14deg);opacity:0}
+.sm.lost-btn .p-btn{transform:scale(0);opacity:0}
+.sm .puddle{transform-origin:center;transform:scale(.2);opacity:0;transition:transform 1.2s ease,opacity .8s}
+.sm.melt .snowman{transform:scale(1.35,.14)}
+.sm.melt .puddle{transform:scale(1.5);opacity:1}
+.sm.melt .face{opacity:0}
+.sm .bob{animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.sm.cheer .bob{animation:jump .6s ease 3}
+@keyframes bob{50%{transform:rotate(1.6deg) translateY(-2px)}}
+@keyframes jump{40%{transform:translateY(-22px) rotate(-4deg)}70%{transform:translateY(0) rotate(3deg)}}
+.sm .blink{animation:blink 4.5s infinite;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+/* overlay */
+.ov{position:fixed;inset:0;background:rgba(14,42,82,.62);display:grid;place-items:center;padding:16px;z-index:60;backdrop-filter:blur(3px)}
+.ovc{background:#fff;border:4px solid var(--ink);border-radius:28px;box-shadow:0 8px 0 var(--ink);padding:20px;max-width:380px;width:100%;text-align:center;animation:pop .35s}
+.ovc h2{margin:0 0 4px;font-size:1.7rem}
+.ovc p{margin:6px 0}
+.stars{font-size:2.6rem;letter-spacing:5px}
+.score{font-size:2.3rem;font-weight:700;color:#E58A00}
+.wchip{display:inline-block;border:3px solid var(--ink);border-radius:999px;padding:1px 10px;font-weight:600;font-size:.85rem;margin:3px}
+.wchip.y{background:#B6F0CF}.wchip.n{background:#FFD3D3}
+.flake{position:fixed;pointer-events:none;z-index:70;font-size:1.4rem;animation:burst 1.2s ease-out forwards}
+@keyframes burst{from{opacity:1;transform:translate(0,0) rotate(0)}to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@media (max-width:420px){.board{flex-direction:column}.snowcard{width:100%;max-width:none;height:190px}.snowcard .sm{width:auto;height:100%}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<div class="wrap" id="app">
+  <div class="top">
+    <a class="brand standalone" href="kidslab.html"><b>L</b>&larr; KidsLab</a>
+    <span class="standalone" style="flex:1"></span>
+    <div class="tg">
+      <button class="pill" id="tgMus" type="button" aria-pressed="true">🎵 Music</button>
+      <button class="pill" id="tgSfx" type="button" aria-pressed="true">🔊 SFX</button>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="hero"><div id="menuSm"></div><div><h1>Snowman</h1><p class="sub">Guess the hobby before the snowman melts!</p></div></div>
+    <div class="panel">
+      <ol class="how">
+        <li>Read the clue and look at the empty boxes.</li>
+        <li>Tap a letter. If the word has it, it shows in every place!</li>
+        <li>A wrong letter melts a piece of the snowman. You have 6 snowflakes ❄.</li>
+        <li>3 stages, 3 hobbies in each stage. Solve at least 2 to pass a stage.</li>
+      </ol>
+    </div>
+    <button class="big" id="start" type="button">Start! ⛄</button>
+  </section>
+
+  <section id="play" hidden>
+    <div class="hud">
+      <button class="pill" id="toMenu" type="button">&larr; Menu</button>
+      <div class="dots" id="dots" aria-label="Stage"></div>
+      <span class="pill" id="prog">Word 1/3</span>
+      <span class="pill" id="score">⭐ 0</span>
+    </div>
+    <div class="hud" style="justify-content:center;margin-bottom:6px"><div class="lives" id="lives" aria-label="Snowflakes left"></div></div>
+    <div class="board">
+      <div class="snowcard"><div class="ground"></div><div id="playSm" style="width:100%;display:grid;place-items:end center"></div></div>
+      <div class="cluecard">
+        <div class="lab" id="stName">Stage 1</div>
+        <div class="txt" id="clue"></div>
+        <div id="emoji"></div>
+        <button class="hintbtn" id="bHint" type="button">💡 Picture hint (−3)</button>
+      </div>
+    </div>
+    <div id="slots" aria-live="polite"></div>
+    <div class="fb" id="fb"></div>
+    <div class="keys" id="keys"></div>
+    <div class="nextwrap"><button class="big" id="bNext" type="button" hidden>Next ▶</button></div>
+  </section>
+</div>
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true"><div class="ovc" id="ovc"></div></div>
+
+<script>
+(function(){
+'use strict';
+const $=s=>document.querySelector(s);
+const EMBED=new URLSearchParams(location.search).get('embed')==='1';
+if(EMBED)document.documentElement.classList.add('embed');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+/* ---------- content ---------- */
+const HOB={
+ 'reading':{e:'📖',clue:'You do this with books and stories.'},
+ 'drawing':{e:'🎨',clue:'You use pencils and crayons to make a picture.'},
+ 'singing':{e:'🎤',clue:'You use your voice to make a song.'},
+ 'swimming':{e:'🏊',clue:'You do this in a pool or in the sea.'},
+ 'cooking':{e:'🍳',clue:'You make food in the kitchen.'},
+ 'dancing':{e:'💃',clue:'You move your body to the music.'},
+ 'riding bikes':{e:'🚴',clue:'You pedal and go fast on two wheels.'},
+ 'watching movies':{e:'🎬',clue:'You sit down and look at a film, maybe with popcorn.'},
+ 'playing video games':{e:'🎮',clue:'You use a controller to play on a screen.'}
+};
+const STAGES=[
+ {name:'Stage 1: Easy Hobbies',words:['reading','drawing','singing']},
+ {name:'Stage 2: Fun Hobbies',words:['swimming','cooking','dancing']},
+ {name:'Stage 3: Super Hobbies',words:['riding bikes','watching movies','playing video games']}
+];
+const MAXW=6,PARTS=['hat','scarf','nose','arms','btn'];
+const G={stage:0,order:[],wi:0,score:0,stageStart:0,solved:0,word:'',guessed:new Set(),wrong:0,hint:false,phase:'idle',log:[],stageStars:[]};
+
+/* ---------- snowman art ---------- */
+const SM='<svg class="sm" viewBox="0 0 200 250" aria-hidden="true">'+
+'<ellipse class="puddle" cx="100" cy="238" rx="62" ry="9" fill="#9CCBF0"/>'+
+'<g class="snowman"><g class="bob">'+
+'<g class="p-arms part"><path d="M64 128L18 100M34 109L26 86M28 105L12 104" stroke="#7A4B2A" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M136 128L182 100M166 109L174 86M172 105L188 104" stroke="#7A4B2A" stroke-width="5" stroke-linecap="round" fill="none"/></g>'+
+'<circle cx="100" cy="196" r="50" fill="#fff" stroke="#BCD9F2" stroke-width="3"/><ellipse cx="116" cy="210" rx="28" ry="30" fill="#EEF7FF"/>'+
+'<circle cx="100" cy="128" r="38" fill="#fff" stroke="#BCD9F2" stroke-width="3"/><ellipse cx="113" cy="138" rx="20" ry="22" fill="#EEF7FF"/>'+
+'<g class="p-btn part"><circle cx="100" cy="120" r="4.5" fill="#12315A"/><circle cx="100" cy="136" r="4.5" fill="#12315A"/><circle cx="100" cy="152" r="4.5" fill="#12315A"/></g>'+
+'<circle cx="100" cy="70" r="29" fill="#fff" stroke="#BCD9F2" stroke-width="3"/>'+
+'<g class="face"><g class="blink"><circle cx="89" cy="64" r="4.2" fill="#12315A"/><circle cx="111" cy="64" r="4.2" fill="#12315A"/></g>'+
+'<circle cx="82" cy="76" r="5" fill="#FFB4B4" opacity=".6"/><circle cx="118" cy="76" r="5" fill="#FFB4B4" opacity=".6"/>'+
+'<circle cx="86" cy="82" r="1.8" fill="#12315A"/><circle cx="93" cy="86" r="1.8" fill="#12315A"/><circle cx="100" cy="87" r="1.8" fill="#12315A"/><circle cx="107" cy="86" r="1.8" fill="#12315A"/><circle cx="114" cy="82" r="1.8" fill="#12315A"/></g>'+
+'<g class="p-nose part"><path d="M98 71L134 77L98 83Z" fill="#FF8A3D" stroke="#D96A1F" stroke-width="1.5" stroke-linejoin="round"/></g>'+
+'<g class="p-scarf part"><path d="M68 98q32 18 64 0v14q-32 18-64 0z" fill="#E63946"/><path d="M114 108l16 38-16 5-7-34z" fill="#C92D3A"/><path d="M80 104v10M92 108v10M104 108v10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".7"/></g>'+
+'<g class="p-hat part"><ellipse cx="100" cy="46" rx="34" ry="8" fill="#243B63"/><rect x="76" y="12" width="48" height="34" rx="5" fill="#243B63"/><rect x="76" y="34" width="48" height="8" fill="#E63946"/></g>'+
+'</g></g></svg>';
+$('#menuSm').innerHTML=SM;$('#playSm').innerHTML=SM;
+const sm=()=>$('#playSm .sm');
+function setLost(n){
+  const s=sm();PARTS.forEach((p,i)=>s.classList.toggle('lost-'+p,i<n));
+  s.classList.toggle('melt',n>=MAXW);
+  s.querySelector('.snowman').style.setProperty('--sy',n>=MAXW?'':(1-n*.045));s.querySelector('.snowman').style.setProperty('--sx',n>=MAXW?'':(1+n*.015));
+}
+
+/* ---------- falling snow ---------- */
+(function(){const box=$('#snow');for(let i=0;i<26;i++){const f=document.createElement('i');f.textContent=pick(['❄','❅','❆','•']);f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(7+Math.random()*9)+'s';f.style.animationDelay=(-Math.random()*14)+'s';f.style.setProperty('--dx',(Math.random()*80-40)+'px');box.appendChild(f);}})();
+
+/* ---------- audio ---------- */
+let AC=null,B=null,sfxOn=true,musOn=true,musStarted=false;
+function ctx(){
+  if(!AC){
+    try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}
+    B={sfx:AC.createGain(),mus:AC.createGain()};
+    B.sfx.gain.value=.9;B.sfx.connect(AC.destination);
+    const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3200;lp.connect(AC.destination);
+    const dl=AC.createDelay(1);dl.delayTime.value=.36;const fb=AC.createGain();fb.gain.value=.3;const wet=AC.createGain();wet.gain.value=.45;
+    dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(lp);B.mus.gain.value=0;B.mus.connect(lp);B.mus.connect(dl);
+  }
+  if(AC.state==='suspended')AC.resume();
+  return AC;
+}
+function osc(type,f,t,d,vol,dest,f2){
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
+  if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+Math.min(.015,d/3));g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.05);return o;
+}
+function bell(f,t,d,vol,dest){[[1,1],[2.76,.33],[5.4,.1]].forEach(([m,a])=>osc('sine',f*m,t,d,vol*a,dest));}
+let NB=null;
+function noise(t,d,type,freq,q,vol,dest,f2){
+  if(!NB){NB=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const a=NB.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;}
+  const s=AC.createBufferSource();s.buffer=NB;const f=AC.createBiquadFilter();f.type=type;f.frequency.setValueAtTime(freq,t);if(f2)f.frequency.exponentialRampToValueAtTime(f2,t+d);f.Q.value=q;
+  const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);
+  s.connect(f);f.connect(g);g.connect(dest);s.start(t,Math.random()*.1);s.stop(t+d+.02);
+}
+function jingle(t,n,vol){for(let i=0;i<n;i++){noise(t+i*.055,.07,'highpass',7000,.8,vol,B.sfx);osc('sine',3300+Math.random()*900,t+i*.055,.08,vol*.5,B.sfx);}}
+function boing(t,vol,curve){
+  const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.setValueCurveAtTime(new Float32Array(curve),t,.4);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.44);
+  o.connect(g);g.connect(B.sfx);o.start(t);o.stop(t+.48);
+}
+function wah(t,f,d,vib){
+  const o=AC.createOscillator(),g=AC.createGain(),lp=AC.createBiquadFilter(),l=AC.createOscillator(),lg=AC.createGain();
+  o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.93,t+d);
+  lp.type='lowpass';lp.frequency.setValueAtTime(900,t);lp.frequency.exponentialRampToValueAtTime(400,t+d);
+  l.frequency.value=vib?7:0;lg.gain.value=vib?f*.03:0;l.connect(lg);lg.connect(o.frequency);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(lp);lp.connect(g);g.connect(B.sfx);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05);
+}
+function S_(fn){return function(){if(!sfxOn)return;const c=ctx();if(!c)return;fn(c.currentTime,...arguments);};}
+const SFX={
+  right:S_(t=>{osc('sine',440,t,.1,.25,B.sfx,880);bell(1318,t+.08,.5,.2,B.sfx);}),
+  wrong:S_(t=>{osc('sine',560,t,.24,.28,B.sfx,120);osc('square',110,t+.04,.1,.12,B.sfx,60);}),
+  part:S_(t=>{osc('triangle',170,t,.14,.28,B.sfx,70);boing(t+.05,.16,[300,640,360,560,400]);}),
+  hint:S_(t=>{bell(1568,t,.5,.2,B.sfx);bell(2093,t+.1,.5,.16,B.sfx);}),
+  start:S_(t=>{jingle(t,7,.1);bell(784,t+.05,.7,.16,B.sfx);bell(1047,t+.18,.8,.16,B.sfx);}),
+  solved:S_(t=>{[1046,1318,1568,2093].forEach((f,i)=>bell(f,t+i*.09,.7,.2,B.sfx));jingle(t+.1,10,.12);boing(t+.35,.14,[260,700,400,640,450]);}),
+  melt:S_(t=>{noise(t,.9,'lowpass',2200,1.2,.35,B.sfx,160);for(let i=0;i<6;i++)osc('sine',420-i*40,t+i*.12,.1,.12,B.sfx,200-i*15);
+    [392,370,349].forEach((f,i)=>wah(t+.5+i*.38,f,.34,false));wah(t+1.65,311,.9,true);}),
+  clear:S_(t=>{[523,659,784,1047,1319,1568].forEach((f,i)=>bell(f,t+i*.1,.9,.22,B.sfx));jingle(t+.2,16,.12);jingle(t+.9,10,.12);})
+};
+/* relaxed music box lullaby with a soft dreamy echo */
+const BEAT=60/72,E=BEAT/2,CH=[[60,64,67,71],[55,59,62,67],[57,60,64,67],[53,57,60,64]];
+const mf=m=>440*Math.pow(2,(m-69)/12);
+let mTimer=null,mNext=0,mStep=0;
+function pad(f,t,d,vol,dest){const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.7);g.gain.setValueAtTime(vol,t+d-.9);g.gain.linearRampToValueAtTime(.0001,t+d+.2);o.connect(g);g.connect(dest);o.start(t);o.stop(t+d+.3);}
+function box(f,t,vol,dest){osc('sine',f,t,1.5,vol,dest);osc('sine',f*2,t,.5,vol*.22,dest);osc('sine',f*3.01,t,.25,vol*.08,dest);}
+const PAT=[0,1,2,3,2,1,2,3];
+function mPlay(step,t){
+  const D=B.mus,bar=Math.floor(step/8)%4,s=step%8,ch=CH[bar];
+  if(s===0){ch.slice(0,3).forEach(m=>pad(mf(m-12),t,E*8,.045,D));osc('sine',mf(ch[0]-24),t,E*3.5,.2,D);}
+  if(s===4)osc('sine',mf(ch[2]-24),t,E*3,.13,D);
+  if(Math.random()>.14)box(mf(ch[PAT[s]]+12),t,.1,D);
+  if(s===7&&Math.random()<.45)box(mf(ch[Math.floor(Math.random()*4)]+24),t+E*.5,.06,D);
+}
+function mSched(){if(!AC)return;while(mNext<AC.currentTime+.6){mPlay(mStep,mNext);mNext+=E;mStep++;}}
+function musicOnNow(){const c=ctx();if(!c||!musOn)return;B.mus.gain.cancelScheduledValues(c.currentTime);B.mus.gain.setTargetAtTime(.6,c.currentTime,.8);if(!mTimer){mNext=c.currentTime+.1;mStep=0;mTimer=setInterval(mSched,120);}}
+function musicOffNow(){if(mTimer){clearInterval(mTimer);mTimer=null;}if(AC&&B){B.mus.gain.cancelScheduledValues(AC.currentTime);B.mus.gain.setTargetAtTime(0,AC.currentTime,.12);}}
+function firstGesture(){if(!musStarted){musStarted=true;ctx();if(musOn)musicOnNow();}}
+document.addEventListener('pointerdown',firstGesture,{once:true});
+document.addEventListener('keydown',firstGesture,{once:true});
+document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend();else AC.resume();});
+$('#tgMus').onclick=()=>{musOn=!musOn;$('#tgMus').classList.toggle('off',!musOn);$('#tgMus').setAttribute('aria-pressed',musOn);if(musOn){musStarted=true;musicOnNow();}else musicOffNow();};
+$('#tgSfx').onclick=()=>{sfxOn=!sfxOn;$('#tgSfx').classList.toggle('off',!sfxOn);$('#tgSfx').setAttribute('aria-pressed',sfxOn);if(sfxOn)SFX.hint();};
+
+/* ---------- game ---------- */
+function show(id){['menu','play'].forEach(x=>{$('#'+x).hidden=x!==id;});window.scrollTo(0,0);}
+function ov(html){$('#ovc').innerHTML=html;$('#ov').hidden=false;const b=$('#ovc button');if(b)b.focus();}
+function closeOv(){$('#ov').hidden=true;}
+function flakes(n){
+  const r=sm().getBoundingClientRect();
+  for(let i=0;i<n;i++){const e=document.createElement('div');e.className='flake';e.textContent=pick(['❄','✨','⭐','❅']);
+    e.style.left=(r.left+r.width/2)+'px';e.style.top=(r.top+r.height/3)+'px';
+    e.style.setProperty('--dx',(Math.random()*320-160)+'px');e.style.setProperty('--dy',(Math.random()*-220-10)+'px');e.style.setProperty('--r',(Math.random()*360-180)+'deg');
+    document.body.appendChild(e);setTimeout(()=>e.remove(),1300);}
+}
+function newGame(){G.score=0;G.log=[];G.stageStars=[];stageIntro(0);}
+function stageIntro(i){
+  G.stage=i;G.order=shuffle(STAGES[i].words);G.wi=0;G.solved=0;G.stageStart=G.score;
+  show('play');renderHud();$('#slots').innerHTML='';$('#keys').innerHTML='';$('#clue').textContent='';$('#emoji').innerHTML='';$('#bHint').hidden=true;$('#bNext').hidden=true;$('#fb').textContent='';
+  setLost(0);sm().classList.remove('cheer');
+  ov(`<div style="font-size:3rem">⛄</div><h2>${STAGES[i].name}</h2><p>Guess <b>3 hobbies</b>. Solve at least <b>2</b> to pass!</p><button class="big" data-ov="go">Let's go! ❄</button>`);
+  SFX.start();
+}
+function renderHud(){
+  $('#dots').innerHTML=STAGES.map((_,i)=>`<span class="dot ${i<G.stage?'done':i===G.stage?'cur':''}"></span>`).join('');
+  $('#prog').textContent=`Word ${Math.min(G.wi+1,3)}/3`;$('#score').textContent='⭐ '+G.score;$('#stName').textContent=STAGES[G.stage].name;
+  $('#lives').innerHTML=Array.from({length:MAXW},(_,i)=>`<span class="fl ${i<MAXW-G.wrong?'on':''}">❄</span>`).join('');
+}
+function loadWord(){
+  G.word=G.order[G.wi];G.guessed=new Set();G.wrong=0;G.hint=false;G.phase='play';
+  const h=HOB[G.word];
+  setLost(0);sm().classList.remove('cheer','melt');
+  $('#clue').textContent=h.clue;$('#emoji').innerHTML='';$('#bHint').hidden=false;$('#bNext').hidden=true;
+  $('#fb').textContent='Pick a letter!';
+  $('#keys').innerHTML=[...'abcdefghijklmnopqrstuvwxyz'].map(c=>`<button class="key" type="button" data-k="${c}">${c}</button>`).join('');
+  renderSlots();renderHud();
+}
+function renderSlots(newL,reveal){
+  let h='';
+  G.word.split(' ').forEach(w=>{h+='<div class="grp">'+[...w].map(ch=>{
+    const on=G.guessed.has(ch)||reveal;
+    return `<div class="slot ${on?'on':''} ${on&&ch===newL?'new':''} ${reveal&&!G.guessed.has(ch)?'show':''} ${reveal==='ok'?'ok':''}">${on?ch:''}</div>`;}).join('')+'</div>';});
+  $('#slots').innerHTML=h;
+}
+const solvedNow=()=>[...G.word].every(ch=>ch===' '||G.guessed.has(ch));
+function guess(ch){
+  if(G.phase!=='play'||G.guessed.has(ch))return;
+  G.guessed.add(ch);
+  const key=document.querySelector(`.key[data-k="${ch}"]`);
+  if(G.word.includes(ch)){
+    key&&key.classList.add('hit');SFX.right();renderSlots(ch);
+    $('#fb').textContent=pick(['Yes! Nice one!','Great letter!','Snow-tastic!']);
+    if(solvedNow())win();
+  }else{
+    key&&key.classList.add('miss');G.wrong++;setLost(G.wrong);renderHud();
+    if(G.wrong>=MAXW)return lose();
+    SFX.wrong();setTimeout(()=>SFX.part(),170);
+    $('#fb').textContent=pick(['Oh no! Something fell off!','Oops! Not in this word.','Brrr! Try another letter.']);
+  }
+}
+function win(){
+  G.phase='done';const pts=Math.max(5,10+5*(MAXW-G.wrong)-(G.hint?3:0));G.score+=pts;G.solved++;G.log.push({w:G.word,ok:true});
+  renderSlots(null,'ok');renderHud();sm().classList.add('cheer');SFX.solved();flakes(16);
+  $('#fb').textContent=`Snow-tastic! +${pts} points`;
+  endWord();
+}
+function lose(){
+  G.phase='done';G.log.push({w:G.word,ok:false});
+  renderSlots(null,'bad');SFX.melt();
+  $('#fb').textContent='Oh no, it melted! The word was: '+G.word;
+  endWord();
+}
+function endWord(){const last=G.wi>=2;$('#bNext').textContent=last?'Finish stage 🏁':'Next ▶';$('#bNext').hidden=false;$('#bHint').hidden=true;}
+function next(){G.wi++;if(G.wi>=3)stageEnd();else loadWord();}
+function stageEnd(){
+  const passed=G.solved>=2,last=G.stage>=STAGES.length-1;
+  if(passed){
+    G.score+=20;G.stageStars[G.stage]=G.solved;renderHud();SFX.clear();
+    ov(`<div class="stars">${'⭐'.repeat(G.solved)}${'☆'.repeat(3-G.solved)}</div><h2>Stage clear!</h2><p>You solved ${G.solved} of 3 hobbies. <b>+20 bonus!</b></p><button class="big" data-ov="${last?'final':'nextstage'}">${last?'See my results 🏆':'Next stage ▶'}</button>`);
+  }else{
+    ov(`<div style="font-size:3rem">💧</div><h2>The snowman melted</h2><p>You solved ${G.solved} of 3. You need 2 to pass. Try this stage again!</p><button class="big" data-ov="retry">Try again ❄</button>`);
+  }
+}
+function finish(){
+  const total=G.stageStars.reduce((a,b)=>a+b,0),stars=total>=8?3:total>=6?2:1;
+  let best=0,msg='';
+  try{const k='leshub_snowman_best';best=+localStorage.getItem(k)||0;if(G.score>best){localStorage.setItem(k,G.score);msg='🏆 New best score!';}else msg='Best score: '+best;}catch(e){}
+  ov(`<div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div><h2>${stars===3?'Snowman hero!':'Great job!'}</h2><div class="score">⭐ ${G.score}</div><p>${msg}</p><div>${G.log.map(x=>`<span class="wchip ${x.ok?'y':'n'}">${x.ok?'✓':'✗'} ${x.w}</span>`).join('')}</div><button class="big" data-ov="again">Play again ⛄</button><button class="big alt" data-ov="menu">Menu</button>`);
+  SFX.clear();flakes(24);
+  try{if(window.parent!==window)window.parent.postMessage({type:'leshub-score',game:'snowman',score:G.score,stars},'*');}catch(e){}
+}
+
+/* ---------- input ---------- */
+$('#keys').onclick=e=>{const b=e.target.closest('[data-k]');if(b)guess(b.dataset.k);};
+$('#bHint').onclick=()=>{if(G.phase!=='play'||G.hint)return;G.hint=true;$('#emoji').innerHTML=`<div class="em" aria-hidden="true">${HOB[G.word].e}</div>`;$('#bHint').hidden=true;SFX.hint();};
+$('#bNext').onclick=next;
+$('#start').onclick=()=>{firstGesture();newGame();};
+$('#toMenu').onclick=()=>{closeOv();show('menu');};
+$('#ovc').onclick=e=>{
+  const b=e.target.closest('[data-ov]');if(!b)return;const a=b.dataset.ov;closeOv();
+  if(a==='go')loadWord();
+  else if(a==='nextstage')stageIntro(G.stage+1);
+  else if(a==='retry'){G.score=G.stageStart;G.log.length=Math.max(0,G.log.length-3);stageIntro(G.stage);}
+  else if(a==='final')finish();
+  else if(a==='again')newGame();
+  else if(a==='menu')show('menu');
+};
+window.addEventListener('keydown',e=>{
+  if($('#play').hidden||!$('#ov').hidden||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(/^[a-zA-Z]$/.test(e.key))guess(e.key.toLowerCase());
+  else if(e.key==='Enter'&&!$('#bNext').hidden){e.preventDefault();next();}
+});
+})();
+</script>
+</body>
+</html>
