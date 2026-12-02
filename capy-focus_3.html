@@ -1,0 +1,1938 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capy Focus: Fly to the Sky — KidsLab | LesHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 25% 15%, #1E2B6F 0%, #0E153A 48%, #070B1E 100%);
+      color: #FFFFFF;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Starfield animation */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .star-dot {
+      position: absolute;
+      border-radius: 9999px;
+      background: #FFFFFF;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      pointer-events: none;
+    }
+
+    /* Target Planet Gentle Float & Orbit Ring */
+    @keyframes planetFloat {
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .target-planet-float {
+      animation: planetFloat 4.8s ease-in-out infinite;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .orbit-ring-spin {
+      transform-origin: center;
+      animation: orbitSpin 18s linear infinite;
+    }
+
+    @keyframes planetPing {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.14); }
+      70% { transform: scale(0.97); }
+      100% { transform: scale(1); }
+    }
+    .planet-ping {
+      animation: planetPing 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Mini Zero-G Capybara Astronaut Floating Beside Rocket */
+    @keyframes capyFloatZeroG {
+      0%   { transform: translate(0px, 0px) rotate(-4deg); }
+      33%  { transform: translate(3px, -6px) rotate(3deg); }
+      66%  { transform: translate(-2px, -9px) rotate(5deg); }
+      100% { transform: translate(0px, 0px) rotate(-4deg); }
+    }
+    .capy-float {
+      animation: capyFloatZeroG 3.8s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes sleepyZ {
+      0%   { opacity: 0; transform: translate(0, 0) scale(0.7); }
+      50%  { opacity: 1; transform: translate(6px, -10px) scale(1); }
+      100% { opacity: 0; transform: translate(12px, -22px) scale(1.1); }
+    }
+    .sleepy-z { animation: sleepyZ 2.4s ease-in-out infinite; }
+
+    @keyframes capySpin {
+      0%   { transform: scale(1) rotate(0deg); }
+      35%  { transform: scale(1.2) rotate(185deg); }
+      75%  { transform: scale(1.1) rotate(340deg); }
+      100% { transform: scale(1) rotate(360deg); }
+    }
+    .capy-spin {
+      animation: capySpin 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes rocketThrust {
+      0%, 100% { transform: scaleY(1) scaleX(1); opacity: 0.95; }
+      50% { transform: scaleY(1.32) scaleX(0.86); opacity: 1; }
+    }
+    .flame-active {
+      transform-origin: 50% 0%;
+      animation: rocketThrust 0.16s ease-in-out infinite;
+    }
+
+    @keyframes rocketShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-8px) rotate(-8deg); }
+      40% { transform: translateX(8px) rotate(8deg); }
+      60% { transform: translateX(-6px) rotate(-5deg); }
+      80% { transform: translateX(6px) rotate(5deg); }
+    }
+    .rocket-wobble {
+      animation: rocketShake 0.55s ease-in-out;
+    }
+
+    @keyframes stageExplodeShake {
+      0%, 100% { transform: translate(0, 0); }
+      15% { transform: translate(-10px, 6px); }
+      30% { transform: translate(10px, -6px); }
+      45% { transform: translate(-8px, -4px); }
+      60% { transform: translate(8px, 5px); }
+      75% { transform: translate(-4px, 3px); }
+    }
+    .stage-explode-shake {
+      animation: stageExplodeShake 0.65s ease-in-out;
+    }
+
+    @keyframes rocketBoost {
+      0% { transform: translateY(0) scale(1); }
+      35% { transform: translateY(-14px) scale(1.09); }
+      100% { transform: translateY(0) scale(1); }
+    }
+    .rocket-boost {
+      animation: rocketBoost 0.6s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
+
+    @keyframes smokeDrift {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.8); }
+      100% { opacity: 0; transform: translateY(-22px) scale(1.5); }
+    }
+    .smoke-puff-1 { animation: smokeDrift 1.8s ease-out infinite; }
+    .smoke-puff-2 { animation: smokeDrift 2.2s ease-out infinite 0.6s; }
+    .smoke-puff-3 { animation: smokeDrift 2s ease-out infinite 1.2s; }
+
+    @keyframes warningPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.55); }
+      50% { box-shadow: 0 0 18px 3px rgba(244, 63, 94, 0.85); }
+    }
+    .warning-pulse {
+      animation: warningPulse 1.1s ease-in-out infinite;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .pop-in {
+      animation: popIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    @keyframes planetCelebrate {
+      0%   { opacity: 0; transform: translate(-50%, 14px) scale(0.85); }
+      15%  { opacity: 1; transform: translate(-50%, 0px) scale(1.03); }
+      85%  { opacity: 1; transform: translate(-50%, 0px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -10px) scale(0.95); }
+    }
+    .planet-banner-anim {
+      animation: planetCelebrate 3.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .planet-node {
+      transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease;
+    }
+    .planet-node.active {
+      transform: scale(1.16);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.8);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="relative flex flex-col">
+  <!-- Background Stars Layer -->
+  <div id="starfield" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0 overflow-hidden"></div>
+
+  <!-- Top Bar (Hidden automatically when ?embed=1) -->
+  <header id="standalone-header" class="relative z-20 border-b border-white/10 bg-[#080D24]/80 backdrop-blur-md">
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="kidslab.html" class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
+        &larr; Kembali ke KidsLab
+      </a>
+      <div class="flex items-center gap-2">
+        <!-- Mini Capybara Astronaut Badge -->
+        <span class="flex h-7 w-7 items-center justify-center rounded-full bg-amber-500/20 ring-1 ring-amber-300/40">
+          <svg viewBox="0 0 64 64" class="h-5 w-5" fill="none">
+            <circle cx="32" cy="34" r="24" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3"/>
+            <path d="M16 26 C16 16, 48 16, 48 26 L46 38 C46 44, 18 44, 18 38 Z" fill="#B57547"/>
+            <ellipse cx="32" cy="37" rx="11" ry="8" fill="#8C532B"/>
+            <circle cx="28" cy="35" r="1.8" fill="#29170B"/>
+            <circle cx="36" cy="35" r="1.8" fill="#29170B"/>
+            <path d="M21 27 L26 28" stroke="#1E1108" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M43 27 L38 28" stroke="#1E1108" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 22 C24 17, 40 17, 46 22" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+          </svg>
+        </span>
+        <span class="text-sm font-extrabold tracking-tight">Capy Focus: Fly to the Sky</span>
+      </div>
+      <div class="w-24"></div>
+    </div>
+  </header>
+
+  <!-- Main Game Container -->
+  <main class="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-4 sm:px-6 sm:py-6 lg:flex-row lg:items-stretch">
+
+    <!-- LEFT COLUMN: SPACE STAGE & SOLAR SYSTEM TRAJECTORY -->
+    <section id="space-stage" class="glass-panel relative flex flex-col justify-between overflow-hidden rounded-3xl p-4 sm:p-6 lg:w-[54%]">
+      <!-- Planet Arrival Toast Banner -->
+      <div id="planet-toast" class="pointer-events-none absolute left-1/2 top-16 z-40 hidden -translate-x-1/2 whitespace-nowrap rounded-2xl border border-amber-300/60 bg-gradient-to-r from-indigo-900/95 via-sky-900/95 to-indigo-900/95 px-4 py-2.5 text-center shadow-2xl">
+        <p id="planet-toast-title" class="text-xs sm:text-sm font-black text-amber-300">🎉 Mendarat di Bulan! (Level 1)</p>
+        <p id="planet-toast-sub" class="text-[11px] font-medium text-sky-100">Fokusmu mulai bagus! Lanjut 10x naik ke Merkurius!</p>
+      </div>
+
+      <!-- Top HUD: Current Destination + Step Counter + Sound Controls -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="hud-planet-badge" class="inline-flex items-center gap-1.5 rounded-full bg-sky-400/20 px-3 py-1 text-xs font-bold text-sky-200 ring-1 ring-sky-300/30">
+            Level 0 / 8 • Bumi
+          </span>
+          <span id="hud-step-badge" class="inline-flex items-center gap-1 rounded-full bg-emerald-400/20 px-2.5 py-1 text-xs font-bold text-emerald-200 ring-1 ring-emerald-300/30">
+            🚀 Naik: 0 / 10
+          </span>
+          <span id="hud-streak-badge" class="inline-flex items-center gap-1 rounded-full bg-amber-400/20 px-2.5 py-1 text-xs font-bold text-amber-200 ring-1 ring-amber-300/30">
+            🔥 Streak: 0
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="btn-bgm" title="Musik Latar" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
+            <span id="bgm-icon">🎵</span>
+            <span class="hidden sm:inline">Musik</span>
+          </button>
+          <button type="button" id="btn-sfx" title="Efek Suara" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-white/20">
+            <span id="sfx-icon">🔊</span>
+            <span class="hidden sm:inline">Suara</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 10-Step Progress Bar to Next Planet -->
+      <div class="mt-3 rounded-2xl border border-white/10 bg-black/25 px-3.5 py-2.5">
+        <div class="flex items-center justify-between text-[11px] font-bold">
+          <span id="next-planet-label" class="text-sky-200">Target Berikutnya: 🌕 Bulan (Level 1)</span>
+          <span id="next-planet-count" class="text-emerald-300">0 / 10 Langkah</span>
+        </div>
+        <div id="step-segments" class="mt-2 grid grid-cols-10 gap-1.5" aria-label="Progres 10 langkah menuju planet berikutnya">
+          <!-- 10 step pills rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Focus Loss Warning Alert Banner (Shown when consecutive slips or dangerously close to 0) -->
+      <div id="warning-banner" role="alert" class="warning-pulse mt-2.5 hidden items-center gap-2.5 rounded-2xl border border-rose-400/80 bg-gradient-to-r from-rose-950/90 via-rose-900/90 to-amber-950/90 px-3.5 py-2 text-xs font-bold text-rose-100 shadow-lg">
+        <span class="text-base shrink-0">⚠️</span>
+        <span id="warning-text" class="leading-snug">PERINGATAN! Fokus terus berkurang! Jika kembali ke 0 (Bumi), roket akan hancur!</span>
+      </div>
+
+      <!-- Interactive Space Flight Arena -->
+      <div class="relative my-3 flex flex-1 items-stretch justify-between gap-2 sm:gap-4">
+        <!-- Vertical Planet Ladder (Top: Neptunus Lv.8 -> Bottom: Bumi Lv.0) -->
+        <div id="planet-ladder" class="relative flex w-[46%] sm:w-[44%] flex-col justify-between py-1.5 pl-1 sm:pl-2" style="min-height: 415px;">
+          <!-- Vertical Orbit Line -->
+          <div aria-hidden="true" class="absolute bottom-6 left-[23px] top-6 w-1 rounded-full bg-white/15 sm:left-[29px]">
+            <div id="orbit-fill" class="absolute bottom-0 left-0 w-full rounded-full bg-gradient-to-t from-sky-400 via-emerald-300 to-amber-300 transition-all duration-700" style="height: 0%;"></div>
+          </div>
+          <!-- Planet nodes rendered via JS -->
+        </div>
+
+        <!-- Realistic Destination Planet (Top) + Rocket Flying Toward Planet + Mini Capybara Beside Rocket -->
+        <div class="relative flex flex-1 flex-col items-center justify-between rounded-2xl border border-white/10 bg-gradient-to-b from-sky-950/35 via-indigo-950/20 to-slate-950/40 px-2 py-2.5">
+          
+          <!-- LARGE INTERACTIVE DESTINATION PLANET AT TOP -->
+          <div class="relative z-20 flex flex-col items-center">
+            <button type="button" id="target-planet-btn" aria-label="Planet Tujuan" class="group relative flex flex-col items-center focus:outline-none cursor-pointer">
+              <!-- Atmospheric Halo Glow -->
+              <div id="target-planet-glow" class="pointer-events-none absolute inset-0 m-auto h-28 w-28 sm:h-32 sm:w-32 rounded-full bg-sky-400/25 blur-xl transition-all duration-700"></div>
+
+              <!-- Dashed Orbital Radar Ring -->
+              <svg viewBox="0 0 150 150" class="pointer-events-none absolute -inset-2 h-[126px] w-[126px] sm:h-[142px] sm:w-[142px] orbit-ring-spin opacity-60" fill="none">
+                <circle cx="75" cy="75" r="68" stroke="#7DD3FC" stroke-width="1.3" stroke-dasharray="5 7"/>
+                <circle cx="75" cy="7" r="3" fill="#FDE047"/>
+              </svg>
+
+              <!-- Big Planet Visual -->
+              <div id="target-planet-visual" class="target-planet-float relative h-28 w-28 sm:h-32 sm:w-32 drop-shadow-[0_14px_28px_rgba(56,189,248,0.45)] transition-transform duration-500 group-hover:scale-105">
+                <!-- Populated dynamically with large SVG planet -->
+              </div>
+            </button>
+
+            <!-- Target Planet Telemetry Pill -->
+            <div class="mt-1 flex flex-col items-center text-center">
+              <span id="big-planet-title" class="rounded-full border border-sky-300/35 bg-slate-900/85 px-3 py-0.5 text-[11px] sm:text-xs font-extrabold text-sky-200 shadow">
+                🎯 Tujuan: Bulan (Lv.1)
+              </span>
+              <span id="big-planet-distance" class="mt-0.5 text-[10px] font-semibold text-amber-300">
+                Jarak: 10 langkah lagi
+              </span>
+            </div>
+          </div>
+
+          <!-- FLIGHT TRAJECTORY LANE (Rocket + Mini Capybara flying up toward the Big Planet) -->
+          <div id="flight-lane" class="relative mt-2 flex-1 w-full">
+            <!-- Vertical Dashed Trajectory Beam pointing straight to the Big Planet -->
+            <div aria-hidden="true" class="pointer-events-none absolute bottom-3 left-1/2 top-0 -translate-x-1/2 border-l-2 border-dashed border-sky-300/25"></div>
+
+            <!-- Launch Pad / Earth Ground Marker at Bottom (0%) -->
+            <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 flex flex-col items-center">
+              <div class="h-1.5 w-24 rounded-full bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"></div>
+              <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Landasan Bumi (0)</span>
+            </div>
+
+            <!-- Moving Rocket + Mini Capybara Co-Pilot Group -->
+            <div id="rocket-wrapper" class="absolute left-1/2 -translate-x-1/2 transition-all duration-700 ease-out" style="bottom: 4%;">
+              <div id="rocket-body" class="relative flex items-center justify-center">
+                
+                <!-- INTACT ROCKET SVG -->
+                <div id="rocket-intact-wrap" class="relative">
+                  <svg viewBox="0 0 90 120" class="h-20 w-16 sm:h-24 sm:w-20 drop-shadow-[0_8px_18px_rgba(251,146,60,0.5)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Left & Right Fins -->
+                    <path d="M26 68 L10 92 L28 88 Z" fill="#EF4444" />
+                    <path d="M64 68 L80 92 L62 88 Z" fill="#EF4444" />
+                    <!-- Main Fuselage -->
+                    <path d="M45 8 C26 28, 24 62, 28 88 L62 88 C66 62, 64 28, 45 8 Z" fill="#F8FAFC" />
+                    <!-- Nose Cone -->
+                    <path d="M45 8 C37 17, 33 26, 31 34 L59 34 C57 26, 53 17, 45 8 Z" fill="#0071E3" />
+                    <!-- Porthole Window -->
+                    <circle cx="45" cy="52" r="11" fill="#0F172A" stroke="#38BDF8" stroke-width="3" />
+                    <circle cx="42" cy="49" r="3" fill="#BAE6FD" opacity="0.8" />
+                    <!-- Thruster Nozzle -->
+                    <rect x="35" y="88" width="20" height="7" rx="2" fill="#475569" />
+                    <!-- Exhaust Flame -->
+                    <g id="rocket-flame" class="flame-active">
+                      <path d="M37 95 L45 118 L53 95 Z" fill="#F97316" />
+                      <path d="M40 95 L45 111 L50 95 Z" fill="#FDE047" />
+                    </g>
+                  </svg>
+                </div>
+
+                <!-- DESTROYED / CRASHED ROCKET SVG (Hidden until totalSteps drops to 0 after launch) -->
+                <div id="rocket-destroyed-wrap" class="relative hidden">
+                  <svg viewBox="0 0 110 120" class="h-22 w-20 sm:h-24 sm:w-22 drop-shadow-[0_6px_16px_rgba(239,68,68,0.65)]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rising Smoke Puffs -->
+                    <circle cx="38" cy="28" r="9" fill="#64748B" opacity="0.7" class="smoke-puff-1"/>
+                    <circle cx="62" cy="24" r="11" fill="#475569" opacity="0.75" class="smoke-puff-2"/>
+                    <circle cx="50" cy="18" r="8" fill="#94A3B8" opacity="0.65" class="smoke-puff-3"/>
+                    <!-- Broken Detached Nose Cone on Ground -->
+                    <path d="M22 86 L12 104 L32 102 Z" fill="#0071E3" transform="rotate(-28 22 95)"/>
+                    <!-- Bent Left Fin -->
+                    <path d="M34 80 L18 102 L36 98 Z" fill="#991B1B" />
+                    <!-- Cracked & Charred Lower Hull -->
+                    <path d="M36 56 L46 66 L54 54 L66 64 L70 96 L36 96 Z" fill="#475569" stroke="#1E293B" stroke-width="2"/>
+                    <!-- Jagged Crack Lines -->
+                    <path d="M48 66 L44 78 L53 84 L49 95" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Broken Porthole -->
+                    <circle cx="53" cy="76" r="8" fill="#0F172A" stroke="#EF4444" stroke-width="2.2"/>
+                    <path d="M48 72 L58 80 M57 71 L49 81" stroke="#F87171" stroke-width="1.5"/>
+                    <!-- Ground Fire / Sparks -->
+                    <path d="M32 98 Q40 82 48 98 Q55 78 63 98 Q71 84 78 98 Z" fill="#F97316"/>
+                    <path d="M38 98 Q45 86 52 98 Q60 85 68 98 Z" fill="#FDE047"/>
+                  </svg>
+                </div>
+
+                <!-- MINI CAPYBARA ASTRONAUT FLOATING BESIDE THE ROCKET -->
+                <div class="relative -ml-2 flex flex-col items-center">
+                  <!-- Safety Tether Cord connecting Mini Capybara to Rocket -->
+                  <svg aria-hidden="true" viewBox="0 0 28 24" class="pointer-events-none absolute -left-4 top-7 h-6 w-7 opacity-75" fill="none">
+                    <path d="M2 14 Q14 22 25 10" stroke="#FDE047" stroke-width="1.6" stroke-dasharray="3 2.5" stroke-linecap="round"/>
+                  </svg>
+
+                  <button type="button" id="capy-btn" aria-label="Sapa Kapten Capy" title="Klik Kapten Capy!" class="group relative cursor-pointer focus:outline-none">
+                    <div id="capy-sprite" class="capy-float relative h-14 w-14 sm:h-16 sm:w-16 drop-shadow-[0_6px_14px_rgba(56,189,248,0.45)] transition-transform group-hover:scale-110">
+                      <svg viewBox="0 0 150 155" class="h-full w-full overflow-visible" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                          <linearGradient id="capyFurGrad" x1="35" y1="20" x2="115" y2="135" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#C88755"/>
+                            <stop offset="55%" stop-color="#A5673B"/>
+                            <stop offset="100%" stop-color="#7D4925"/>
+                          </linearGradient>
+                          <linearGradient id="snoutGrad" x1="52" y1="52" x2="96" y2="82" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#B9836A"/>
+                            <stop offset="100%" stop-color="#8A5741"/>
+                          </linearGradient>
+                          <linearGradient id="suitGrad" x1="40" y1="75" x2="110" y2="120" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="100%" stop-color="#DCE4EE"/>
+                          </linearGradient>
+                          <linearGradient id="helmetGrad" x1="36" y1="12" x2="114" y2="78" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="70%" stop-color="#E2E8F0"/>
+                            <stop offset="100%" stop-color="#94A3B8"/>
+                          </linearGradient>
+                        </defs>
+
+                        <!-- Mini Oxygen Jetpack -->
+                        <rect x="36" y="76" width="78" height="40" rx="14" fill="#64748B" stroke="#334155" stroke-width="2.5"/>
+
+                        <!-- Capybara Ears -->
+                        <ellipse cx="44" cy="28" rx="8" ry="10" transform="rotate(-24 44 28)" fill="#6E3F1E" stroke="#3B1F0D" stroke-width="2.8"/>
+                        <ellipse cx="106" cy="28" rx="8" ry="10" transform="rotate(24 106 28)" fill="#6E3F1E" stroke="#3B1F0D" stroke-width="2.8"/>
+
+                        <!-- Outer White Space Helmet Shell -->
+                        <path d="M37 50 C37 22, 54 11, 75 11 C96 11, 113 22, 113 50 C113 68, 102 79, 75 79 C48 79, 37 68, 37 50 Z" fill="url(#helmetGrad)" stroke="#334155" stroke-width="3"/>
+
+                        <!-- Lower Body & Feet -->
+                        <path d="M44 104 C39 124, 46 141, 75 141 C104 141, 111 124, 106 104 Z" fill="url(#capyFurGrad)" stroke="#3B1F0D" stroke-width="3"/>
+                        <ellipse cx="56" cy="141" rx="11" ry="6" fill="#4A2C18" stroke="#29170B" stroke-width="2.5"/>
+                        <ellipse cx="94" cy="141" rx="11" ry="6" fill="#4A2C18" stroke="#29170B" stroke-width="2.5"/>
+
+                        <!-- Left & Right Paws -->
+                        <path d="M44 84 C27 86, 20 96, 25 106 C29 113, 39 110, 45 101" fill="url(#capyFurGrad)" stroke="#3B1F0D" stroke-width="2.8" stroke-linecap="round"/>
+                        <path d="M106 84 C123 86, 130 96, 125 106 C121 113, 111 110, 105 101" fill="url(#capyFurGrad)" stroke="#3B1F0D" stroke-width="2.8" stroke-linecap="round"/>
+
+                        <!-- White Space Suit Vest -->
+                        <path d="M42 75 C52 80, 98 80, 108 75 L110 107 C96 114, 54 114, 40 107 Z" fill="url(#suitGrad)" stroke="#334155" stroke-width="2.8" stroke-linejoin="round"/>
+                        <rect x="57" y="84" width="36" height="22" rx="4" fill="#F1F5F9" stroke="#475569" stroke-width="2"/>
+                        <rect x="62" y="92" width="26" height="5" rx="1.5" fill="#38BDF8"/>
+
+                        <!-- Capybara Head -->
+                        <path d="M45 48 C45 28, 56 20, 75 20 C94 20, 105 28, 105 48 C105 66, 94 76, 75 76 C56 76, 45 66, 45 48 Z" fill="url(#capyFurGrad)" stroke="#3B1F0D" stroke-width="2.8"/>
+
+                        <!-- Snout / Muzzle -->
+                        <rect x="55" y="49" width="40" height="23" rx="11" fill="url(#snoutGrad)" stroke="#3B1F0D" stroke-width="2.5"/>
+                        <ellipse cx="66" cy="57" rx="3.2" ry="2.4" transform="rotate(-15 66 57)" fill="#29170B"/>
+                        <ellipse cx="84" cy="57" rx="3.2" ry="2.4" transform="rotate(15 84 57)" fill="#29170B"/>
+                        <line x1="75" y1="60" x2="75" y2="66" stroke="#3B1F0D" stroke-width="2.2" stroke-linecap="round"/>
+
+                        <!-- DYNAMIC EXPRESSIONS -->
+                        <g id="expr-chill">
+                          <ellipse cx="57" cy="40" rx="4.2" ry="3.4" fill="#1E1108"/>
+                          <path d="M51 37.5 L63 38.5" stroke="#5C3419" stroke-width="2.8" stroke-linecap="round"/>
+                          <ellipse cx="93" cy="40" rx="4.2" ry="3.4" fill="#1E1108"/>
+                          <path d="M99 37.5 L87 38.5" stroke="#5C3419" stroke-width="2.8" stroke-linecap="round"/>
+                          <path d="M68 66 Q75 70 82 66" stroke="#29170B" stroke-width="2.4" stroke-linecap="round"/>
+                        </g>
+
+                        <g id="expr-happy" class="hidden">
+                          <path d="M52 41 Q57 34 62 41" stroke="#1E1108" stroke-width="3.2" stroke-linecap="round"/>
+                          <path d="M88 41 Q93 34 98 41" stroke="#1E1108" stroke-width="3.2" stroke-linecap="round"/>
+                          <ellipse cx="51" cy="47" rx="4" ry="2.3" fill="#FB7185" opacity="0.7"/>
+                          <ellipse cx="99" cy="47" rx="4" ry="2.3" fill="#FB7185" opacity="0.7"/>
+                          <path d="M67 65 Q75 73 83 65" fill="#F43F5E" stroke="#29170B" stroke-width="2.2" stroke-linecap="round"/>
+                        </g>
+
+                        <g id="expr-celebrate" class="hidden">
+                          <text x="50" y="45" fill="#FDE047" stroke="#78350F" stroke-width="0.9" font-size="16" font-weight="900">★</text>
+                          <text x="86" y="45" fill="#FDE047" stroke="#78350F" stroke-width="0.9" font-size="16" font-weight="900">★</text>
+                          <path d="M66 64 Q75 75 84 64 Z" fill="#FB7185" stroke="#29170B" stroke-width="2.2" stroke-linejoin="round"/>
+                        </g>
+
+                        <g id="expr-focused" class="hidden">
+                          <circle cx="57" cy="40" r="4.5" fill="#1E1108"/>
+                          <path d="M51 34 L63 37.5" stroke="#29170B" stroke-width="3" stroke-linecap="round"/>
+                          <circle cx="93" cy="40" r="4.5" fill="#1E1108"/>
+                          <path d="M99 34 L87 37.5" stroke="#29170B" stroke-width="3" stroke-linecap="round"/>
+                          <path d="M69 67 Q75 69 81 67" stroke="#29170B" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>
+
+                        <g id="expr-oops" class="hidden">
+                          <circle cx="57" cy="40" r="5.2" fill="#FFFFFF" stroke="#1E1108" stroke-width="2.4"/>
+                          <circle cx="57" cy="40" r="2.3" fill="#1E1108"/>
+                          <circle cx="93" cy="40" r="5.2" fill="#FFFFFF" stroke="#1E1108" stroke-width="2.4"/>
+                          <circle cx="93" cy="40" r="2.3" fill="#1E1108"/>
+                          <ellipse cx="75" cy="67" rx="3.8" ry="4.2" fill="#7F1D1D" stroke="#29170B" stroke-width="2"/>
+                        </g>
+
+                        <g id="expr-panic" class="hidden">
+                          <circle cx="57" cy="40" r="5.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.6"/>
+                          <circle cx="57" cy="40" r="2" fill="#1E1108"/>
+                          <circle cx="93" cy="40" r="5.8" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.6"/>
+                          <circle cx="93" cy="40" r="2" fill="#1E1108"/>
+                          <path d="M102 27 C102 27, 106 32, 106 34.5 C106 36.5, 104.3 38, 102 38 C99.7 38, 98 36.5, 98 34.5 C98 32, 102 27, 102 27 Z" fill="#38BDF8"/>
+                          <path d="M66 69 Q75 63 84 69" stroke="#7F1D1D" stroke-width="2.8" stroke-linecap="round"/>
+                        </g>
+
+                        <g id="expr-sleepy" class="hidden">
+                          <path d="M52 40 Q57 44 62 40" stroke="#1E1108" stroke-width="2.8" stroke-linecap="round"/>
+                          <path d="M88 40 Q93 44 98 40" stroke="#1E1108" stroke-width="2.8" stroke-linecap="round"/>
+                          <path d="M70 66 Q75 68 80 66" stroke="#29170B" stroke-width="2.2" stroke-linecap="round"/>
+                          <text x="106" y="24" fill="#BAE6FD" font-size="13" font-weight="900" class="sleepy-z">zZz</text>
+                        </g>
+
+                        <!-- Visor Glass Reflection -->
+                        <path d="M43 37 C43 20, 56 14, 75 14 C94 14, 107 20, 107 37 C94 33, 56 33, 43 37 Z" fill="#38BDF8" opacity="0.22"/>
+                        <path d="M50 24 C57 18, 69 17, 77 19" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.8"/>
+                      </svg>
+                    </div>
+                  </button>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kapten Capy Radio Speech Strip + Current Location Info -->
+      <div class="space-y-2.5">
+        <!-- Kapten Capy Speech Bubble Strip -->
+        <div class="flex items-center gap-2.5 rounded-2xl border border-sky-300/25 bg-slate-900/80 px-3.5 py-2.5 shadow-inner">
+          <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-sm ring-1 ring-amber-300/40">🦫</span>
+          <p id="capy-bubble" class="pop-in text-xs font-semibold leading-snug text-sky-100">
+            Halo! Aku Kapten Capy di samping roket! Ayo kumpulkan 10x fokus untuk terbang menuju Bulan! 🚀
+          </p>
+        </div>
+
+        <!-- Bottom Planet Info Strip -->
+        <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-2.5">
+          <div class="flex items-center justify-between gap-3">
+            <div>
+              <p class="text-[10px] font-semibold uppercase tracking-wider text-sky-300">Posisi Misi Saat Ini</p>
+              <p id="planet-fact-title" class="text-xs sm:text-sm font-bold text-white">Bumi — Landasan Peluncuran (Level 0)</p>
+              <p id="planet-fact-desc" class="mt-0.5 text-[11px] text-slate-300">Kumpulkan 10 langkah fokus untuk meluncur ke Bulan!</p>
+            </div>
+            <div id="planet-icon-large" class="h-11 w-11 shrink-0"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: FOCUS ACTIVITY & CONTROL PANEL -->
+    <section class="glass-panel flex flex-col justify-between rounded-3xl p-4 sm:p-6 lg:w-[46%]">
+      <div>
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 gap-1.5 rounded-2xl bg-black/30 p-1.5" role="tablist">
+          <button type="button" data-mode="game" class="mode-tab rounded-xl bg-[#0071E3] py-2.5 px-3 text-xs sm:text-sm font-bold text-white shadow transition">
+            🎮 Tantangan Fokus
+          </button>
+          <button type="button" data-mode="coach" class="mode-tab rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-300 transition hover:text-white">
+            🧑‍🏫 Pendamping Belajar
+          </button>
+        </div>
+
+        <!-- MODE A: INTERACTIVE FOCUS MINI-GAMES (MANDIRI) -->
+        <div id="panel-game" class="mt-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <span id="challenge-tag" class="rounded-full bg-indigo-500/30 px-3 py-1 text-xs font-bold text-indigo-200 ring-1 ring-indigo-400/30">
+              Misi Fokus #1
+            </span>
+            <span id="challenge-timer-text" class="text-xs font-bold text-amber-300">
+              Siap Mulai!
+            </span>
+          </div>
+
+          <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5">
+            <h2 id="challenge-title" class="text-lg sm:text-xl font-extrabold text-white">
+              Tahan Tombol Booster!
+            </h2>
+            <p id="challenge-instruction" class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">
+              Tekan dan tahan tombol biru di bawah sampai indikator masuk ke zona hijau, lalu lepaskan!
+            </p>
+
+            <!-- Dynamic Mini-Game Canvas Area -->
+            <div id="challenge-stage" class="mt-5 flex min-h-[210px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0B112B] p-4">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs text-slate-300">
+            <span>✅ Berhasil: <strong id="stat-wins" class="text-emerald-400">0</strong></span>
+            <span>💫 Terdistraksi: <strong id="stat-slips" class="text-rose-400">0</strong></span>
+            <button type="button" id="btn-skip-type" class="font-semibold text-sky-300 hover:underline">
+              Ganti Jenis Misi &orarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE B: PARENT / TEACHER GUIDED COMPANION -->
+        <div id="panel-coach" class="mt-5 hidden space-y-4">
+          <div class="rounded-2xl border border-white/10 bg-slate-900/60 p-4 sm:p-5">
+            <h2 class="text-lg font-extrabold text-white">Mode Pendamping Belajar</h2>
+            <p class="mt-1 text-xs sm:text-sm leading-relaxed text-slate-300">
+              Setiap anak berhasil fokus, klik <strong>Fokus Berhasil (+1 Langkah)</strong>. Setelah <strong>10x naik</strong>, roket mendarat di planet tujuan! Hati-hati: jika hilang fokus terus sampai kembali ke 0, roket akan hancur!
+            </p>
+
+            <!-- Focus Timer Selector -->
+            <div class="mt-4">
+              <p class="text-xs font-semibold text-slate-300">Timer Sesi Fokus (Opsional):</p>
+              <div class="mt-2 grid grid-cols-4 gap-2">
+                <button type="button" data-sec="0" class="timer-preset rounded-xl border border-sky-400 bg-sky-500/20 py-2 text-xs font-bold text-white">Bebas</button>
+                <button type="button" data-sec="60" class="timer-preset rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">1 Menit</button>
+                <button type="button" data-sec="180" class="timer-preset rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">3 Menit</button>
+                <button type="button" data-sec="300" class="timer-preset rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10">5 Menit</button>
+              </div>
+            </div>
+
+            <!-- Live Countdown Display -->
+            <div id="coach-timer-box" class="mt-4 hidden items-center justify-between rounded-2xl border border-white/10 bg-black/30 px-4 py-3">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-sky-300">Sisa Waktu Fokus</p>
+                <p id="coach-clock" class="text-2xl font-black tabular-nums text-white">01:00</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" id="coach-timer-toggle" class="rounded-full bg-sky-500 px-4 py-2 text-xs font-bold text-white hover:bg-sky-400">Mulai</button>
+                <button type="button" id="coach-timer-reset" class="rounded-full border border-white/20 px-3 py-2 text-xs font-semibold text-slate-200 hover:bg-white/10">Reset</button>
+              </div>
+            </div>
+
+            <!-- Big Action Buttons for Teacher / Parent -->
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button type="button" id="btn-focus-up" class="flex flex-col items-center justify-center gap-1 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 p-4 text-center shadow-lg transition hover:brightness-110 active:scale-[0.98]">
+                <span class="text-2xl">🚀</span>
+                <span class="text-sm font-extrabold text-white">Fokus Berhasil!</span>
+                <span class="text-[11px] font-medium text-emerald-100">Naik +1 Langkah (10x = Mendarat)</span>
+              </button>
+
+              <button type="button" id="btn-focus-down" class="flex flex-col items-center justify-center gap-1 rounded-2xl border border-rose-400/30 bg-rose-500/20 p-4 text-center transition hover:bg-rose-500/30 active:scale-[0.98]">
+                <span class="text-2xl">💫</span>
+                <span class="text-sm font-extrabold text-rose-100">Hilang Fokus</span>
+                <span class="text-[11px] font-medium text-rose-200/80">Turun -1 (0 = Roket Hancur!)</span>
+              </button>
+            </div>
+
+            <!-- Bonus +5 Steps Helper for Long Focus Blocks -->
+            <div class="mt-3 flex justify-end">
+              <button type="button" id="btn-focus-bonus" class="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/15 px-3 py-1.5 text-[11px] font-bold text-amber-200 transition hover:bg-amber-400/25">
+                ⭐ Bonus Fokus Super (+5 Langkah)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Quick Reset & Tips -->
+      <div class="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-300">
+        <span>Total Perjalanan: <strong id="total-steps-label" class="text-sky-300">0 / 80 Langkah (Neptunus Lv.8)</strong></span>
+        <button type="button" id="btn-reset-all" class="rounded-full border border-white/15 bg-white/5 px-3 py-1 font-semibold text-slate-200 transition hover:bg-white/15">
+          Ulangi dari Bumi
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ROCKET DESTROYED / CRASH MODAL (WHEN DROPPING BACK TO 0 / EARTH) -->
+  <div id="crash-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div class="pop-in w-full max-w-md rounded-3xl border border-rose-500/50 bg-gradient-to-b from-[#3B0D18] via-[#1E0B1A] to-[#0B112B] p-6 sm:p-8 text-center shadow-2xl">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-rose-500/25 text-5xl ring-4 ring-rose-400/40">
+        💥
+      </div>
+      <p class="mt-4 text-xs font-extrabold uppercase tracking-widest text-rose-300">Fokus Terputus • Kembali ke 0 (Bumi)</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">Oh Tidak! Roket Hancur!</h2>
+      <p class="mt-2 text-sm leading-relaxed text-rose-100/90">
+        Karena fokus hilang terus-menerus, roket tertarik gravitasi kembali ke Bumi (0 langkah) dan meledak di landasan!
+      </p>
+
+      <div class="mt-5 grid grid-cols-3 gap-2.5 rounded-2xl border border-white/10 bg-black/35 p-3 text-center">
+        <div>
+          <p class="text-[10px] text-slate-400">Level Tertinggi</p>
+          <p id="crash-max-level" class="text-sm sm:text-base font-extrabold text-sky-300">Lv.0 Bumi</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-slate-400">Fokus Berhasil</p>
+          <p id="crash-wins" class="text-sm sm:text-base font-extrabold text-emerald-400">0x</p>
+        </div>
+        <div>
+          <p class="text-[10px] text-slate-400">Streak Terbaik</p>
+          <p id="crash-streak" class="text-sm sm:text-base font-extrabold text-amber-300">0</p>
+        </div>
+      </div>
+
+      <p class="mt-4 text-xs text-slate-300">
+        🦫 Kapten Capy selamat dengan parasut! Yuk tarik napas, fokuskan pikiran, dan rakit roket baru!
+      </p>
+
+      <button type="button" id="btn-rebuild-rocket" class="mt-5 w-full rounded-full bg-gradient-to-r from-rose-500 to-orange-500 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:brightness-110 active:scale-[0.98]">
+        🛠️ Rakit Roket Baru & Terbang Lagi 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- VICTORY MODAL (REACHED NEPTUNE LV. 8 / 80 STEPS) -->
+  <div id="victory-modal" role="dialog" aria-modal="true" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-md">
+    <div class="pop-in w-full max-w-md rounded-3xl border border-sky-400/40 bg-gradient-to-b from-[#162456] to-[#0B112B] p-6 sm:p-8 text-center shadow-2xl">
+      <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-400/20 text-5xl ring-4 ring-amber-300/30">
+        🏆
+      </div>
+      <p class="mt-4 text-xs font-bold uppercase tracking-widest text-sky-300">80 Langkah Tata Surya Selesai!</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-black text-white">Selamat, Penjelajah Neptunus!</h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-300">
+        Luar biasa! Kamu berhasil menyelesaikan 8 level (80 langkah fokus) dan terbang bersama Kapten Capy sampai ke ujung Tata Surya!
+      </p>
+
+      <div class="mt-5 grid grid-cols-2 gap-3 rounded-2xl border border-white/10 bg-white/5 p-3.5 text-center">
+        <div>
+          <p class="text-[11px] text-slate-400">Fokus Berhasil</p>
+          <p id="vic-wins" class="text-xl font-extrabold text-emerald-400">80x</p>
+        </div>
+        <div>
+          <p class="text-[11px] text-slate-400">Streak Terbaik</p>
+          <p id="vic-streak" class="text-xl font-extrabold text-amber-300">80</p>
+        </div>
+      </div>
+
+      <button type="button" id="btn-play-again" class="mt-6 w-full rounded-full bg-[#0071E3] py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-[#0077ED] active:scale-[0.98]">
+        Main Lagi dari Bumi 🦫🚀
+      </button>
+    </div>
+  </div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    // Hide standalone header if loaded inside KidsLab iframe (?embed=1)
+    if (new URLSearchParams(location.search).get('embed') === '1') {
+      const hdr = document.getElementById('standalone-header');
+      if (hdr) hdr.classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 1. CUSTOM CRISP 3D-STYLE SVG PLANET ICONS (ALL 9 CELESTIAL BODIES)
+    // =========================================================================
+    function getPlanetSVG(id) {
+      switch (id) {
+        case 'earth':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gEarth" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#38BDF8"/>
+                <stop offset="65%" stop-color="#0284C7"/>
+                <stop offset="100%" stop-color="#1E3A8A"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="26" fill="url(#gEarth)"/>
+            <path d="M20 18 C25 16, 30 20, 28 25 C26 29, 20 28, 18 24 Z" fill="#4ADE80"/>
+            <path d="M35 22 C42 20, 48 25, 46 33 C44 38, 37 37, 36 31 Z" fill="#22C55E"/>
+            <path d="M22 36 C28 35, 34 40, 31 47 C27 51, 20 48, 19 42 Z" fill="#4ADE80"/>
+            <path d="M16 29 Q24 27 31 29" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+            <path d="M34 43 Q42 41 49 43" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
+            <circle cx="24" cy="20" r="8" fill="#FFFFFF" opacity="0.16"/>
+          </svg>`;
+
+        case 'moon':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gMoon" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FEF9C3"/>
+                <stop offset="60%" stop-color="#FDE047"/>
+                <stop offset="100%" stop-color="#CA8A04"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="25" fill="url(#gMoon)"/>
+            <circle cx="23" cy="24" r="5" fill="#EAB308" opacity="0.55"/>
+            <circle cx="40" cy="28" r="3.8" fill="#EAB308" opacity="0.5"/>
+            <circle cx="28" cy="41" r="4.5" fill="#EAB308" opacity="0.5"/>
+            <circle cx="41" cy="41" r="2.5" fill="#EAB308" opacity="0.45"/>
+            <circle cx="22" cy="20" r="7" fill="#FFFFFF" opacity="0.25"/>
+          </svg>`;
+
+        case 'mercury':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gMercury" cx="32%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#E2E8F0"/>
+                <stop offset="58%" stop-color="#94A3B8"/>
+                <stop offset="100%" stop-color="#475569"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="25" fill="url(#gMercury)"/>
+            <circle cx="22" cy="23" r="4.8" fill="#64748B" stroke="#CBD5E1" stroke-width="1.2"/>
+            <circle cx="39" cy="21" r="3.4" fill="#64748B" stroke="#CBD5E1" stroke-width="1"/>
+            <circle cx="37" cy="38" r="5.5" fill="#64748B" stroke="#CBD5E1" stroke-width="1.2"/>
+            <circle cx="21" cy="39" r="3.2" fill="#64748B"/>
+            <circle cx="30" cy="29" r="2.3" fill="#475569"/>
+            <circle cx="23" cy="19" r="7" fill="#FFFFFF" opacity="0.22"/>
+          </svg>`;
+
+        case 'venus':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gVenus" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="55%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="25" fill="url(#gVenus)"/>
+            <path d="M11 25 Q26 21 38 25 T54 24" stroke="#FEF3C7" stroke-width="3.2" stroke-linecap="round" opacity="0.65"/>
+            <path d="M9 34 Q24 38 38 33 T55 35" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round" opacity="0.6"/>
+            <path d="M14 43 Q29 40 43 44 T51 43" stroke="#FEF3C7" stroke-width="2.8" stroke-linecap="round" opacity="0.55"/>
+            <circle cx="24" cy="20" r="8" fill="#FFFFFF" opacity="0.24"/>
+          </svg>`;
+
+        case 'mars':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gMars" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#FCA5A5"/>
+                <stop offset="52%" stop-color="#EF4444"/>
+                <stop offset="100%" stop-color="#991B1B"/>
+              </radialGradient>
+            </defs>
+            <circle cx="32" cy="32" r="25" fill="url(#gMars)"/>
+            <path d="M25 9 C29 11, 35 11, 39 9 C36 7, 28 7, 25 9 Z" fill="#FFFFFF" opacity="0.85"/>
+            <ellipse cx="24" cy="28" rx="6" ry="4" fill="#B91C1C" opacity="0.55"/>
+            <ellipse cx="39" cy="37" rx="7" ry="4.5" fill="#B91C1C" opacity="0.5"/>
+            <circle cx="23" cy="20" r="7" fill="#FFFFFF" opacity="0.2"/>
+          </svg>`;
+
+        case 'jupiter':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gJupiter" cx="35%" cy="30%" r="72%">
+                <stop offset="0%" stop-color="#FED7AA"/>
+                <stop offset="60%" stop-color="#FB923C"/>
+                <stop offset="100%" stop-color="#9A3412"/>
+              </radialGradient>
+              <clipPath id="clipJup"><circle cx="32" cy="32" r="26"/></clipPath>
+            </defs>
+            <circle cx="32" cy="32" r="26" fill="url(#gJupiter)"/>
+            <g clip-path="url(#clipJup)">
+              <rect x="4" y="16" width="56" height="4.5" fill="#C2410C" opacity="0.65"/>
+              <rect x="4" y="24" width="56" height="5" fill="#FFEDD5" opacity="0.75"/>
+              <rect x="4" y="33" width="56" height="5.5" fill="#EA580C" opacity="0.7"/>
+              <rect x="4" y="42" width="56" height="4.5" fill="#FED7AA" opacity="0.7"/>
+              <ellipse cx="40" cy="36" rx="6.5" ry="4" fill="#DC2626" stroke="#FFEDD5" stroke-width="1"/>
+            </g>
+            <circle cx="23" cy="20" r="8" fill="#FFFFFF" opacity="0.2"/>
+          </svg>`;
+
+        case 'saturn':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gSaturn" cx="38%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="60%" stop-color="#EAB308"/>
+                <stop offset="100%" stop-color="#854D0E"/>
+              </radialGradient>
+            </defs>
+            <!-- Back Ring -->
+            <path d="M8 38 C4 32, 16 23, 32 19 C48 15, 60 18, 58 24" stroke="#FDE68A" stroke-width="4.5" stroke-linecap="round" opacity="0.75"/>
+            <!-- Planet Sphere -->
+            <circle cx="32" cy="32" r="18" fill="url(#gSaturn)"/>
+            <path d="M15 29 Q32 26 49 29" stroke="#CA8A04" stroke-width="2.5" opacity="0.5"/>
+            <!-- Front Ring -->
+            <path d="M58 24 C61 30, 48 39, 32 43 C16 47, 5 44, 8 38" stroke="#FDE047" stroke-width="5" stroke-linecap="round"/>
+            <path d="M55 25 C57 30, 46 37, 32 41 C18 44, 8 42, 10 37" stroke="#FEF9C3" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>`;
+
+        case 'uranus':
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gUranus" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#CFFAFE"/>
+                <stop offset="58%" stop-color="#22D3EE"/>
+                <stop offset="100%" stop-color="#0E7490"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="32" cy="32" rx="11" ry="28" transform="rotate(24 32 32)" stroke="#A5F3FC" stroke-width="2.5" opacity="0.65"/>
+            <circle cx="32" cy="32" r="20" fill="url(#gUranus)"/>
+            <path d="M22 14 C31 23, 35 37, 29 50" stroke="#A5F3FC" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="25" cy="22" r="6" fill="#FFFFFF" opacity="0.28"/>
+          </svg>`;
+
+        case 'neptune':
+        default:
+          return `<svg viewBox="0 0 64 64" class="h-full w-full" fill="none">
+            <defs>
+              <radialGradient id="gNeptune" cx="34%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#60A5FA"/>
+                <stop offset="55%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#1E1B4B"/>
+              </radialGradient>
+              <clipPath id="clipNep"><circle cx="32" cy="32" r="25"/></clipPath>
+            </defs>
+            <circle cx="32" cy="32" r="25" fill="url(#gNeptune)"/>
+            <g clip-path="url(#clipNep)">
+              <path d="M6 22 Q24 19 42 23 T60 21" stroke="#93C5FD" stroke-width="2.6" stroke-linecap="round" opacity="0.7"/>
+              <path d="M6 34 Q26 37 44 33 T60 35" stroke="#38BDF8" stroke-width="2.8" stroke-linecap="round" opacity="0.65"/>
+              <path d="M8 44 Q25 41 42 45 T58 43" stroke="#93C5FD" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+              <!-- Great Dark Spot -->
+              <ellipse cx="25" cy="32" rx="6" ry="3.8" fill="#172554" stroke="#60A5FA" stroke-width="1"/>
+            </g>
+            <circle cx="24" cy="20" r="7.5" fill="#FFFFFF" opacity="0.22"/>
+          </svg>`;
+      }
+    }
+
+    // =========================================================================
+    // 2. SOLAR SYSTEM LEVELS DATA (10 STEPS PER LEVEL = 80 TOTAL STEPS)
+    // =========================================================================
+    const STEPS_PER_LEVEL = 10;
+
+    const LEVELS = [
+      { level: 0, id: 'earth',   name: 'Bumi',      emoji: '🌍', glow: 'rgba(56, 189, 248, 0.35)', fact: 'Landasan peluncuran! Kumpulkan 10x fokus naik untuk mendarat di Bulan.' },
+      { level: 1, id: 'moon',    name: 'Bulan',     emoji: '🌕', glow: 'rgba(253, 224, 71, 0.35)', fact: 'Level 1 tercapai! Fokusmu sudah mulai bagus! Lanjut 10x naik ke Merkurius.' },
+      { level: 2, id: 'mercury', name: 'Merkurius', emoji: '🪐', glow: 'rgba(148, 163, 184, 0.35)', fact: 'Keren! Merkurius adalah planet terkecil dan paling dekat dengan Matahari.' },
+      { level: 3, id: 'venus',   name: 'Venus',     emoji: '✨', glow: 'rgba(245, 158, 11, 0.38)', fact: 'Hebat! Venus adalah planet paling terang yang sering disebut Bintang Kejora.' },
+      { level: 4, id: 'mars',    name: 'Mars',      emoji: '🔴', glow: 'rgba(239, 68, 68, 0.38)',  fact: 'Setengah perjalanan! Mars dijuluki Planet Merah karena tanahnya kaya zat besi.' },
+      { level: 5, id: 'jupiter', name: 'Jupiter',   emoji: '🟠', glow: 'rgba(251, 146, 60, 0.4)',  fact: 'Luar biasa! Jupiter adalah planet gas raksasa terbesar di Tata Surya kita.' },
+      { level: 6, id: 'saturn',  name: 'Saturnus',  emoji: '🪐', glow: 'rgba(234, 179, 8, 0.4)',   fact: 'Indah sekali! Saturnus terkenal dengan cincin es dan batunya yang megah.' },
+      { level: 7, id: 'uranus',  name: 'Uranus',    emoji: '🔵', glow: 'rgba(34, 211, 238, 0.4)',  fact: 'Satu planet lagi! Uranus adalah raksasa es berwarna biru kehijauan yang unik.' },
+      { level: 8, id: 'neptune', name: 'Neptunus',  emoji: '💙', glow: 'rgba(59, 130, 246, 0.45)', fact: 'MISI SEMPURNA! 80 langkah fokus selesai! Kamu menaklukkan seluruh Tata Surya!' }
+    ];
+
+    const MAX_STEPS = (LEVELS.length - 1) * STEPS_PER_LEVEL; // 80 steps
+
+    const CAPY_QUOTES = {
+      chill: [
+        'Tarik napas pelan seperti kapibara santai, lalu fokuskan matamu menuju planet di depan! 👀',
+        'Aku melayang di samping roket siap menemanimu! Ayo kumpulkan langkah fokus! ✨',
+        'Fokus yang tenang bikin roket meluncur makin cepat mendekati planet tujuan! 🚀'
+      ],
+      happy: [
+        'WUUUSH! Mantap! Roket makin dekat ke planet tujuan! 🚀',
+        'Keren banget! Kapten Capy bangga sama konsentrasimu! ⭐',
+        'Satu langkah lebih dekat! Planet tujuan terlihat makin besar! 💪'
+      ],
+      celebrate: [
+        'HOREEE! Kita mendarat di planet baru! Fokusmu luar biasa! 🎉🏆',
+        'SELAMAT! 10x naik tercapai! Ayo bidik planet berikutnya! 🚀✨'
+      ],
+      oops: [
+        'Ups, kena awan ngantuk! Turun 1 langkah menjauh dari planet, yuk fokus lagi! 💫',
+        'Hati-hati gravitasi Bumi menarik kita turun! Tarik napas dan fokus lagi! 🌈'
+      ],
+      panic: [
+        '⚠️ AWAS! Roket terus turun mendekati Bumi! Jika sampai 0, roket akan HANCUR!',
+        '⚠️ BAHAYA! Fokus kita kritis! Segera selesaikan misi agar roket tidak jatuh!'
+      ],
+      tap: [
+        'Hehe, geli! Aku Kapten Capy di samping roket, siap memandumu ke planet tujuan! 🦫👨‍🚀',
+        'High-five gravitasi nol! ✋✨ Lihat planet besar di atas kita—ayo terbang ke sana!',
+        'Duduk tegak, mata fokus, dan kita daratkan roket ini dengan mulus! 🚀'
+      ]
+    };
+
+    // =========================================================================
+    // 3. KID-FRIENDLY WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    const Sound = (() => {
+      let ctx = null;
+      let sfxOn = true;
+      let bgmOn = false;
+      let bgmTimer = null;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+
+      function playTone(freq, type, duration, delay = 0, gainVal = 0.14, slideTo = null) {
+        if (!sfxOn) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(gainVal, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        toggleSfx() {
+          sfxOn = !sfxOn;
+          if (sfxOn) this.click();
+          return sfxOn;
+        },
+        toggleBgm() {
+          bgmOn = !bgmOn;
+          if (bgmOn) {
+            ensureCtx();
+            const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+            let step = 0;
+            bgmTimer = setInterval(() => {
+              if (!bgmOn || document.hidden) return;
+              const c = ensureCtx();
+              if (!c) return;
+              const now = c.currentTime;
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(notes[step % notes.length], now);
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.exponentialRampToValueAtTime(0.035, now + 0.05);
+              gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(now);
+              osc.stop(now + 0.6);
+              step++;
+            }, 650);
+          } else {
+            clearInterval(bgmTimer);
+          }
+          return bgmOn;
+        },
+        click() {
+          playTone(620, 'sine', 0.09, 0, 0.1, 820);
+        },
+        planetPing() {
+          playTone(740, 'sine', 0.14, 0, 0.12, 1100);
+          playTone(987.77, 'triangle', 0.22, 0.09, 0.1);
+        },
+        capyPop() {
+          playTone(520, 'triangle', 0.1, 0, 0.14, 880);
+          playTone(840, 'sine', 0.14, 0.08, 0.12, 1140);
+        },
+        stepUp() {
+          playTone(220, 'triangle', 0.25, 0, 0.12, 480);
+          playTone(523.25, 'sine', 0.14, 0.06, 0.14);
+          playTone(659.25, 'sine', 0.18, 0.14, 0.15);
+        },
+        planetReached() {
+          playTone(523.25, 'triangle', 0.16, 0, 0.16);
+          playTone(659.25, 'triangle', 0.16, 0.1, 0.16);
+          playTone(783.99, 'triangle', 0.18, 0.2, 0.17);
+          playTone(1046.5, 'sine', 0.36, 0.3, 0.2);
+        },
+        stepDown() {
+          playTone(440, 'sine', 0.25, 0, 0.13, 210);
+          playTone(250, 'triangle', 0.2, 0.15, 0.1, 180);
+        },
+        warning() {
+          playTone(580, 'sawtooth', 0.14, 0, 0.1, 420);
+          playTone(580, 'sawtooth', 0.16, 0.18, 0.11, 380);
+        },
+        explosion() {
+          if (!sfxOn) return;
+          const c = ensureCtx();
+          if (!c) return;
+          // Sub-bass explosion drop
+          playTone(150, 'sawtooth', 0.75, 0, 0.25, 32);
+          playTone(95, 'triangle', 0.85, 0.05, 0.22, 24);
+          // White noise burst for debris/crash
+          const bufferSize = c.sampleRate * 0.7;
+          const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (c.sampleRate * 0.22));
+          }
+          const noise = c.createBufferSource();
+          noise.buffer = buffer;
+          const filter = c.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(950, c.currentTime);
+          filter.frequency.exponentialRampToValueAtTime(140, c.currentTime + 0.65);
+          const gain = c.createGain();
+          gain.gain.setValueAtTime(0.28, c.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.68);
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(c.destination);
+          noise.start();
+        },
+        victory() {
+          const melody = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+          melody.forEach((f, idx) => {
+            playTone(f, 'triangle', 0.24, idx * 0.13, 0.18);
+          });
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 4. GAME STATE & CORE ENGINE
+    // =========================================================================
+    const state = {
+      totalSteps: 0,        // 0..80 (each 10 steps = 1 planet level)
+      highestLevel: 0,      // Track best level reached in current run
+      hasLaunched: false,   // True once rocket rises above 0
+      isDestroyed: false,   // True if rocket crashes back to 0 (Earth)
+      consecutiveDrops: 0,  // Counts consecutive focus losses
+      wins: 0,
+      slips: 0,
+      streak: 0,
+      bestStreak: 0,
+      mode: 'game',
+      challengeIndex: 0,
+      activeTimer: null,
+      coachDuration: 0,
+      coachRemaining: 0,
+      coachRunning: false,
+      coachInterval: null,
+      idleTimer: null,
+      tapCycleIdx: 0
+    };
+
+    const $ = s => document.querySelector(s);
+
+    function getCurrentLevel() {
+      return Math.floor(state.totalSteps / STEPS_PER_LEVEL);
+    }
+
+    function getStepInLevel() {
+      if (state.totalSteps >= MAX_STEPS) return STEPS_PER_LEVEL;
+      return state.totalSteps % STEPS_PER_LEVEL;
+    }
+
+    function createStarfield() {
+      const box = $('#starfield');
+      let html = '';
+      for (let i = 0; i < 46; i++) {
+        const left = (i * 23.7) % 100;
+        const top = (i * 17.3) % 100;
+        const size = (i % 3) + 1.5;
+        const dur = 2.4 + (i % 4) * 0.8;
+        const delay = (i % 5) * 0.5;
+        html += `<span class="star-dot" style="left:${left}%;top:${top}%;width:${size}px;height:${size}px;--dur:${dur}s;--delay:${delay}s;"></span>`;
+      }
+      box.innerHTML = html;
+    }
+
+    // Set one of 7 Kapten Capy facial expressions & reset idle sleep timer
+    function setCapyExpression(expr, customText) {
+      const expressions = ['chill', 'happy', 'celebrate', 'focused', 'oops', 'panic', 'sleepy'];
+      expressions.forEach(name => {
+        const el = $(`#expr-${name}`);
+        if (el) el.classList.toggle('hidden', name !== expr);
+      });
+
+      if (customText !== null) {
+        const bubble = $('#capy-bubble');
+        const pool = CAPY_QUOTES[expr] || CAPY_QUOTES.chill;
+        bubble.textContent = customText || pool[Math.floor(Math.random() * pool.length)];
+        bubble.classList.remove('pop-in');
+        void bubble.offsetWidth;
+        bubble.classList.add('pop-in');
+      }
+
+      clearTimeout(state.idleTimer);
+      if (!state.isDestroyed) {
+        state.idleTimer = setTimeout(() => {
+          if (!state.isDestroyed) {
+            setCapyExpression('sleepy', 'zZz... Kapten Capy menunggu aksi fokusmu berikutnya! 💤');
+          }
+        }, 25000);
+      }
+    }
+
+    function setWarningBanner(show, message = '') {
+      const banner = $('#warning-banner');
+      if (show) {
+        $('#warning-text').textContent = message;
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    function showPlanetArrivalToast(planetObj) {
+      const toast = $('#planet-toast');
+      $('#planet-toast-title').textContent = `🎉 Mendarat di ${planetObj.name}! (Level ${planetObj.level} / 8)`;
+      $('#planet-toast-sub').textContent = planetObj.level === 1
+        ? 'Fokusmu sudah mulai bagus! Lanjut 10x naik ke Merkurius!'
+        : planetObj.level < 8
+        ? `Luar biasa! Lanjut 10x naik menuju ${LEVELS[planetObj.level + 1].name}!`
+        : 'Seluruh Tata Surya berhasil dijelajahi!';
+
+      toast.classList.remove('hidden', 'planet-banner-anim');
+      void toast.offsetWidth;
+      toast.classList.add('planet-banner-anim');
+      setTimeout(() => toast.classList.add('hidden'), 3300);
+    }
+
+    function renderSolarSystem() {
+      const curLevel = getCurrentLevel();
+      const stepInLv = getStepInLevel();
+      const curPlanet = LEVELS[curLevel];
+      const nextPlanet = curLevel < 8 ? LEVELS[curLevel + 1] : LEVELS[8];
+
+      // 1. Render Side Planet Ladder (Top: Neptunus Lv.8 -> Bottom: Bumi Lv.0)
+      const ladder = $('#planet-ladder');
+      const existingLine = ladder.firstElementChild.outerHTML;
+      const rows = [...LEVELS].reverse().map(item => {
+        const isCurrent = item.level === curLevel;
+        const isPassed = item.level < curLevel;
+        return `
+          <div class="relative z-10 flex items-center gap-2 sm:gap-2.5">
+            <div class="planet-node relative flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border-2 p-1 ${
+              isCurrent
+                ? 'active border-sky-300 bg-sky-500/30'
+                : isPassed
+                ? 'border-emerald-400/70 bg-emerald-500/20'
+                : 'border-white/20 bg-slate-900/85 opacity-80'
+            }">
+              ${getPlanetSVG(item.id)}
+              ${isPassed ? '<span class="absolute -bottom-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-400 text-[8px] font-black text-slate-950">✓</span>' : ''}
+            </div>
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="text-[11px] sm:text-xs font-extrabold ${isCurrent ? 'text-sky-300' : isPassed ? 'text-emerald-300' : 'text-slate-300'}">
+                ${item.name}
+              </span>
+              <span class="rounded-full bg-white/10 px-1.5 py-0.5 text-[9px] font-bold text-slate-300">
+                Lv.${item.level}
+              </span>
+              ${isCurrent ? `<span class="rounded-full bg-sky-400 px-1.5 py-0.5 text-[9px] font-extrabold text-slate-950">${curLevel === 8 ? '✓' : `${stepInLv}/10`}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      ladder.innerHTML = existingLine + rows;
+
+      // 2. Render Big Interactive Target Planet at Top of Right Flight Arena
+      const bigVisual = $('#target-planet-visual');
+      const bigGlow = $('#target-planet-glow');
+      if (bigVisual) {
+        bigVisual.innerHTML = getPlanetSVG(nextPlanet.id);
+        // Subtle approach magnification as rocket gets closer (0..10 steps)
+        const approachScale = curLevel === 8 ? 1.08 : 1 + (stepInLv / STEPS_PER_LEVEL) * 0.1;
+        bigVisual.style.transform = `scale(${approachScale.toFixed(3)})`;
+      }
+      if (bigGlow) {
+        bigGlow.style.backgroundColor = nextPlanet.glow;
+      }
+
+      if (curLevel < 8) {
+        const rem = STEPS_PER_LEVEL - stepInLv;
+        $('#big-planet-title').textContent = `🎯 Tujuan: ${nextPlanet.name} (Lv.${nextPlanet.level})`;
+        $('#big-planet-distance').textContent = `Jarak: ${rem} langkah lagi (${stepInLv}/10)`;
+      } else {
+        $('#big-planet-title').textContent = '🏆 Neptunus Tercapai! (Lv.8)';
+        $('#big-planet-distance').textContent = 'Misi Tata Surya Selesai!';
+      }
+
+      // 3. Position Rocket + Mini Capybara Flying Straight Toward the Big Planet!
+      const totalPct = (state.totalSteps / MAX_STEPS) * 100;
+      const fill = $('#orbit-fill');
+      if (fill) fill.style.height = `${totalPct}%`;
+
+      const rocket = $('#rocket-wrapper');
+      if (rocket) {
+        if (state.isDestroyed) {
+          rocket.style.bottom = '2%';
+        } else if (curLevel === 8) {
+          rocket.style.bottom = '72%';
+        } else {
+          // Moves from bottom (4%) right up to the big planet's edge (72%) every 10 steps!
+          const legBottom = 4 + (stepInLv / STEPS_PER_LEVEL) * 68;
+          rocket.style.bottom = `${legBottom}%`;
+        }
+      }
+
+      // Toggle Intact vs Destroyed Rocket visual
+      $('#rocket-intact-wrap').classList.toggle('hidden', state.isDestroyed);
+      $('#rocket-destroyed-wrap').classList.toggle('hidden', !state.isDestroyed);
+
+      // 4. Render 10-Step Progress Bar toward Next Planet
+      const segBox = $('#step-segments');
+      let segHtml = '';
+      for (let i = 1; i <= STEPS_PER_LEVEL; i++) {
+        const filled = i <= stepInLv;
+        segHtml += `
+          <div class="h-2.5 rounded-full transition-all duration-300 ${
+            filled
+              ? 'bg-gradient-to-r from-emerald-400 to-sky-300 shadow-[0_0_8px_rgba(52,211,153,0.7)]'
+              : 'bg-white/15'
+          }" title="Langkah ${i}/10"></div>
+        `;
+      }
+      segBox.innerHTML = segHtml;
+
+      if (curLevel < 8) {
+        $('#next-planet-label').textContent = `Menuju: ${nextPlanet.name} (Level ${nextPlanet.level})`;
+        $('#next-planet-count').textContent = `${stepInLv} / 10 Langkah`;
+      } else {
+        $('#next-planet-label').textContent = '🎉 Seluruh Tata Surya Tercapai!';
+        $('#next-planet-count').textContent = '10 / 10 Selesai';
+      }
+
+      // 5. Update HUD & Bottom Planet Card
+      $('#hud-planet-badge').textContent = `Level ${curPlanet.level} / 8 • ${curPlanet.name}`;
+      $('#hud-step-badge').textContent = curLevel === 8 ? '🚀 80 / 80 Selesai' : `🚀 Naik: ${stepInLv} / 10`;
+      $('#hud-streak-badge').textContent = `🔥 Streak: ${state.streak}`;
+
+      $('#planet-fact-title').textContent = `${curPlanet.name} (Level ${curPlanet.level})`;
+      $('#planet-fact-desc').textContent = state.isDestroyed
+        ? 'Roket hancur di Bumi! Klik "Rakit Roket Baru" untuk memulai ulang misi.'
+        : curPlanet.fact;
+      $('#planet-icon-large').innerHTML = getPlanetSVG(curPlanet.id);
+
+      $('#stat-wins').textContent = state.wins;
+      $('#stat-slips').textContent = state.slips;
+      $('#total-steps-label').textContent = `${state.totalSteps} / 80 Langkah (Neptunus Lv.8)`;
+    }
+
+    function triggerRocketDestruction() {
+      state.isDestroyed = true;
+      state.totalSteps = 0;
+      clearChallengeTimer();
+      clearInterval(state.coachInterval);
+      state.coachRunning = false;
+      $('#coach-timer-toggle').textContent = 'Mulai';
+
+      Sound.explosion();
+      setWarningBanner(true, '💥 ROKET HANCUR! Fokus turun sampai 0 (kembali ke Bumi) dan roket meledak!');
+      setCapyExpression('panic', '💥 KABOOM!! Roket jatuh kembali ke Bumi (0) dan HANCUR! Ayo rakit roket baru!');
+
+      const stage = $('#space-stage');
+      stage.classList.remove('stage-explode-shake');
+      void stage.offsetWidth;
+      stage.classList.add('stage-explode-shake');
+
+      renderSolarSystem();
+
+      setTimeout(() => {
+        const bestLvObj = LEVELS[state.highestLevel] || LEVELS[0];
+        $('#crash-max-level').textContent = `Lv.${bestLvObj.level} ${bestLvObj.name}`;
+        $('#crash-wins').textContent = `${state.wins}x`;
+        $('#crash-streak').textContent = state.bestStreak;
+        const modal = $('#crash-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }, 900);
+    }
+
+    function advanceSteps(amount = 1) {
+      if (state.isDestroyed) return;
+
+      state.wins++;
+      state.streak++;
+      state.consecutiveDrops = 0;
+      state.hasLaunched = true;
+      if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+
+      // Clear any active focus-loss warning!
+      setWarningBanner(false);
+
+      const body = $('#rocket-body');
+      body.classList.remove('rocket-wobble', 'rocket-boost');
+      void body.offsetWidth;
+      body.classList.add('rocket-boost');
+
+      if (state.totalSteps < MAX_STEPS) {
+        const prevLevel = getCurrentLevel();
+        state.totalSteps = Math.min(MAX_STEPS, state.totalSteps + amount);
+        const newLevel = getCurrentLevel();
+        if (newLevel > state.highestLevel) state.highestLevel = newLevel;
+        const stepInLv = getStepInLevel();
+
+        if (newLevel > prevLevel) {
+          const reachedPlanet = LEVELS[newLevel];
+          Sound.planetReached();
+          showPlanetArrivalToast(reachedPlanet);
+
+          const bigVisual = $('#target-planet-visual');
+          bigVisual.classList.remove('planet-ping');
+          void bigVisual.offsetWidth;
+          bigVisual.classList.add('planet-ping');
+
+          setCapyExpression(
+            'celebrate',
+            newLevel === 1
+              ? 'HOREEE! Roket sampai di Bulan (Level 1)! Fokusmu sudah mulai bagus! 🌕🎉'
+              : newLevel < 8
+              ? `MANTAP! Kita mendarat di ${reachedPlanet.name} (Level ${newLevel})! Target baru: ${LEVELS[newLevel + 1].name}! 🚀🎉`
+              : 'LUAR BIASA! Kita mendarat di Neptunus (Level 8)! Seluruh Tata Surya takluk! 🏆🎉'
+          );
+        } else {
+          const targetName = LEVELS[newLevel + 1].name;
+          Sound.stepUp();
+          setCapyExpression(
+            'happy',
+            `WUUUSH! Roket meluncur mendekati ${targetName} (${stepInLv}/10 langkah)! Pertahankan fokusmu! 🚀`
+          );
+        }
+
+        renderSolarSystem();
+
+        if (state.totalSteps === MAX_STEPS) {
+          setTimeout(() => {
+            Sound.victory();
+            $('#vic-wins').textContent = `${state.wins}x`;
+            $('#vic-streak').textContent = state.bestStreak;
+            const modal = $('#victory-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+          }, 750);
+        }
+      } else {
+        Sound.planetReached();
+        setCapyExpression('celebrate', 'Kamu sudah menaklukkan Neptunus (80/80 langkah)! Luar biasa! 🏆');
+        renderSolarSystem();
+      }
+    }
+
+    function dropStep() {
+      if (state.isDestroyed) return;
+
+      state.slips++;
+      state.streak = 0;
+      state.consecutiveDrops++;
+
+      const body = $('#rocket-body');
+      body.classList.remove('rocket-wobble', 'rocket-boost');
+      void body.offsetWidth;
+      body.classList.add('rocket-wobble');
+
+      // Check if rocket crashes back to 0 (Earth)
+      if (state.hasLaunched && state.totalSteps - 1 <= 0) {
+        triggerRocketDestruction();
+        return;
+      }
+
+      // If still on launchpad (totalSteps === 0 before launching)
+      if (!state.hasLaunched && state.totalSteps === 0) {
+        if (state.consecutiveDrops >= 2) {
+          triggerRocketDestruction();
+          return;
+        }
+        Sound.warning();
+        setWarningBanner(
+          true,
+          '⚠️ PERINGATAN! Roket masih di Bumi (0)! Jika hilang fokus 1x lagi sebelum lepas landas, roket akan meledak!'
+        );
+        setCapyExpression(
+          'panic',
+          '⚠️ AWAS! Mesin roket di landasan mulai panas! Jangan sampai gagal lagi di angka 0! 🌍🔥'
+        );
+        renderSolarSystem();
+        return;
+      }
+
+      // Otherwise decrement 1 step
+      state.totalSteps = Math.max(0, state.totalSteps - 1);
+      const curLv = getCurrentLevel();
+      const stepInLv = getStepInLevel();
+      const nextName = curLv < 8 ? LEVELS[curLv + 1].name : 'Neptunus';
+
+      // Trigger strong warning if close to 0 OR losing focus repeatedly!
+      if (state.totalSteps <= 3) {
+        Sound.warning();
+        setWarningBanner(
+          true,
+          `⚠️ BAHAYA KRITIS! Sisa ${state.totalSteps} langkah lagi sebelum jatuh ke Bumi (0) dan ROKET HANCUR!`
+        );
+        setCapyExpression(
+          'panic',
+          `⚠️ AWAS! Roket makin dekat ke Bumi (sisa ${state.totalSteps} langkah)! Fokus sekarang agar roket tidak hancur! 🚨`
+        );
+      } else if (state.consecutiveDrops >= 2) {
+        Sound.warning();
+        setWarningBanner(
+          true,
+          `⚠️ PERINGATAN FOKUS! Hilang fokus ${state.consecutiveDrops}x berturut-turut! Roket terus turun menuju Bumi!`
+        );
+        setCapyExpression(
+          'panic',
+          `⚠️ Hati-hati! Fokusmu hilang ${state.consecutiveDrops}x beruntun! Ayo tahan agar roket tidak jatuh ke 0! 💫`
+        );
+      } else {
+        Sound.stepDown();
+        setWarningBanner(false);
+        setCapyExpression(
+          'oops',
+          `Ups, terdistraksi! Turun 1 langkah (${stepInLv}/10 menuju ${nextName}). Yuk fokus lagi! 💫`
+        );
+      }
+
+      renderSolarSystem();
+    }
+
+    // =========================================================================
+    // 5. MINI-GAME FOCUS CHALLENGES (3 ROTATING TYPES)
+    // =========================================================================
+    function clearChallengeTimer() {
+      if (state.activeTimer) {
+        clearInterval(state.activeTimer);
+        state.activeTimer = null;
+      }
+    }
+
+    function loadNextChallenge() {
+      clearChallengeTimer();
+      if (state.isDestroyed) return;
+
+      const stage = $('#challenge-stage');
+      const type = state.challengeIndex % 3;
+      $('#challenge-tag').textContent = `Misi Fokus #${state.challengeIndex + 1}`;
+
+      // TYPE 0: HOLD-TO-FOCUS BOOSTER
+      if (type === 0) {
+        $('#challenge-title').textContent = '1. Isi Energi Booster (Tahan & Lepas)';
+        $('#challenge-instruction').textContent = 'Tekan & TAHAN tombol roket sampai bar masuk ke zona HIJAU (70%–95%), lalu lepaskan!';
+        $('#challenge-timer-text').textContent = 'Fokus Stabil';
+
+        let charge = 0;
+        let holding = false;
+        let resolved = false;
+
+        stage.innerHTML = `
+          <div class="w-full max-w-xs">
+            <div class="relative h-7 w-full overflow-hidden rounded-full border border-white/20 bg-slate-800">
+              <div class="absolute bottom-0 top-0 bg-emerald-500/35 border-x-2 border-emerald-400" style="left: 70%; width: 25%;"></div>
+              <div id="booster-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-amber-300 transition-none"></div>
+            </div>
+            <div class="mt-1.5 flex justify-between text-[11px] font-semibold text-slate-400">
+              <span>0%</span>
+              <span class="text-emerald-400">Zona Target (70–95%)</span>
+              <span>100%</span>
+            </div>
+          </div>
+
+          <button type="button" id="booster-hold-btn" class="mt-6 flex h-20 w-48 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0071E3] to-sky-500 text-base font-extrabold text-white shadow-lg transition active:scale-95">
+            <span>🔥</span> Tahan Booster
+          </button>
+          <p id="booster-hint" class="mt-2.5 text-xs font-medium text-slate-400">Tahan tombol dengan jari atau mouse...</p>
+        `;
+
+        const btn = $('#booster-hold-btn');
+        const bar = $('#booster-bar');
+
+        const endHold = () => {
+          window.removeEventListener('mouseup', endHold);
+          window.removeEventListener('touchend', endHold);
+          if (!holding || resolved || state.isDestroyed) return;
+          holding = false;
+          resolved = true;
+          clearChallengeTimer();
+          if (charge >= 70 && charge <= 95) {
+            $('#booster-hint').textContent = `Tepat sasaran (${Math.round(charge)}%)! Naik +1 langkah!`;
+            advanceSteps(1);
+          } else {
+            $('#booster-hint').textContent = charge < 70
+              ? `Terlalu cepat dilepas (${Math.round(charge)}%)!`
+              : `Melewati batas hijau (${Math.round(charge)}%)!`;
+            dropStep();
+          }
+          if (!state.isDestroyed) {
+            setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1100);
+          }
+        };
+
+        const startHold = e => {
+          e.preventDefault();
+          if (resolved || holding || state.isDestroyed) return;
+          holding = true;
+          Sound.click();
+          setCapyExpression('focused', 'Tahan terus... lepaskan pas di zona hijau ya! 👀');
+          btn.textContent = '⚡ Mengisi Energi...';
+
+          window.addEventListener('mouseup', endHold);
+          window.addEventListener('touchend', endHold);
+
+          state.activeTimer = setInterval(() => {
+            charge += 1.5;
+            bar.style.width = `${Math.min(100, charge)}%`;
+            if (charge >= 100) {
+              window.removeEventListener('mouseup', endHold);
+              window.removeEventListener('touchend', endHold);
+              clearChallengeTimer();
+              resolved = true;
+              holding = false;
+              $('#booster-hint').textContent = 'Terlalu penuh! Roket kelebihan muatan.';
+              dropStep();
+              if (!state.isDestroyed) {
+                setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1100);
+              }
+            }
+          }, 30);
+        };
+
+        btn.addEventListener('mousedown', startHold);
+        btn.addEventListener('touchstart', startHold, { passive: false });
+      }
+
+      // TYPE 1: SELECTIVE ATTENTION
+      else if (type === 1) {
+        const targets = [
+          { icon: '⭐', name: 'Bintang Emas' },
+          { icon: '💎', name: 'Kristal Biru' },
+          { icon: '🛰️', name: 'Satelit' }
+        ];
+        const distractors = ['☄️', '🛸', '👾', '🌑', '💤'];
+        const chosen = targets[Math.floor(Math.random() * targets.length)];
+
+        $('#challenge-title').textContent = `2. Tangkap ${chosen.name} (${chosen.icon})`;
+        $('#challenge-instruction').textContent = `Fokus! Klik HANYA 3 ikon ${chosen.icon} di kotak bawah. Jangan klik benda lain ya!`;
+
+        const cells = [chosen.icon, chosen.icon, chosen.icon];
+        while (cells.length < 9) {
+          cells.push(distractors[Math.floor(Math.random() * distractors.length)]);
+        }
+        cells.sort(() => Math.random() - 0.5);
+
+        let found = 0;
+        let timeLeft = 9;
+        let locked = false;
+        $('#challenge-timer-text').textContent = `⏱️ ${timeLeft} detik`;
+
+        stage.innerHTML = `
+          <div class="mb-3 text-xs font-bold text-sky-300">Terkumpul: <span id="target-count">0</span> / 3 ${chosen.icon}</div>
+          <div class="grid grid-cols-3 gap-2.5 w-full max-w-[250px]">
+            ${cells.map((ic, idx) => `
+              <button type="button" data-icon="${ic}" data-idx="${idx}" class="scan-cell flex h-16 items-center justify-center rounded-2xl border border-white/15 bg-white/10 text-3xl transition hover:bg-white/20 active:scale-90">
+                ${ic}
+              </button>
+            `).join('')}
+          </div>
+        `;
+
+        state.activeTimer = setInterval(() => {
+          timeLeft--;
+          $('#challenge-timer-text').textContent = `⏱️ ${timeLeft} detik`;
+          if (timeLeft <= 0 && !locked) {
+            locked = true;
+            clearChallengeTimer();
+            dropStep();
+            if (!state.isDestroyed) {
+              setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1000);
+            }
+          }
+        }, 1000);
+
+        stage.querySelectorAll('.scan-cell').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (locked || btn.disabled || state.isDestroyed) return;
+            if (btn.dataset.icon === chosen.icon) {
+              Sound.click();
+              btn.disabled = true;
+              btn.className = 'scan-cell flex h-16 items-center justify-center rounded-2xl border-2 border-emerald-400 bg-emerald-500/30 text-3xl';
+              found++;
+              $('#target-count').textContent = found;
+              if (found === 3) {
+                locked = true;
+                clearChallengeTimer();
+                advanceSteps(1);
+                if (!state.isDestroyed) {
+                  setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1000);
+                }
+              }
+            } else {
+              locked = true;
+              clearChallengeTimer();
+              btn.className = 'scan-cell flex h-16 items-center justify-center rounded-2xl border-2 border-rose-400 bg-rose-500/30 text-3xl';
+              dropStep();
+              if (!state.isDestroyed) {
+                setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1000);
+              }
+            }
+          });
+        });
+      }
+
+      // TYPE 2: WORKING MEMORY SIGNAL SEQUENCE
+      else {
+        const pads = [
+          { id: 0, label: 'Merah', emoji: '🔴', cls: 'bg-rose-500/30 border-rose-400' },
+          { id: 1, label: 'Kuning', emoji: '🟡', cls: 'bg-amber-400/30 border-amber-300' },
+          { id: 2, label: 'Biru', emoji: '🔵', cls: 'bg-sky-500/30 border-sky-400' },
+          { id: 3, label: 'Hijau', emoji: '🟢', cls: 'bg-emerald-500/30 border-emerald-400' }
+        ];
+        const curLv = getCurrentLevel();
+        const seqLen = curLv >= 5 ? 5 : curLv >= 2 ? 4 : 3;
+        const seq = Array.from({ length: seqLen }, () => Math.floor(Math.random() * 4));
+        let userStep = 0;
+        let canInput = false;
+
+        $('#challenge-title').textContent = '3. Ikuti Sinyal Planet (Ingatan Fokus)';
+        $('#challenge-instruction').textContent = `Perhatikan urutan ${seqLen} sinyal yang menyala, lalu tekan ulang sesuai urutannya!`;
+        $('#challenge-timer-text').textContent = '👀 Perhatikan Sinyal...';
+
+        stage.innerHTML = `
+          <div class="grid grid-cols-2 gap-3 w-full max-w-[240px]">
+            ${pads.map(p => `
+              <button type="button" data-pad="${p.id}" class="mem-pad flex h-20 flex-col items-center justify-center rounded-2xl border-2 ${p.cls} text-2xl transition active:scale-95">
+                <span>${p.emoji}</span>
+                <span class="mt-1 text-[11px] font-bold text-white">${p.label}</span>
+              </button>
+            `).join('')}
+          </div>
+          <p id="mem-status" class="mt-3 text-xs font-semibold text-amber-300">Tunggu sinyal selesai menyala...</p>
+        `;
+
+        const padEls = stage.querySelectorAll('.mem-pad');
+        function flashPad(id) {
+          const el = padEls[id];
+          if (!el) return;
+          Sound.click();
+          el.classList.add('scale-110', 'brightness-150', 'ring-4', 'ring-white');
+          setTimeout(() => el.classList.remove('scale-110', 'brightness-150', 'ring-4', 'ring-white'), 380);
+        }
+
+        let showIdx = 0;
+        state.activeTimer = setInterval(() => {
+          if (state.isDestroyed) {
+            clearChallengeTimer();
+            return;
+          }
+          if (showIdx < seq.length) {
+            flashPad(seq[showIdx]);
+            showIdx++;
+          } else {
+            clearChallengeTimer();
+            canInput = true;
+            $('#challenge-timer-text').textContent = '👉 Giliranmu!';
+            $('#mem-status').textContent = `Tekan ${seqLen} sinyal sesuai urutan tadi!`;
+          }
+        }, 680);
+
+        padEls.forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (!canInput || state.isDestroyed) return;
+            const picked = Number(btn.dataset.pad);
+            flashPad(picked);
+            if (picked === seq[userStep]) {
+              userStep++;
+              if (userStep === seq.length) {
+                canInput = false;
+                $('#mem-status').textContent = 'Urutan tepat sekali! Roket naik +1 langkah!';
+                advanceSteps(1);
+                if (!state.isDestroyed) {
+                  setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1000);
+                }
+              }
+            } else {
+              canInput = false;
+              $('#mem-status').textContent = 'Urutan tertukar! Yuk fokus lagi!';
+              dropStep();
+              if (!state.isDestroyed) {
+                setTimeout(() => { state.challengeIndex++; loadNextChallenge(); }, 1000);
+              }
+            }
+          });
+        });
+      }
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    // Interactive Big Target Planet Tap
+    $('#target-planet-btn').addEventListener('click', () => {
+      if (state.isDestroyed) return;
+      Sound.planetPing();
+      const visual = $('#target-planet-visual');
+      visual.classList.remove('planet-ping');
+      void visual.offsetWidth;
+      visual.classList.add('planet-ping');
+
+      const curLv = getCurrentLevel();
+      const target = curLv < 8 ? LEVELS[curLv + 1] : LEVELS[8];
+      const rem = STEPS_PER_LEVEL - getStepInLevel();
+      setCapyExpression(
+        'focused',
+        curLv < 8
+          ? `🪐 Radar terhubung ke ${target.name} (Level ${target.level})! Tinggal ${rem} langkah lagi untuk mendarat di sana!`
+          : '🏆 Neptunus sudah kita taklukkan! Hebat sekali!'
+      );
+    });
+
+    // Interactive Mini Capybara Astronaut Tap
+    const TAP_EXPRESSIONS = ['happy', 'celebrate', 'focused', 'chill'];
+    $('#capy-btn').addEventListener('click', () => {
+      if (state.isDestroyed) {
+        Sound.click();
+        setCapyExpression('panic', 'Roket hancur di Bumi! Tekan tombol "Rakit Roket Baru" ya! 🛠️');
+        return;
+      }
+      Sound.capyPop();
+      const sprite = $('#capy-sprite');
+      sprite.classList.remove('capy-spin');
+      void sprite.offsetWidth;
+      sprite.classList.add('capy-spin');
+
+      const nextExpr = TAP_EXPRESSIONS[state.tapCycleIdx % TAP_EXPRESSIONS.length];
+      state.tapCycleIdx++;
+      const quote = CAPY_QUOTES.tap[Math.floor(Math.random() * CAPY_QUOTES.tap.length)];
+      setCapyExpression(nextExpr, quote);
+    });
+
+    // Sound buttons
+    $('#btn-sfx').addEventListener('click', () => {
+      const on = Sound.toggleSfx();
+      $('#sfx-icon').textContent = on ? '🔊' : '🔇';
+    });
+    $('#btn-bgm').addEventListener('click', () => {
+      const on = Sound.toggleBgm();
+      $('#bgm-icon').textContent = on ? '🎶' : '🎵';
+    });
+
+    // Mode tabs (Game vs Coach)
+    document.querySelectorAll('.mode-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        Sound.click();
+        const mode = tab.dataset.mode;
+        state.mode = mode;
+        document.querySelectorAll('.mode-tab').forEach(t => {
+          const active = t.dataset.mode === mode;
+          t.className = active
+            ? 'mode-tab rounded-xl bg-[#0071E3] py-2.5 px-3 text-xs sm:text-sm font-bold text-white shadow transition'
+            : 'mode-tab rounded-xl py-2.5 px-3 text-xs sm:text-sm font-semibold text-slate-300 transition hover:text-white';
+        });
+        $('#panel-game').classList.toggle('hidden', mode !== 'game');
+        $('#panel-coach').classList.toggle('hidden', mode !== 'coach');
+      });
+    });
+
+    // Skip challenge type
+    $('#btn-skip-type').addEventListener('click', () => {
+      if (state.isDestroyed) return;
+      Sound.click();
+      state.challengeIndex++;
+      loadNextChallenge();
+    });
+
+    // Coach mode manual buttons
+    $('#btn-focus-up').addEventListener('click', () => advanceSteps(1));
+    $('#btn-focus-down').addEventListener('click', dropStep);
+    $('#btn-focus-bonus').addEventListener('click', () => advanceSteps(5));
+
+    // Coach timer presets
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    document.querySelectorAll('.timer-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        Sound.click();
+        clearInterval(state.coachInterval);
+        state.coachRunning = false;
+        $('#coach-timer-toggle').textContent = 'Mulai';
+
+        const sec = Number(btn.dataset.sec);
+        state.coachDuration = sec;
+        state.coachRemaining = sec;
+
+        document.querySelectorAll('.timer-preset').forEach(b => {
+          const on = b === btn;
+          b.className = on
+            ? 'timer-preset rounded-xl border border-sky-400 bg-sky-500/20 py-2 text-xs font-bold text-white'
+            : 'timer-preset rounded-xl border border-white/15 bg-white/5 py-2 text-xs font-semibold text-slate-300 hover:bg-white/10';
+        });
+
+        const box = $('#coach-timer-box');
+        if (sec === 0) {
+          box.classList.add('hidden');
+          box.classList.remove('flex');
+        } else {
+          box.classList.remove('hidden');
+          box.classList.add('flex');
+          $('#coach-clock').textContent = formatTime(sec);
+        }
+      });
+    });
+
+    $('#coach-timer-toggle').addEventListener('click', () => {
+      if (state.isDestroyed) return;
+      Sound.click();
+      if (state.coachRunning) {
+        clearInterval(state.coachInterval);
+        state.coachRunning = false;
+        $('#coach-timer-toggle').textContent = 'Lanjut';
+      } else {
+        if (state.coachRemaining <= 0) state.coachRemaining = state.coachDuration;
+        state.coachRunning = true;
+        $('#coach-timer-toggle').textContent = 'Jeda';
+        setCapyExpression('focused', 'Timer fokus berjalan! Kapten Capy menjaga roket menuju planet tujuan! ⏱️🦫');
+        state.coachInterval = setInterval(() => {
+          state.coachRemaining--;
+          $('#coach-clock').textContent = formatTime(Math.max(0, state.coachRemaining));
+          if (state.coachRemaining <= 0) {
+            clearInterval(state.coachInterval);
+            state.coachRunning = false;
+            $('#coach-timer-toggle').textContent = 'Mulai';
+            advanceSteps(1);
+          }
+        }, 1000);
+      }
+    });
+
+    $('#coach-timer-reset').addEventListener('click', () => {
+      Sound.click();
+      clearInterval(state.coachInterval);
+      state.coachRunning = false;
+      state.coachRemaining = state.coachDuration;
+      $('#coach-clock').textContent = formatTime(state.coachDuration);
+      $('#coach-timer-toggle').textContent = 'Mulai';
+    });
+
+    // Reset mission / Rebuild destroyed rocket
+    function resetMission() {
+      Sound.click();
+      state.totalSteps = 0;
+      state.highestLevel = 0;
+      state.hasLaunched = false;
+      state.isDestroyed = false;
+      state.consecutiveDrops = 0;
+      state.wins = 0;
+      state.slips = 0;
+      state.streak = 0;
+      state.bestStreak = 0;
+
+      setWarningBanner(false);
+      $('#victory-modal').classList.add('hidden');
+      $('#victory-modal').classList.remove('flex');
+      $('#crash-modal').classList.add('hidden');
+      $('#crash-modal').classList.remove('flex');
+
+      setCapyExpression('chill', 'Roket baru siap di landasan Bumi! Ayo kumpulkan 10x fokus menuju Bulan! 🦫🚀');
+      renderSolarSystem();
+      loadNextChallenge();
+    }
+
+    $('#btn-reset-all').addEventListener('click', resetMission);
+    $('#btn-play-again').addEventListener('click', resetMission);
+    $('#btn-rebuild-rocket').addEventListener('click', resetMission);
+
+    // Boot
+    createStarfield();
+    renderSolarSystem();
+    loadNextChallenge();
+    setCapyExpression('chill', null);
+  })();
+  </script>
+</body>
+</html>
