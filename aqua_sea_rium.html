@@ -295,7 +295,7 @@
     <header class="relative z-40 flex flex-wrap items-center justify-between gap-2 px-3 pt-3 sm:px-5 sm:pt-4">
       <!-- Left: Back button (when not embedded) + Game Logo -->
       <div class="flex items-center gap-2">
-        <a id="back-kidslab" href="Kidslab V2.html" class="glass-hud inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:scale-105 active:scale-95 sm:text-sm">
+        <a id="back-kidslab" href="kidslab.html" class="glass-hud inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold text-slate-700 transition hover:scale-105 active:scale-95 sm:text-sm">
           <span>&larr;</span>
           <span class="hidden sm:inline">KidsLab</span>
         </a>
@@ -728,246 +728,259 @@
             <!-- Body -->
             <ellipse cx="52" cy="38" rx="40" ry="23" fill="#f97316" stroke="#1e293b" stroke-width="2.2"/>
             <!-- White Stripes -->
-            <path d="M35,17 C31,30 31,46 35,59 C40,59 44,58 46,57 C42,45 42,31 46,19 C43,17 39,17 35,17 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-            <path d="M64,18 C61,31 61,45 64,58 C69,57 73,55 75,54 C72,44 72,32 75,22 C72,20 68,19 64,18 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
-            <!-- Pectoral Fin -->
-            <path d="M48,42 C56,42 60,52 52,56 C46,56 44,48 48,42 Z" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+            <path d="M35,17 C31,30 31,46 35,59 C40,60 44,59 46,58 C42,46 42,30 46,18 C43,17 39,16 35,17 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <path d="M62,16 C59,30 59,46 62,60 C67,59 71,57 73,55 C70,44 70,32 73,21 C70,19 66,17 62,16 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+            <!-- Side Fin -->
+            <path d="M48,40 C58,36 64,46 54,52 C48,54 44,46 48,40 Z" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
             <!-- Eye & Smile -->
-            <circle cx="24" cy="34" r="4.2" fill="#0f172a"/>
+            <circle cx="24" cy="34" r="4" fill="#0f172a"/>
             <circle cx="22.8" cy="32.8" r="1.4" fill="#ffffff"/>
-            <path d="M14,42 Q19,46 24,43" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M14,41 Q19,46 25,42" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
           </svg>`
       },
       {
-        id: 'smallfish',
-        name: 'Small Fish',
-        habitat: 'Shallow Reef',
-        fact: 'Small fish swim together in big groups called "schools" to stay safe!',
-        zone: 'top',
-        speed: 1.0,
-        width: 118,
-        height: 68,
-        animClass: 'anim-school',
+        id: 'blue-tang',
+        name: 'Blue Tang',
+        habitat: 'Coral Gardens',
+        fact: 'Blue Tangs help keep coral reefs healthy by nibbling on extra algae!',
+        zone: 'mid',
+        speed: 1.1,
+        width: 96,
+        height: 60,
+        animClass: 'anim-swim',
         svg: `
-          <svg viewBox="0 0 150 86" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
-            <!-- School of 4 Watercolor Blue-Silver Little Fish -->
-            <g transform="translate(8, 12)">
-              <path d="M34,14 L46,6 L44,22 Z" fill="#60a5fa"/>
-              <ellipse cx="20" cy="14" rx="17" ry="9" fill="#93c5fd"/>
-              <circle cx="10" cy="12" r="2" fill="#1e3a8a"/>
-            </g>
-            <g transform="translate(68, 6)">
-              <path d="M34,14 L46,6 L44,22 Z" fill="#3b82f6"/>
-              <ellipse cx="20" cy="14" rx="17" ry="9" fill="#60a5fa"/>
-              <circle cx="10" cy="12" r="2" fill="#1e3a8a"/>
-            </g>
-            <g transform="translate(36, 44)">
-              <path d="M38,15 L52,6 L49,24 Z" fill="#2563eb"/>
-              <ellipse cx="22" cy="15" rx="19" ry="10" fill="#93c5fd"/>
-              <circle cx="11" cy="13" r="2.2" fill="#1e3a8a"/>
-            </g>
-            <g transform="translate(94, 38)">
-              <path d="M30,12 L41,5 L39,19 Z" fill="#60a5fa"/>
-              <ellipse cx="17" cy="12" rx="15" ry="8" fill="#bae6fd"/>
-              <circle cx="9" cy="10" r="1.8" fill="#1e3a8a"/>
-            </g>
+          <svg viewBox="0 0 125 78" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+            <!-- Bright Yellow Tail -->
+            <path d="M90,39 L118,22 L114,39 L118,56 L90,39 Z" fill="#facc15" stroke="#1e3a8a" stroke-width="2"/>
+            <!-- Royal Blue Body -->
+            <ellipse cx="56" cy="39" rx="40" ry="24" fill="#2563eb"/>
+            <!-- Black Palette Marking -->
+            <path d="M36,28 C54,22 76,26 88,36 L88,42 C72,36 52,38 36,28 Z" fill="#0f172a"/>
+            <ellipse cx="64" cy="35" rx="11" ry="6" fill="#3b82f6"/>
+            <!-- Yellow Pectoral Fin -->
+            <path d="M48,44 L66,52 L54,58 Z" fill="#facc15"/>
+            <!-- Eye & Smile -->
+            <circle cx="28" cy="35" r="4.2" fill="#0f172a"/>
+            <circle cx="26.8" cy="33.8" r="1.4" fill="#ffffff"/>
+            <path d="M18,42 Q23,46 28,43" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
           </svg>`
       },
       {
         id: 'pufferfish',
         name: 'Pufferfish',
-        habitat: 'Tropical Coral',
-        fact: 'Tap me! Pufferfish gulp water to puff up like a spiky balloon when startled!',
+        habitat: 'Warm Lagoons',
+        fact: 'Tap me! When startled, a pufferfish gulps water to puff up like a spiky balloon!',
         zone: 'mid',
-        speed: 0.68,
-        width: 88,
-        height: 76,
+        speed: 0.62,
+        width: 94,
+        height: 82,
         animClass: 'anim-swim',
         svg: `
-          <svg viewBox="0 0 110 95" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+          <svg viewBox="0 0 120 105" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
             <!-- Little Spikes -->
-            <path d="M52,14 L55,6 L58,14 M34,20 L31,12 L40,17 M72,20 L77,12 L68,17 M52,80 L55,88 L58,80 M34,74 L31,82 L40,77 M72,74 L77,82 L68,77" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round"/>
-            <!-- Tail & Side Fin -->
-            <path d="M84,48 L104,34 C106,46 106,52 104,62 L84,48 Z" fill="#0d9488"/>
-            <!-- Round Body (Teal Top, Golden-Orange Belly) -->
-            <circle cx="52" cy="48" r="34" fill="#f59e0b"/>
-            <path d="M18,48 A34,34 0 0,1 86,48 Q52,55 18,48 Z" fill="#0f766e"/>
-            <!-- Yellow Spots on Teal Back -->
-            <circle cx="38" cy="28" r="2.5" fill="#fde047"/>
-            <circle cx="54" cy="24" r="3" fill="#fde047"/>
-            <circle cx="68" cy="31" r="2.5" fill="#fde047"/>
-            <circle cx="46" cy="37" r="2" fill="#fde047"/>
-            <!-- Orange Dots on Belly -->
-            <circle cx="42" cy="64" r="2.3" fill="#ea580c"/>
-            <circle cx="58" cy="67" r="2.5" fill="#ea580c"/>
-            <circle cx="70" cy="60" r="2" fill="#ea580c"/>
-            <!-- Big Cute Eye & O-Mouth -->
-            <circle cx="30" cy="44" r="6.5" fill="#ffffff"/>
-            <circle cx="29" cy="44" r="3.8" fill="#0f172a"/>
-            <circle cx="27.8" cy="42.5" r="1.3" fill="#ffffff"/>
-            <ellipse cx="16" cy="52" rx="3.5" ry="4.5" fill="#9a3412"/>
-          </svg>`
-      },
-      {
-        id: 'starfish',
-        name: 'Starfish',
-        habitat: 'Sandy Seabed',
-        fact: 'Starfish have no brain or blood, and they can regrow a lost arm!',
-        zone: 'bottom',
-        speed: 0.22,
-        width: 82,
-        height: 82,
-        animClass: 'anim-crab',
-        svg: `
-          <svg viewBox="0 0 110 110" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
-            <defs>
-              <radialGradient id="starGrad" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#fda4af"/>
-                <stop offset="65%" stop-color="#f43f5e"/>
-                <stop offset="100%" stop-color="#be123c"/>
-              </radialGradient>
-            </defs>
-            <path d="M55,10 C61,10 66,35 70,39 C75,42 99,39 101,45 C103,51 81,64 80,70 C79,76 91,97 85,101 C79,105 61,88 55,88 C49,88 31,105 25,101 C19,97 31,76 30,70 C29,64 7,51 9,45 C11,39 35,42 40,39 C44,35 49,10 55,10 Z" fill="url(#starGrad)"/>
-            <!-- Watercolor Texture Dots -->
-            <circle cx="55" cy="28" r="2.2" fill="#ffe4e6" opacity="0.8"/>
-            <circle cx="32" cy="48" r="2.2" fill="#ffe4e6" opacity="0.8"/>
-            <circle cx="78" cy="48" r="2.2" fill="#ffe4e6" opacity="0.8"/>
-            <circle cx="38" cy="82" r="2.2" fill="#ffe4e6" opacity="0.8"/>
-            <circle cx="72" cy="82" r="2.2" fill="#ffe4e6" opacity="0.8"/>
-            <!-- Cute Face -->
-            <circle cx="48" cy="54" r="3" fill="#4c0519"/>
-            <circle cx="62" cy="54" r="3" fill="#4c0519"/>
-            <path d="M51,60 Q55,64 59,60" stroke="#4c0519" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <g stroke="#d97706" stroke-width="3" stroke-linecap="round">
+              <line x1="58" y1="18" x2="58" y2="10"/>
+              <line x1="36" y1="26" x2="30" y2="19"/>
+              <line x1="80" y1="26" x2="86" y2="19"/>
+              <line x1="34" y1="78" x2="28" y2="85"/>
+              <line x1="58" y1="86" x2="58" y2="94"/>
+              <line x1="82" y1="78" x2="88" y2="85"/>
+            </g>
+            <!-- Tail -->
+            <path d="M90,52 L112,38 L112,66 Z" fill="#f59e0b"/>
+            <!-- Round Body -->
+            <circle cx="58" cy="52" r="35" fill="#fbbf24"/>
+            <!-- Creamy Belly -->
+            <path d="M24,56 C28,76 86,76 92,56 C74,64 42,64 24,56 Z" fill="#fef3c7"/>
+            <!-- Spots -->
+            <circle cx="46" cy="34" r="3.5" fill="#d97706" opacity="0.6"/>
+            <circle cx="62" cy="30" r="4" fill="#d97706" opacity="0.6"/>
+            <circle cx="75" cy="40" r="3" fill="#d97706" opacity="0.6"/>
+            <!-- Side Fin -->
+            <path d="M62,54 C74,48 78,60 66,64 Z" fill="#f59e0b"/>
+            <!-- Big Cute Eyes & O-Mouth -->
+            <circle cx="38" cy="46" r="5" fill="#0f172a"/>
+            <circle cx="36.5" cy="44.5" r="1.7" fill="#ffffff"/>
+            <circle cx="26" cy="54" r="3.2" fill="#fb7185"/>
           </svg>`
       },
       {
         id: 'seahorse',
         name: 'Seahorse',
-        habitat: 'Kelp Forest',
-        fact: 'Seahorses hold onto seaweed with their curly tails so currents don’t sweep them away!',
+        habitat: 'Seagrass Meadows',
+        fact: 'Seahorses swim upright and curl their tails around seaweed to hold on!',
         zone: 'mid',
-        speed: 0.42,
-        width: 66,
-        height: 112,
-        animClass: 'anim-jelly',
+        speed: 0.48,
+        width: 72,
+        height: 114,
+        animClass: 'anim-swim',
         svg: `
-          <svg viewBox="0 0 85 145" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+          <svg viewBox="0 0 95 150" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
             <defs>
               <linearGradient id="seahorseGrad" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fde047"/>
-                <stop offset="60%" stop-color="#f59e0b"/>
-                <stop offset="100%" stop-color="#d97706"/>
+                <stop offset="55%" stop-color="#fb923c"/>
+                <stop offset="100%" stop-color="#ea580c"/>
               </linearGradient>
             </defs>
-            <!-- Back Fin -->
-            <path d="M56,64 C72,60 74,80 56,82 Z" fill="#fef08a" opacity="0.85"/>
-            <!-- Crown -->
-            <path d="M36,22 L32,12 L42,16 L48,10 L50,20 Z" fill="#f59e0b"/>
-            <!-- S-Curved Body & Curly Tail -->
-            <path d="M44,20 C56,22 60,36 52,46 C62,58 62,82 48,96 C38,106 38,124 50,126 C58,127 60,118 53,116 C48,115 47,120 51,121" fill="none" stroke="url(#seahorseGrad)" stroke-width="16" stroke-linecap="round"/>
-            <!-- Snout & Head -->
-            <path d="M36,24 C26,24 22,34 26,40 L12,42 C10,42 10,47 13,47 L28,47 C34,48 44,44 46,34 Z" fill="url(#seahorseGrad)"/>
+            <!-- Fluttering Back Fin -->
+            <path d="M58,68 C74,62 76,84 58,82 Z" fill="#fef08a" opacity="0.9"/>
+            <!-- Crown Spikes -->
+            <path d="M44,18 L42,10 L50,15 L56,9 L56,18 Z" fill="#f97316"/>
+            <!-- Seahorse Body & Curled Tail -->
+            <path d="M42,22 C32,22 28,32 16,35 C12,36 12,42 17,42 C28,42 34,44 36,52 C28,64 30,84 44,94 C54,102 58,118 48,128 C40,135 30,128 34,120 C37,114 44,117 42,122 C49,124 50,112 42,104 C24,90 20,66 32,48 C28,38 34,20 48,20 C60,20 62,34 54,44 C64,56 64,78 52,92" fill="url(#seahorseGrad)"/>
             <!-- Belly Ridges -->
-            <path d="M42,58 Q48,60 53,58 M41,68 Q48,70 54,68 M42,78 Q48,80 53,78" stroke="#fef3c7" stroke-width="2.2" stroke-linecap="round" fill="none"/>
-            <circle cx="33" cy="34" r="3.2" fill="#451a03"/>
-            <circle cx="32" cy="33" r="1.1" fill="#ffffff"/>
-          </svg>`
-      },
-      {
-        id: 'crab',
-        name: 'Crab',
-        habitat: 'Sandy Seabed',
-        fact: 'Crabs walk sideways because their leg joints bend outward!',
-        zone: 'bottom',
-        speed: 0.62,
-        width: 96,
-        height: 68,
-        animClass: 'anim-crab',
-        svg: `
-          <svg viewBox="0 0 130 92" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
-            <!-- Legs -->
-            <path d="M34,58 L14,68 L10,80 M38,64 L20,76 L18,86 M96,58 L116,68 L120,80 M92,64 L110,76 L112,86" stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <!-- Claws -->
-            <path d="M36,44 C22,36 16,22 26,14 C30,22 34,22 36,14 C44,22 40,36 36,44 Z" fill="#ef4444"/>
-            <path d="M94,44 C108,36 114,22 104,14 C100,22 96,22 94,14 C86,22 90,36 94,44 Z" fill="#ef4444"/>
-            <!-- Eye Stalks -->
-            <line x1="52" y1="36" x2="50" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-            <line x1="78" y1="36" x2="80" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="50" cy="22" r="5" fill="#ffffff"/>
-            <circle cx="50" cy="22" r="2.8" fill="#0f172a"/>
-            <circle cx="80" cy="22" r="5" fill="#ffffff"/>
-            <circle cx="80" cy="22" r="2.8" fill="#0f172a"/>
-            <!-- Shell -->
-            <ellipse cx="65" cy="52" rx="34" ry="20" fill="#f97316"/>
-            <path d="M31,52 A34,20 0 0,1 99,52 Z" fill="#ef4444"/>
-            <path d="M56,56 Q65,63 74,56" stroke="#7f1d1d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
-          </svg>`
-      },
-      {
-        id: 'stingray',
-        name: 'Stingray',
-        habitat: 'Ocean Floor',
-        fact: 'Stingrays glide smoothly through the water like underwater birds!',
-        zone: 'bottom',
-        speed: 0.78,
-        width: 132,
-        height: 74,
-        animClass: 'anim-swim',
-        svg: `
-          <svg viewBox="0 0 175 96" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
-            <defs>
-              <linearGradient id="rayGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#6366f1"/>
-                <stop offset="65%" stop-color="#4338ca"/>
-                <stop offset="100%" stop-color="#c7d2fe"/>
-              </linearGradient>
-            </defs>
-            <!-- Long Whip Tail -->
-            <path d="M112,50 Q144,44 168,54" fill="none" stroke="#4338ca" stroke-width="4.5" stroke-linecap="round"/>
-            <!-- Sweeping Wing Body -->
-            <path d="M14,50 C34,24 78,16 118,48 C84,68 42,72 14,50 Z" fill="url(#rayGrad)"/>
-            <!-- Watercolor Spots -->
-            <circle cx="58" cy="36" r="2.5" fill="#a5b4fc" opacity="0.7"/>
-            <circle cx="74" cy="33" r="3" fill="#a5b4fc" opacity="0.7"/>
-            <circle cx="88" cy="39" r="2.2" fill="#a5b4fc" opacity="0.7"/>
-            <!-- Friendly Eyes & Smile -->
-            <circle cx="34" cy="43" r="3.5" fill="#0f172a"/>
-            <circle cx="33" cy="42" r="1.2" fill="#ffffff"/>
-            <path d="M22,52 Q30,57 38,53" stroke="#e0e7ff" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M34,62 Q42,64 46,62 M33,72 Q42,74 47,72 M36,82 Q44,84 48,82" stroke="#fef9c3" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            <!-- Eye -->
+            <circle cx="38" cy="31" r="3.6" fill="#0f172a"/>
+            <circle cx="37" cy="30" r="1.2" fill="#ffffff"/>
           </svg>`
       },
       {
         id: 'whale',
         name: 'Whale',
         habitat: 'Deep Blue Sea',
-        fact: 'Blue whales are the largest animals ever to live on Earth—even bigger than dinosaurs!',
+        fact: 'Whales are gentle ocean giants that sing magical songs across the sea!',
         zone: 'top',
         speed: 0.56,
-        width: 164,
-        height: 98,
+        width: 170,
+        height: 102,
         animClass: 'anim-swim',
         svg: `
-          <svg viewBox="0 0 210 124" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+          <svg viewBox="0 0 210 125" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
             <defs>
               <linearGradient id="whaleGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#38bdf8"/>
-                <stop offset="62%" stop-color="#0284c7"/>
-                <stop offset="64%" stop-color="#e0f2fe"/>
-                <stop offset="100%" stop-color="#bae6fd"/>
+                <stop offset="65%" stop-color="#0284c7"/>
+                <stop offset="100%" stop-color="#0369a1"/>
               </linearGradient>
             </defs>
             <!-- Water Spout -->
-            <path d="M74,28 Q68,10 56,12 M74,28 Q80,10 92,12" fill="none" stroke="#e0f2fe" stroke-width="3" stroke-linecap="round"/>
-            <!-- Tail Flukes -->
-            <path d="M162,64 L196,42 C194,56 188,62 182,66 C188,70 194,76 196,88 L162,68 Z" fill="#0284c7"/>
-            <!-- Gentle Giant Body -->
-            <path d="M16,66 C16,32 95,24 166,62 L166,70 C110,96 24,96 16,66 Z" fill="url(#whaleGrad)"/>
+            <path d="M62,28 Q54,10 42,14 M62,28 Q70,10 82,14" stroke="#e0f2fe" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+            <!-- Tail Fluke -->
+            <path d="M160,62 C180,44 198,38 202,48 C194,58 186,62 182,66 C188,70 196,76 200,86 C194,94 176,84 160,72 Z" fill="#0284c7"/>
+            <!-- Main Whale Body -->
+            <path d="M16,66 C16,32 78,24 128,44 C146,50 156,58 164,62 L162,72 C136,92 44,98 16,66 Z" fill="url(#whaleGrad)"/>
+            <!-- Striped Belly -->
+            <path d="M22,68 C48,92 122,88 152,72 C114,76 58,76 22,68 Z" fill="#e0f2fe"/>
+            <path d="M44,76 L46,84 M58,77 L60,86 M72,77 L74,86 M86,76 L88,85" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round"/>
             <!-- Flipper -->
-            <path d="M84,74 L74,98 C88,98 98,86 100,74 Z" fill="#0369a1"/>
-            <!-- Eye & Big Friendly Smile -->
-            <circle cx="48" cy="58" r="4.2" fill="#0f172a"/>
-            <circle cx="46.8" cy="56.8" r="1.4" fill="#ffffff"/>
-            <path d="M20,68 Q44,82 68,68" stroke="#0c4a6e" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M84,74 C76,94 92,102 102,92 C106,86 98,76 92,72 Z" fill="#0369a1"/>
+            <!-- Eye & Happy Smile -->
+            <circle cx="44" cy="58" r="4" fill="#0f172a"/>
+            <circle cx="42.8" cy="56.8" r="1.4" fill="#ffffff"/>
+            <path d="M20,66 Q34,74 48,66" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+          </svg>`
+      },
+      {
+        id: 'dolphin',
+        name: 'Dolphin',
+        habitat: 'Sunny Waves',
+        fact: 'Dolphins are super playful and talk to each other using clicks and whistles!',
+        zone: 'top',
+        speed: 1.25,
+        width: 146,
+        height: 78,
+        animClass: 'anim-swim',
+        svg: `
+          <svg viewBox="0 0 180 96" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+            <!-- Tail -->
+            <path d="M142,48 L172,30 C168,44 166,50 172,66 L142,52 Z" fill="#38bdf8"/>
+            <!-- Dorsal Fin -->
+            <path d="M82,28 C88,10 102,10 104,28 Z" fill="#0284c7"/>
+            <!-- Sleek Arched Body -->
+            <path d="M10,52 C18,48 24,44 30,36 C48,20 104,22 146,48 L146,54 C106,70 48,70 28,58 C20,58 10,56 10,52 Z" fill="#38bdf8"/>
+            <!-- Light Belly -->
+            <path d="M30,54 C54,66 102,66 136,53 C102,58 58,58 30,54 Z" fill="#f0f9ff"/>
+            <!-- Flipper -->
+            <path d="M72,54 L60,76 C72,76 84,64 86,54 Z" fill="#0284c7"/>
+            <!-- Eye & Smile -->
+            <circle cx="42" cy="42" r="3.8" fill="#0f172a"/>
+            <circle cx="40.8" cy="40.8" r="1.3" fill="#ffffff"/>
+            <path d="M16,52 Q28,56 36,51" stroke="#0f172a" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>`
+      },
+      {
+        id: 'crab',
+        name: 'Crab',
+        habitat: 'Sandy Seabed',
+        fact: 'Crabs wear their armor on the outside and love scuttling sideways on the sand!',
+        zone: 'floor',
+        speed: 0.68,
+        width: 96,
+        height: 68,
+        animClass: 'anim-crab',
+        svg: `
+          <svg viewBox="0 0 125 88" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+            <!-- Legs -->
+            <g stroke="#dc2626" stroke-width="4.5" stroke-linecap="round" fill="none">
+              <path d="M34,54 L16,64 L12,76"/>
+              <path d="M38,60 L22,72 L20,82"/>
+              <path d="M91,54 L109,64 L113,76"/>
+              <path d="M87,60 L103,72 L105,82"/>
+            </g>
+            <!-- Claws -->
+            <path d="M34,42 C20,34 14,22 22,14 C26,18 26,24 30,24 C32,20 30,14 35,12 C42,18 40,32 36,42 Z" fill="#ef4444"/>
+            <path d="M91,42 C105,34 111,22 103,14 C99,18 99,24 95,24 C93,20 95,14 90,12 C83,18 85,32 89,42 Z" fill="#ef4444"/>
+            <!-- Eye Stalks -->
+            <line x1="50" y1="36" x2="48" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <line x1="75" y1="36" x2="77" y2="24" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="48" cy="22" r="5" fill="#ffffff"/>
+            <circle cx="48" cy="22" r="2.8" fill="#0f172a"/>
+            <circle cx="77" cy="22" r="5" fill="#ffffff"/>
+            <circle cx="77" cy="22" r="2.8" fill="#0f172a"/>
+            <!-- Shell Body -->
+            <ellipse cx="62.5" cy="50" rx="34" ry="20" fill="#f87171"/>
+            <path d="M32,52 C44,64 81,64 93,52 C80,68 45,68 32,52 Z" fill="#fca5a5"/>
+            <!-- Smile -->
+            <path d="M55,51 Q62.5,57 70,51" stroke="#7f1d1d" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+          </svg>`
+      },
+      {
+        id: 'fish-school',
+        name: 'Fish School',
+        habitat: 'Open Reef',
+        fact: 'Hundreds of small fish swim together in a "school" to stay safe and look big!',
+        zone: 'mid',
+        speed: 0.88,
+        width: 136,
+        height: 88,
+        animClass: 'anim-school',
+        svg: `
+          <svg viewBox="0 0 170 110" class="w-full h-full overflow-visible" filter="url(#drop-soft)">
+            <!-- Fish 1 (Top Left - Teal) -->
+            <g transform="translate(18, 12)">
+              <path d="M38,16 L52,6 L50,16 L52,26 Z" fill="#14b8a6"/>
+              <ellipse cx="22" cy="16" rx="20" ry="12" fill="#2dd4bf"/>
+              <circle cx="11" cy="14" r="2.6" fill="#0f172a"/>
+              <circle cx="10.2" cy="13.2" r="0.9" fill="#ffffff"/>
+            </g>
+            <!-- Fish 2 (Top Right - Coral Gold) -->
+            <g transform="translate(88, 18)">
+              <path d="M36,15 L50,6 L48,15 L50,24 Z" fill="#f59e0b"/>
+              <ellipse cx="21" cy="15" rx="19" ry="11" fill="#fbbf24"/>
+              <circle cx="10" cy="13" r="2.5" fill="#0f172a"/>
+              <circle cx="9.2" cy="12.2" r="0.9" fill="#ffffff"/>
+            </g>
+            <!-- Fish 3 (Center - Lavender) -->
+            <g transform="translate(52, 44)">
+              <path d="M40,17 L55,7 L53,17 L55,27 Z" fill="#8b5cf6"/>
+              <ellipse cx="23" cy="17" rx="21" ry="12.5" fill="#a78bfa"/>
+              <circle cx="11" cy="15" r="2.8" fill="#0f172a"/>
+              <circle cx="10.2" cy="14.2" r="0.9" fill="#ffffff"/>
+            </g>
+            <!-- Fish 4 (Bottom Left - Coral Pink) -->
+            <g transform="translate(12, 66)">
+              <path d="M34,14 L47,5 L45,14 L47,23 Z" fill="#f43f5e"/>
+              <ellipse cx="20" cy="14" rx="18" ry="10.5" fill="#fb7185"/>
+              <circle cx="10" cy="12" r="2.4" fill="#0f172a"/>
+            </g>
+            <!-- Fish 5 (Bottom Right - Sky Blue) -->
+            <g transform="translate(96, 68)">
+              <path d="M36,15 L49,6 L47,15 L49,24 Z" fill="#0284c7"/>
+              <ellipse cx="21" cy="15" rx="19" ry="11" fill="#38bdf8"/>
+              <circle cx="10" cy="13" r="2.5" fill="#0f172a"/>
+            </g>
           </svg>`
       }
     ];
@@ -975,807 +988,750 @@
     const CREATURE_MAP = Object.fromEntries(CREATURES.map(c => [c.id, c]));
 
     // =========================================================================
-    // 3. CANVAS PARTICLE ENGINE (Rising Bubbles, Plankton & Fish Food Pellets)
+    // 3. APPLICATION STATE & DOM REFERENCES
     // =========================================================================
-    const fxCanvas = document.getElementById('fx-canvas');
-    const fxCtx = fxCanvas.getContext('2d');
+    const state = {
+      mode: 'free', // 'free' | 'quiz'
+      showLabels: true,
+      activeCreatures: [], // Array of swimming entity objects
+      nextUid: 1,
+      pellets: [],
+      bubbles: [],
+      // Quiz state
+      quizTimerSetting: 10,
+      quizDifficulty: 'easy', // easy: 3, medium: 4, hard: 5
+      quizPhase: 'observe', // 'observe' | 'answer' | 'reveal'
+      quizTimeLeft: 10,
+      quizTimerInterval: null,
+      quizTargetIds: new Set(),
+      quizSelectedIds: new Set(),
+      quizScore: 0,
+      quizStreak: 0
+    };
+
+    const dom = {
+      stage: document.getElementById('ocean-stage'),
+      creaturesLayer: document.getElementById('creatures-layer'),
+      fxCanvas: document.getElementById('fx-canvas'),
+      dockList: document.getElementById('dock-list'),
+      freeDock: document.getElementById('free-dock'),
+      tabFree: document.getElementById('tab-free'),
+      tabQuiz: document.getElementById('tab-quiz'),
+      btnLabels: document.getElementById('btn-labels'),
+      labelsText: document.getElementById('labels-text'),
+      btnSound: document.getElementById('btn-sound'),
+      vocabToast: document.getElementById('vocab-toast'),
+      vocabIcon: document.getElementById('vocab-icon'),
+      vocabName: document.getElementById('vocab-name'),
+      vocabHabitat: document.getElementById('vocab-habitat'),
+      vocabFact: document.getElementById('vocab-fact'),
+      vocabClose: document.getElementById('vocab-close'),
+      quizHud: document.getElementById('quiz-hud'),
+      observeBanner: document.getElementById('observe-banner'),
+      revealBanner: document.getElementById('reveal-banner'),
+      revealBadge: document.getElementById('reveal-badge'),
+      revealTitle: document.getElementById('reveal-title'),
+      revealSub: document.getElementById('reveal-sub'),
+      countdownNum: document.getElementById('countdown-num'),
+      waveCurtain: document.getElementById('wave-curtain'),
+      quizGrid: document.getElementById('quiz-grid'),
+      selectedCount: document.getElementById('selected-count'),
+      btnCheckAnswer: document.getElementById('btn-check-answer'),
+      btnReadyNow: document.getElementById('btn-ready-now'),
+      btnPeekAgain: document.getElementById('btn-peek-again'),
+      btnNextRound: document.getElementById('btn-next-round'),
+      quizScore: document.getElementById('quiz-score'),
+      quizStreak: document.getElementById('quiz-streak')
+    };
+
+    // =========================================================================
+    // 4. AMBIENT BUBBLES & INTERACTIVE FISH FOOD PARTICLE ENGINE (CANVAS)
+    // =========================================================================
+    const ctx = dom.fxCanvas.getContext('2d');
     let stageW = window.innerWidth;
     let stageH = window.innerHeight;
 
     function resizeCanvas() {
-      stageW = window.innerWidth;
-      stageH = window.innerHeight;
+      stageW = dom.stage.clientWidth || window.innerWidth;
+      stageH = dom.stage.clientHeight || window.innerHeight;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      fxCanvas.width = stageW * dpr;
-      fxCanvas.height = stageH * dpr;
-      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dom.fxCanvas.width = stageW * dpr;
+      dom.fxCanvas.height = stageH * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    const bubbles = Array.from({ length: 28 }, () => ({
-      x: Math.random() * stageW,
-      y: Math.random() * stageH,
-      r: 2.5 + Math.random() * 6.5,
-      vy: 0.45 + Math.random() * 0.9,
-      wobble: Math.random() * Math.PI * 2
-    }));
+    // Seed initial ambient bubbles
+    for (let i = 0; i < 28; i++) {
+      state.bubbles.push({
+        x: Math.random() * stageW,
+        y: Math.random() * stageH,
+        r: 2 + Math.random() * 5.5,
+        vy: 0.35 + Math.random() * 0.75,
+        wobble: Math.random() * Math.PI * 2,
+        alpha: 0.25 + Math.random() * 0.45
+      });
+    }
 
-    const plankton = Array.from({ length: 34 }, () => ({
-      x: Math.random() * stageW,
-      y: Math.random() * stageH,
-      r: 1 + Math.random() * 1.8,
-      vx: (Math.random() - 0.5) * 0.25,
-      vy: (Math.random() - 0.5) * 0.2,
-      alpha: 0.25 + Math.random() * 0.45
-    }));
-
-    const foodPellets = [];
-    const ripples = [];
-
-    function spawnBurstBubbles(x, y, count = 7) {
+    function spawnBubbleBurst(x, y, count = 7) {
       for (let i = 0; i < count; i++) {
-        bubbles.push({
+        state.bubbles.push({
           x: x + (Math.random() - 0.5) * 26,
           y: y + (Math.random() - 0.5) * 18,
-          r: 3 + Math.random() * 5,
-          vy: 1.2 + Math.random() * 1.3,
+          r: 2.5 + Math.random() * 5,
+          vy: 0.9 + Math.random() * 1.3,
           wobble: Math.random() * Math.PI * 2,
+          alpha: 0.75,
           temp: true
         });
       }
-      ripples.push({ x, y, r: 6, maxR: 54, alpha: 0.7 });
     }
 
-    function dropFoodPellet(x, y) {
-      const colors = ['#fbbf24', '#fb7185', '#34d399', '#a78bfa'];
-      foodPellets.push({
-        id: Math.random(),
-        x,
-        y,
-        vy: 0.75 + Math.random() * 0.35,
-        wobble: Math.random() * Math.PI * 2,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        eaten: false
-      });
-      spawnBurstBubbles(x, y, 4);
+    function dropFoodPellets(x, y) {
       SoundFX.feedDrop();
+      spawnBubbleBurst(x, y, 5);
+      for (let i = 0; i < 5; i++) {
+        state.pellets.push({
+          x: x + (Math.random() - 0.5) * 34,
+          y: y + (Math.random() - 0.5) * 14,
+          vy: 0.55 + Math.random() * 0.45,
+          r: 3.5 + Math.random() * 2,
+          wobble: Math.random() * Math.PI * 2
+        });
+      }
     }
 
-    // =========================================================================
-    // 4. SWIMMING AQUARIUM ENTITY MANAGER
-    // =========================================================================
-    const creaturesLayer = document.getElementById('creatures-layer');
-    let activeFish = []; // { uid, speciesId, x, y, vx, vy, facingLeft, scale, el, spotlight }
-    let showLabels = true;
-    let gameMode = 'free'; // 'free' | 'quiz'
+    // Tap empty water to drop tasty fish food!
+    dom.creaturesLayer.addEventListener('pointerdown', (e) => {
+      if (state.mode !== 'free') return;
+      if (e.target !== dom.creaturesLayer) return;
+      const rect = dom.stage.getBoundingClientRect();
+      dropFoodPellets(e.clientX - rect.left, e.clientY - rect.top);
+    });
 
-    function getZoneBounds(zone) {
+    // =========================================================================
+    // 5. SWIMMING CREATURE SPAWNING & PHYSICS LOOP
+    // =========================================================================
+    function getZoneYRange(zone) {
       const topSafe = 86;
-      const bottomSafe = gameMode === 'free' ? Math.max(135, stageH * 0.22) : Math.max(95, stageH * 0.16);
-      const usableH = Math.max(180, stageH - topSafe - bottomSafe);
-
+      const bottomSafe = state.mode === 'free' ? stageH - 125 : stageH - 70;
       if (zone === 'top') {
-        return { minY: topSafe, maxY: topSafe + usableH * 0.42 };
+        return [topSafe, Math.max(topSafe + 60, stageH * 0.34)];
       }
-      if (zone === 'bottom') {
-        return { minY: topSafe + usableH * 0.62, maxY: stageH - bottomSafe };
+      if (zone === 'floor') {
+        const floorY = Math.max(topSafe + 120, bottomSafe - 62);
+        return [floorY - 12, floorY + 8];
       }
-      return { minY: topSafe + usableH * 0.14, maxY: topSafe + usableH * 0.78 };
+      return [Math.max(topSafe + 30, stageH * 0.25), Math.max(topSafe + 100, bottomSafe - 70)];
     }
 
-    function createFishEntity(speciesId, opts = {}) {
+    function spawnCreature(speciesId, customX = null, customY = null) {
       const spec = CREATURE_MAP[speciesId];
       if (!spec) return null;
 
-      const bounds = getZoneBounds(spec.zone);
-      const isMobile = stageW < 640;
-      const scale = (opts.scale || (isMobile ? 0.72 : 0.96)) * (0.94 + Math.random() * 0.14);
-      const w = spec.width * scale;
-      const h = spec.height * scale;
+      // Cap total creatures in free play to keep performance silky smooth
+      if (state.mode === 'free' && state.activeCreatures.length >= 16) {
+        const oldest = state.activeCreatures.shift();
+        if (oldest && oldest.el) oldest.el.remove();
+      }
 
-      const x = opts.x ?? (50 + Math.random() * Math.max(120, stageW - w - 100));
-      const y = opts.y ?? (bounds.minY + Math.random() * Math.max(20, bounds.maxY - bounds.minY - h));
-      const dir = Math.random() < 0.5 ? 1 : -1;
+      const [minY, maxY] = getZoneYRange(spec.zone);
+      const x = customX !== null ? customX : 60 + Math.random() * Math.max(120, stageW - 180);
+      const y = customY !== null ? customY : minY + Math.random() * Math.max(20, maxY - minY);
+      const dir = Math.random() < 0.5 ? -1 : 1; // -1 faces left (default SVG orientation), 1 faces right
 
       const wrapper = document.createElement('div');
-      wrapper.className = 'absolute cursor-pointer transition-transform duration-150 will-change-transform';
-      wrapper.style.width = `${w}px`;
-      wrapper.style.height = `${h}px`;
+      wrapper.className = 'absolute cursor-pointer touch-manipulation select-none transition-transform duration-150';
+      wrapper.style.width = `${spec.width}px`;
+      wrapper.style.height = `${spec.height}px`;
       wrapper.style.left = '0px';
       wrapper.style.top = '0px';
+      wrapper.style.willChange = 'transform';
 
-      // Inner SVG container (flips horizontally based on swimming direction)
-      const visual = document.createElement('div');
-      visual.className = `w-full h-full ${spec.animClass}`;
-      visual.innerHTML = spec.svg;
+      const flipBox = document.createElement('div');
+      flipBox.className = 'relative h-full w-full transition-transform duration-300';
+      flipBox.style.transform = dir === 1 ? 'scaleX(-1)' : 'scaleX(1)';
 
-      // Floating English Name Tag
-      const label = document.createElement('div');
-      label.className = `creature-label pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-white/80 bg-white/90 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-900 shadow-sm transition-opacity duration-200 ${showLabels && gameMode === 'free' ? 'opacity-100' : 'opacity-0'}`;
-      label.textContent = spec.name;
+      const animBox = document.createElement('div');
+      animBox.className = `h-full w-full ${spec.animClass}`;
+      animBox.innerHTML = spec.svg;
 
-      // Quiz Reveal Spotlight Ring
-      const spotlight = document.createElement('div');
-      spotlight.className = 'creature-spotlight pointer-events-none absolute -inset-2.5 hidden rounded-full border-4 border-amber-300 bg-amber-200/20 shadow-[0_0_24px_rgba(253,224,71,0.85)]';
+      const labelPill = document.createElement('div');
+      labelPill.className = `creature-label pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 px-2.5 py-0.5 text-[11px] font-extrabold text-sky-900 shadow-sm backdrop-blur-sm transition-opacity ${
+        state.showLabels && state.mode === 'free' ? 'opacity-100' : 'opacity-0'
+      }`;
+      labelPill.textContent = spec.name;
 
-      wrapper.appendChild(spotlight);
-      wrapper.appendChild(label);
-      wrapper.appendChild(visual);
+      flipBox.appendChild(animBox);
+      wrapper.appendChild(flipBox);
+      wrapper.appendChild(labelPill);
+      dom.creaturesLayer.appendChild(wrapper);
 
       const entity = {
-        uid: `${speciesId}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-        speciesId,
+        uid: state.nextUid++,
         spec,
         x,
         y,
-        w,
-        h,
-        vx: dir * spec.speed * (0.85 + Math.random() * 0.35),
-        vy: (Math.random() - 0.5) * 0.25,
-        facingLeft: dir < 0,
-        turnCooldown: 120 + Math.random() * 240,
+        dir,
+        vx: dir * spec.speed,
+        vy: 0,
+        bobPhase: Math.random() * Math.PI * 2,
         el: wrapper,
-        visual,
-        label,
-        spotlight
+        flipBox,
+        animBox,
+        labelPill
       };
 
+      // Interactive tap on swimming creature
       wrapper.addEventListener('pointerdown', (e) => {
         e.stopPropagation();
-        handleCreatureTap(entity);
+        SoundFX.pop();
+        spawnBubbleBurst(entity.x + spec.width * 0.5, entity.y + spec.height * 0.4, 8);
+
+        // Trigger joyful animation
+        animBox.classList.remove('creature-clicked', 'puffer-clicked');
+        void animBox.offsetWidth;
+        animBox.classList.add(spec.id === 'pufferfish' ? 'puffer-clicked' : 'creature-clicked');
+
+        // Gentle burst of speed
+        entity.vx = entity.dir * spec.speed * 1.9;
+        setTimeout(() => {
+          entity.vx = entity.dir * spec.speed;
+        }, 650);
+
+        if (state.mode === 'free') {
+          showVocabCard(spec);
+        }
       });
 
-      creaturesLayer.appendChild(wrapper);
-      activeFish.push(entity);
+      state.activeCreatures.push(entity);
       return entity;
     }
 
-    function clearTank() {
-      activeFish.forEach(f => f.el.remove());
-      activeFish = [];
-      foodPellets.length = 0;
+    function clearAllCreatures() {
+      state.activeCreatures.forEach(c => c.el.remove());
+      state.activeCreatures = [];
     }
 
-    function removeOneSpecies(speciesId) {
-      const idx = [...activeFish].reverse().findIndex(f => f.speciesId === speciesId);
-      if (idx === -1) return false;
-      const realIdx = activeFish.length - 1 - idx;
-      const [removed] = activeFish.splice(realIdx, 1);
-      spawnBurstBubbles(removed.x + removed.w / 2, removed.y + removed.h / 2, 6);
-      removed.el.remove();
-      return true;
+    function populateRandomOcean(count = 6) {
+      clearAllCreatures();
+      const shuffled = [...CREATURES].sort(() => Math.random() - 0.5);
+      const chosen = shuffled.slice(0, count);
+      chosen.forEach((spec, i) => {
+        const slotX = ((i + 0.5) / count) * (stageW - 140) + 30;
+        spawnCreature(spec.id, slotX);
+      });
+    }
+
+    // Main 60fps animation loop
+    function tickAnimation(now) {
+      // 1. Render Canvas Bubbles & Pellets
+      ctx.clearRect(0, 0, stageW, stageH);
+
+      // Update & draw ambient bubbles
+      for (let i = state.bubbles.length - 1; i >= 0; i--) {
+        const b = state.bubbles[i];
+        b.y -= b.vy;
+        b.wobble += 0.04;
+        const bx = b.x + Math.sin(b.wobble) * 1.6;
+
+        ctx.beginPath();
+        ctx.arc(bx, b.y, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${b.alpha * 0.35})`;
+        ctx.fill();
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(255, 255, 255, ${b.alpha})`;
+        ctx.stroke();
+
+        // Specular highlight dot
+        ctx.beginPath();
+        ctx.arc(bx - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.28, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${Math.min(1, b.alpha + 0.25)})`;
+        ctx.fill();
+
+        if (b.y < -15) {
+          if (b.temp) {
+            state.bubbles.splice(i, 1);
+          } else {
+            b.y = stageH + 10;
+            b.x = Math.random() * stageW;
+          }
+        }
+      }
+
+      // Update & draw fish food pellets
+      for (let i = state.pellets.length - 1; i >= 0; i--) {
+        const p = state.pellets[i];
+        p.y += p.vy;
+        p.wobble += 0.06;
+        const px = p.x + Math.sin(p.wobble) * 1.2;
+
+        ctx.beginPath();
+        ctx.arc(px, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fill();
+        ctx.strokeStyle = '#fef3c7';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+
+        if (p.y > stageH - 45) {
+          state.pellets.splice(i, 1);
+        }
+      }
+
+      // 2. Move Swimming Creatures
+      const padLeft = 14;
+      const padRight = stageW - 14;
+
+      for (let i = 0; i < state.activeCreatures.length; i++) {
+        const c = state.activeCreatures[i];
+        c.bobPhase += 0.025;
+
+        // Check if nearest food pellet is attractive (Free Play)
+        let targetPellet = null;
+        if (state.mode === 'free' && state.pellets.length > 0 && c.spec.zone !== 'floor') {
+          let bestDist = 260;
+          for (const p of state.pellets) {
+            const cx = c.x + c.spec.width * 0.5;
+            const cy = c.y + c.spec.height * 0.5;
+            const d = Math.hypot(p.x - cx, p.y - cy);
+            if (d < bestDist) {
+              bestDist = d;
+              targetPellet = p;
+            }
+          }
+        }
+
+        if (targetPellet) {
+          const cx = c.x + c.spec.width * 0.5;
+          const cy = c.y + c.spec.height * 0.5;
+          const dx = targetPellet.x - cx;
+          const dy = targetPellet.y - cy;
+          const dist = Math.hypot(dx, dy) || 1;
+          const desiredDir = dx >= 0 ? 1 : -1;
+          if (desiredDir !== c.dir) {
+            c.dir = desiredDir;
+            c.flipBox.style.transform = c.dir === 1 ? 'scaleX(-1)' : 'scaleX(1)';
+          }
+          c.x += (dx / dist) * (c.spec.speed * 1.55);
+          c.y += (dy / dist) * (c.spec.speed * 1.2);
+
+          // Eat pellet!
+          if (dist < 32) {
+            const pIdx = state.pellets.indexOf(targetPellet);
+            if (pIdx !== -1) {
+              state.pellets.splice(pIdx, 1);
+              SoundFX.pop();
+              spawnBubbleBurst(targetPellet.x, targetPellet.y, 4);
+              c.animBox.classList.remove('creature-clicked');
+              void c.animBox.offsetWidth;
+              c.animBox.classList.add('creature-clicked');
+            }
+          }
+        } else {
+          // Normal smooth patrol swimming
+          c.x += c.vx;
+          if (c.spec.zone !== 'floor') {
+            c.y += Math.sin(c.bobPhase) * 0.28;
+          }
+
+          // Turn around smoothly at tank edges
+          if (c.x <= padLeft && c.dir === -1) {
+            c.x = padLeft;
+            c.dir = 1;
+            c.vx = c.spec.speed;
+            c.flipBox.style.transform = 'scaleX(-1)';
+          } else if (c.x + c.spec.width >= padRight && c.dir === 1) {
+            c.x = padRight - c.spec.width;
+            c.dir = -1;
+            c.vx = -c.spec.speed;
+            c.flipBox.style.transform = 'scaleX(1)';
+          }
+        }
+
+        c.el.style.transform = `translate3d(${c.x.toFixed(1)}px, ${c.y.toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(tickAnimation);
     }
 
     // =========================================================================
-    // 5. FREE PLAY VOCABULARY CARD & INTERACTIONS
+    // 6. VOCABULARY DISCOVERY CARD (FREE PLAY)
     // =========================================================================
-    const vocabToast = document.getElementById('vocab-toast');
-    const vocabIcon = document.getElementById('vocab-icon');
-    const vocabName = document.getElementById('vocab-name');
-    const vocabHabitat = document.getElementById('vocab-habitat');
-    const vocabFact = document.getElementById('vocab-fact');
-    let vocabHideTimer = null;
+    let vocabTimeout = null;
 
     function showVocabCard(spec) {
-      vocabIcon.innerHTML = spec.svg;
-      vocabName.textContent = spec.name;
-      vocabHabitat.textContent = `• ${spec.habitat}`;
-      vocabFact.textContent = spec.fact;
+      dom.vocabIcon.innerHTML = spec.svg;
+      dom.vocabName.textContent = spec.name;
+      dom.vocabHabitat.textContent = `• ${spec.habitat}`;
+      dom.vocabFact.textContent = spec.fact;
 
-      vocabToast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
-      vocabToast.classList.add('opacity-100', 'translate-y-0');
+      dom.vocabToast.classList.remove('opacity-0', '-translate-y-4', 'pointer-events-none');
+      dom.vocabToast.classList.add('opacity-100', 'translate-y-0');
 
-      clearTimeout(vocabHideTimer);
-      vocabHideTimer = setTimeout(hideVocabCard, 6500);
+      clearTimeout(vocabTimeout);
+      vocabTimeout = setTimeout(hideVocabCard, 5500);
     }
 
     function hideVocabCard() {
-      vocabToast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
-      vocabToast.classList.remove('opacity-100', 'translate-y-0');
+      dom.vocabToast.classList.add('opacity-0', '-translate-y-4', 'pointer-events-none');
+      dom.vocabToast.classList.remove('opacity-100', 'translate-y-0');
     }
 
-    document.getElementById('vocab-close').addEventListener('click', hideVocabCard);
+    dom.vocabClose.addEventListener('click', hideVocabCard);
 
-    function handleCreatureTap(entity) {
-      SoundFX.pop();
-      spawnBurstBubbles(entity.x + entity.w / 2, entity.y + entity.h / 2, 8);
-
-      // Special pufferfish inflation or joyful pop
-      const animName = entity.speciesId === 'pufferfish' ? 'puffer-clicked' : 'creature-clicked';
-      entity.visual.classList.remove('creature-clicked', 'puffer-clicked');
-      void entity.visual.offsetWidth; // trigger reflow
-      entity.visual.classList.add(animName);
-
-      // Gentle speed boost away from tap
-      entity.vx *= 1.35;
-      setTimeout(() => {
-        entity.vx = Math.sign(entity.vx || 1) * entity.spec.speed;
-      }, 650);
-
-      if (gameMode === 'free') {
-        showVocabCard(entity.spec);
-      }
+    // =========================================================================
+    // 7. BUILD FREE PLAY BOTTOM DOCK & QUIZ CARD GRID
+    // =========================================================================
+    function buildDock() {
+      dom.dockList.innerHTML = '';
+      CREATURES.forEach(spec => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'group flex shrink-0 flex-col items-center justify-center rounded-2xl border border-slate-200/70 bg-white/90 px-2.5 py-1.5 shadow-sm transition hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-50 active:scale-95 sm:px-3';
+        btn.innerHTML = `
+          <div class="h-9 w-12 sm:h-10 sm:w-14">${spec.svg}</div>
+          <span class="mt-0.5 text-[11px] font-extrabold text-slate-700 group-hover:text-sky-700">${spec.name}</span>
+        `;
+        btn.addEventListener('click', () => {
+          SoundFX.pop();
+          const spawned = spawnCreature(spec.id);
+          if (spawned) {
+            spawnBubbleBurst(spawned.x + spec.width * 0.5, spawned.y + spec.height * 0.5, 6);
+            showVocabCard(spec);
+          }
+        });
+        dom.dockList.appendChild(btn);
+      });
     }
 
-    // Tap empty water in Free Play to drop fish treats
-    document.getElementById('ocean-stage').addEventListener('pointerdown', (e) => {
-      if (gameMode !== 'free') return;
-      if (e.target.closest('header, footer, button, #vocab-toast')) return;
-      if (foodPellets.length < 14) {
-        dropFoodPellet(e.clientX, e.clientY);
-      } else {
-        spawnBurstBubbles(e.clientX, e.clientY, 5);
-        SoundFX.pop();
-      }
-    });
+    function buildQuizGrid() {
+      dom.quizGrid.innerHTML = '';
+      CREATURES.forEach(spec => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.dataset.id = spec.id;
+        card.className = 'quiz-card relative flex flex-col items-center justify-center rounded-3xl border-2 border-white/15 bg-white/10 p-2.5 text-white transition-all duration-150 hover:bg-white/20 active:scale-95 sm:p-3.5';
+        card.innerHTML = `
+          <div class="quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white/40 bg-slate-900/40 text-xs font-black text-transparent transition">✓</div>
+          <div class="h-14 w-20 sm:h-20 sm:w-28">${spec.svg}</div>
+          <span class="font-display mt-1.5 text-sm font-bold tracking-wide sm:text-base">${spec.name}</span>
+        `;
 
-    // =========================================================================
-    // 6. FREE PLAY BOTTOM DOCK RENDERING
-    // =========================================================================
-    const dockList = document.getElementById('dock-list');
+        card.addEventListener('click', () => {
+          if (state.quizPhase !== 'answer') return;
+          SoundFX.pop();
+          if (state.quizSelectedIds.has(spec.id)) {
+            state.quizSelectedIds.delete(spec.id);
+          } else {
+            state.quizSelectedIds.add(spec.id);
+          }
+          updateQuizCardVisuals();
+        });
 
-    function renderDock() {
-      const counts = {};
-      activeFish.forEach(f => {
-        counts[f.speciesId] = (counts[f.speciesId] || 0) + 1;
+        dom.quizGrid.appendChild(card);
+      });
+    }
+
+    function updateQuizCardVisuals(reveal = false) {
+      const cards = dom.quizGrid.querySelectorAll('.quiz-card');
+      cards.forEach(card => {
+        const id = card.dataset.id;
+        const isSelected = state.quizSelectedIds.has(id);
+        const isTarget = state.quizTargetIds.has(id);
+        const badge = card.querySelector('.quiz-check');
+
+        // Reset base classes
+        card.className = 'quiz-card relative flex flex-col items-center justify-center rounded-3xl border-2 p-2.5 text-white transition-all duration-150 sm:p-3.5';
+
+        if (!reveal) {
+          if (isSelected) {
+            card.classList.add('border-amber-400', 'bg-amber-400/25', 'shadow-lg', 'scale-[1.02]');
+            badge.className = 'quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-amber-300 bg-amber-400 text-xs font-black text-slate-900';
+            badge.textContent = '✓';
+          } else {
+            card.classList.add('border-white/15', 'bg-white/10', 'hover:bg-white/20');
+            badge.className = 'quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white/40 bg-slate-900/40 text-xs font-black text-transparent';
+            badge.textContent = '✓';
+          }
+        } else {
+          if (isTarget && isSelected) {
+            // Correctly spotted!
+            card.classList.add('border-emerald-400', 'bg-emerald-500/35', 'shadow-lg');
+            badge.className = 'quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-400 text-xs font-black text-slate-900';
+            badge.textContent = '✓';
+          } else if (isTarget && !isSelected) {
+            // Missed creature
+            card.classList.add('border-amber-300', 'bg-amber-500/25');
+            badge.className = 'quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-300 text-xs font-black text-slate-900';
+            badge.textContent = '!';
+          } else if (!isTarget && isSelected) {
+            // Wrong guess
+            card.classList.add('border-rose-400', 'bg-rose-500/30');
+            badge.className = 'quiz-check absolute right-2.5 top-2.5 flex h-6 w-6 items-center justify-center rounded-full bg-rose-500 text-xs font-black text-white';
+            badge.textContent = '✕';
+          } else {
+            card.classList.add('border-white/10', 'bg-white/5', 'opacity-55');
+            badge.className = 'quiz-check hidden';
+          }
+        }
       });
 
-      dockList.innerHTML = CREATURES.map(c => {
-        const count = counts[c.id] || 0;
-        return `
-          <div class="group relative flex shrink-0 flex-col items-center rounded-2xl border ${count > 0 ? 'border-sky-300 bg-sky-50/90' : 'border-slate-200/80 bg-white/80'} px-2.5 py-1.5 transition hover:border-sky-400">
-            ${count > 0 ? `<span class="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-sky-600 px-1 text-[10px] font-extrabold text-white shadow">${count}</span>` : ''}
-            <button type="button" data-add="${c.id}" class="flex flex-col items-center focus:outline-none">
-              <div class="h-9 w-12 transition-transform group-hover:scale-110 sm:h-10 sm:w-14">${c.svg}</div>
-              <span class="mt-0.5 text-[11px] font-extrabold text-slate-700">${c.name}</span>
-            </button>
-            ${count > 0 ? `
-              <button type="button" data-rem="${c.id}" title="Remove one ${c.name}" class="mt-0.5 rounded-full bg-slate-200/80 px-2 py-0.2 text-[10px] font-bold text-slate-600 hover:bg-rose-500 hover:text-white">
-                −1
-              </button>
-            ` : `<span class="mt-0.5 text-[10px] font-semibold text-sky-600">+ Add</span>`}
-          </div>
-        `;
-      }).join('');
+      dom.selectedCount.textContent = state.quizSelectedIds.size;
+      dom.btnCheckAnswer.disabled = state.quizSelectedIds.size === 0;
     }
 
-    dockList.addEventListener('click', (e) => {
-      const addBtn = e.target.closest('[data-add]');
-      if (addBtn) {
-        if (activeFish.length >= 24) {
-          // Keep aquarium smooth and lively
-          removeOneSpecies(activeFish[0].speciesId);
-        }
-        const ent = createFishEntity(addBtn.dataset.add);
-        if (ent) {
-          SoundFX.pop();
-          spawnBurstBubbles(ent.x + ent.w / 2, ent.y + ent.h / 2, 6);
-          showVocabCard(ent.spec);
-          renderDock();
-        }
-        return;
-      }
-      const remBtn = e.target.closest('[data-rem]');
-      if (remBtn) {
-        if (removeOneSpecies(remBtn.dataset.rem)) {
-          SoundFX.feedDrop();
-          renderDock();
-        }
-      }
-    });
-
-    function populateRandomOcean(count = 7) {
-      clearTank();
-      const shuffled = [...CREATURES].sort(() => Math.random() - 0.5);
-      shuffled.slice(0, count).forEach(c => createFishEntity(c.id));
-      renderDock();
-    }
-
-    document.getElementById('btn-random-tank').addEventListener('click', () => {
-      SoundFX.chime(true);
-      populateRandomOcean(7);
-    });
-
-    document.getElementById('btn-clear-tank').addEventListener('click', () => {
-      SoundFX.feedDrop();
-      clearTank();
-      hideVocabCard();
-      renderDock();
-    });
-
     // =========================================================================
-    // 7. QUIZ MODE ("What sea creature do you see?")
+    // 8. QUIZ MODE WORKFLOW (OBSERVE -> WAVE CURTAIN -> ANSWER -> REVEAL)
     // =========================================================================
-    const quizHud = document.getElementById('quiz-hud');
-    const observeBanner = document.getElementById('observe-banner');
-    const revealBanner = document.getElementById('reveal-banner');
-    const waveCurtain = document.getElementById('wave-curtain');
-    const quizGrid = document.getElementById('quiz-grid');
-    const countdownNum = document.getElementById('countdown-num');
-    const selectedCountEl = document.getElementById('selected-count');
-
-    let quizDuration = 10; // 5 | 10 | 20 seconds
-    let quizDifficulty = 'easy'; // easy (3), medium (4), hard (5)
-    let quizTargetIds = [];
-    let quizSelectedIds = new Set();
-    let quizPhase = 'idle'; // 'observe' | 'answer' | 'reveal'
-    let quizTimerInterval = null;
-    let timeLeft = 10;
-    let quizScore = 0;
-    let quizStreak = 0;
-
-    function getTargetCount() {
-      if (quizDifficulty === 'medium') return 4;
-      if (quizDifficulty === 'hard') return 5;
+    function getDifficultyCount() {
+      if (state.quizDifficulty === 'medium') return 4;
+      if (state.quizDifficulty === 'hard') return 5;
       return 3;
     }
 
     function startQuizRound() {
-      clearInterval(quizTimerInterval);
+      clearInterval(state.quizTimerInterval);
       hideVocabCard();
-      clearTank();
+      state.quizPhase = 'observe';
+      state.quizSelectedIds.clear();
+      state.quizTargetIds.clear();
 
-      quizPhase = 'observe';
-      quizSelectedIds.clear();
-      updateSelectedCount();
+      // Hide wave curtain & reveal banner, show observation countdown
+      dom.waveCurtain.classList.remove('active-up');
+      dom.waveCurtain.classList.add('hidden-down');
+      dom.revealBanner.classList.add('hidden');
+      dom.revealBanner.classList.remove('flex');
+      dom.observeBanner.classList.remove('hidden');
 
-      // Hide curtain & reveal banner, show observation countdown
-      waveCurtain.classList.remove('active-up');
-      waveCurtain.classList.add('hidden-down');
-      revealBanner.classList.add('hidden');
-      revealBanner.classList.remove('flex');
-      observeBanner.classList.remove('hidden');
-      observeBanner.classList.add('flex');
-
-      // Pick N distinct sea creature species so each is clearly recognizable
-      const count = getTargetCount();
+      // Pick N distinct sea creatures for this round
+      const count = getDifficultyCount();
       const shuffled = [...CREATURES].sort(() => Math.random() - 0.5);
       const chosen = shuffled.slice(0, count);
-      quizTargetIds = chosen.map(c => c.id);
 
-      // Spawn them nicely spaced horizontally across the aquarium
+      clearAllCreatures();
       chosen.forEach((spec, idx) => {
-        const sliceW = (stageW - 140) / count;
-        const startX = 70 + idx * sliceW + Math.random() * Math.max(10, sliceW - spec.width);
-        createFishEntity(spec.id, { x: Math.max(24, Math.min(stageW - spec.width - 24, startX)) });
+        state.quizTargetIds.add(spec.id);
+        const slotX = ((idx + 0.5) / count) * (stageW - 150) + 35;
+        spawnCreature(spec.id, slotX);
       });
 
-      // Start countdown
-      timeLeft = quizDuration;
-      countdownNum.textContent = timeLeft;
+      // Start countdown timer
+      state.quizTimeLeft = state.quizTimerSetting;
+      dom.countdownNum.textContent = state.quizTimeLeft;
 
-      quizTimerInterval = setInterval(() => {
-        timeLeft -= 1;
-        countdownNum.textContent = Math.max(0, timeLeft);
-        if (timeLeft <= 3 && timeLeft > 0) {
+      state.quizTimerInterval = setInterval(() => {
+        state.quizTimeLeft -= 1;
+        dom.countdownNum.textContent = Math.max(0, state.quizTimeLeft);
+
+        if (state.quizTimeLeft <= 3 && state.quizTimeLeft > 0) {
           SoundFX.tick(true);
-        } else if (timeLeft > 3) {
+        } else if (state.quizTimeLeft > 3) {
           SoundFX.tick(false);
         }
 
-        if (timeLeft <= 0) {
-          clearInterval(quizTimerInterval);
-          openAnswerCurtain();
+        if (state.quizTimeLeft <= 0) {
+          clearInterval(state.quizTimerInterval);
+          openWaveCurtain();
         }
       }, 1000);
     }
 
-    function openAnswerCurtain() {
-      quizPhase = 'answer';
-      observeBanner.classList.add('hidden');
-      observeBanner.classList.remove('flex');
-      renderQuizGrid();
+    function openWaveCurtain() {
+      clearInterval(state.quizTimerInterval);
+      state.quizPhase = 'answer';
+      dom.observeBanner.classList.add('hidden');
+      updateQuizCardVisuals(false);
 
-      waveCurtain.classList.remove('hidden-down');
-      waveCurtain.classList.add('active-up');
+      // Slide wave curtain up over the aquarium
+      dom.waveCurtain.classList.remove('hidden-down');
+      dom.waveCurtain.classList.add('active-up');
     }
 
-    function renderQuizGrid() {
-      quizGrid.innerHTML = CREATURES.map(c => {
-        const isSel = quizSelectedIds.has(c.id);
-        return `
-          <button type="button" data-pick="${c.id}" class="group relative flex flex-col items-center justify-between rounded-2xl border-2 p-2.5 text-center transition-all duration-150 active:scale-95 sm:rounded-3xl sm:p-3 ${
-            isSel
-              ? 'border-amber-300 bg-sky-500/45 shadow-[0_0_20px_rgba(251,191,36,0.4)] ring-2 ring-amber-300/60'
-              : 'border-white/15 bg-white/10 hover:border-white/40 hover:bg-white/15'
-          }">
-            <span class="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full text-xs font-extrabold transition ${
-              isSel ? 'bg-amber-400 text-slate-900 scale-100' : 'bg-white/15 text-transparent scale-90'
-            }">✓</span>
-            <div class="flex h-14 w-20 items-center justify-center transition-transform group-hover:scale-105 sm:h-20 sm:w-28">
-              ${c.svg}
-            </div>
-            <span class="font-display mt-1.5 text-sm font-bold tracking-wide text-white sm:text-base">${c.name}</span>
-          </button>
-        `;
-      }).join('');
-    }
+    function peekAgain() {
+      // Give the child a quick 4-second second look!
+      state.quizPhase = 'observe';
+      dom.waveCurtain.classList.remove('active-up');
+      dom.waveCurtain.classList.add('hidden-down');
+      dom.observeBanner.classList.remove('hidden');
 
-    function updateSelectedCount() {
-      selectedCountEl.textContent = quizSelectedIds.size;
-      document.getElementById('btn-check-answer').disabled = quizSelectedIds.size === 0;
-    }
-
-    quizGrid.addEventListener('click', (e) => {
-      if (quizPhase !== 'answer') return;
-      const card = e.target.closest('[data-pick]');
-      if (!card) return;
-      const id = card.dataset.pick;
-      if (quizSelectedIds.has(id)) {
-        quizSelectedIds.delete(id);
-        SoundFX.feedDrop();
-      } else {
-        quizSelectedIds.add(id);
-        SoundFX.pop();
-      }
-      renderQuizGrid();
-      updateSelectedCount();
-    });
-
-    document.getElementById('btn-ready-now').addEventListener('click', () => {
-      if (quizPhase !== 'observe') return;
-      clearInterval(quizTimerInterval);
-      SoundFX.pop();
-      openAnswerCurtain();
-    });
-
-    document.getElementById('btn-peek-again').addEventListener('click', () => {
-      if (quizPhase !== 'answer') return;
-      // Give a quick 3-second peek!
-      quizPhase = 'observe';
-      waveCurtain.classList.remove('active-up');
-      waveCurtain.classList.add('hidden-down');
-      observeBanner.classList.remove('hidden');
-      observeBanner.classList.add('flex');
-      timeLeft = 3;
-      countdownNum.textContent = timeLeft;
-
-      clearInterval(quizTimerInterval);
-      quizTimerInterval = setInterval(() => {
-        timeLeft -= 1;
-        countdownNum.textContent = Math.max(0, timeLeft);
-        if (timeLeft <= 0) {
-          clearInterval(quizTimerInterval);
-          openAnswerCurtain();
+      state.quizTimeLeft = 4;
+      dom.countdownNum.textContent = state.quizTimeLeft;
+      clearInterval(state.quizTimerInterval);
+      state.quizTimerInterval = setInterval(() => {
+        state.quizTimeLeft -= 1;
+        dom.countdownNum.textContent = Math.max(0, state.quizTimeLeft);
+        if (state.quizTimeLeft <= 0) {
+          clearInterval(state.quizTimerInterval);
+          openWaveCurtain();
         }
       }, 1000);
-    });
+    }
 
-    document.getElementById('btn-check-answer').addEventListener('click', () => {
-      if (quizPhase !== 'answer' || quizSelectedIds.size === 0) return;
-      quizPhase = 'reveal';
+    function checkQuizAnswer() {
+      if (state.quizPhase !== 'answer') return;
+      state.quizPhase = 'reveal';
+      updateQuizCardVisuals(true);
 
-      const targetSet = new Set(quizTargetIds);
       let correctHits = 0;
-      let wrongPicks = 0;
-
-      quizSelectedIds.forEach(id => {
-        if (targetSet.has(id)) correctHits++;
-        else wrongPicks++;
+      let wrongHits = 0;
+      state.quizSelectedIds.forEach(id => {
+        if (state.quizTargetIds.has(id)) correctHits++;
+        else wrongHits++;
       });
 
-      const isPerfect = correctHits === quizTargetIds.length && wrongPicks === 0;
+      const totalTargets = state.quizTargetIds.size;
+      const isPerfect = correctHits === totalTargets && wrongHits === 0;
+
       if (isPerfect) {
-        quizScore += 100 + quizStreak * 20;
-        quizStreak += 1;
+        state.quizScore += totalTargets * 10;
+        state.quizStreak += 1;
         SoundFX.chime(true);
+        dom.revealBadge.textContent = '🏆';
+        dom.revealBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-2xl';
+        dom.revealTitle.textContent = 'Splashtastic! Perfect Match!';
+        dom.revealSub.textContent = `You remembered all ${totalTargets} sea creatures! (+${totalTargets * 10} pts)`;
       } else if (correctHits > 0) {
-        quizScore += Math.max(10, correctHits * 25 - wrongPicks * 10);
-        quizStreak = 0;
-        SoundFX.chime(false);
+        state.quizScore += correctHits * 5;
+        state.quizStreak = 0;
+        SoundFX.chime(true);
+        dom.revealBadge.textContent = '🌟';
+        dom.revealBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-2xl';
+        dom.revealTitle.textContent = 'Great Try! Almost Got Them All!';
+        const names = [...state.quizTargetIds].map(id => CREATURE_MAP[id].name).join(', ');
+        dom.revealSub.textContent = `In the ocean: ${names}.`;
       } else {
-        quizStreak = 0;
+        state.quizStreak = 0;
         SoundFX.chime(false);
+        dom.revealBadge.textContent = '🐠';
+        dom.revealBadge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sky-100 text-2xl';
+        dom.revealTitle.textContent = 'Keep Exploring the Reef!';
+        const names = [...state.quizTargetIds].map(id => CREATURE_MAP[id].name).join(', ');
+        dom.revealSub.textContent = `Look again! Swimming were: ${names}.`;
       }
 
-      document.getElementById('quiz-score').textContent = quizScore;
-      document.getElementById('quiz-streak').textContent = quizStreak;
+      dom.quizScore.textContent = state.quizScore;
+      dom.quizStreak.textContent = state.quizStreak;
 
-      // Lower curtain and highlight every creature in the tank with its English label!
-      waveCurtain.classList.remove('active-up');
-      waveCurtain.classList.add('hidden-down');
+      // Briefly show highlighted cards on curtain, then drop curtain to reveal ocean!
+      setTimeout(() => {
+        dom.waveCurtain.classList.remove('active-up');
+        dom.waveCurtain.classList.add('hidden-down');
+        dom.revealBanner.classList.remove('hidden');
+        dom.revealBanner.classList.add('flex');
 
-      activeFish.forEach(f => {
-        const wasPicked = quizSelectedIds.has(f.speciesId);
-        f.spotlight.classList.remove('hidden');
-        f.label.classList.remove('opacity-0');
-        f.label.classList.add('opacity-100');
-        f.label.textContent = wasPicked ? `✅ ${f.spec.name}` : `👀 ${f.spec.name} (Missed)`;
-        f.label.style.borderColor = wasPicked ? '#34d399' : '#fbbf24';
-      });
-
-      const badge = document.getElementById('reveal-badge');
-      const title = document.getElementById('reveal-title');
-      const sub = document.getElementById('reveal-sub');
-
-      const namesList = quizTargetIds.map(id => CREATURE_MAP[id].name).join(', ');
-      if (isPerfect) {
-        badge.textContent = '🏆';
-        badge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-100 text-2xl';
-        title.textContent = 'Super Ocean Spotter!';
-        sub.textContent = `100% Spot-on! You found: ${namesList}.`;
-      } else {
-        badge.textContent = '🐠';
-        badge.className = 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-2xl';
-        title.textContent = `You spotted ${correctHits} of ${quizTargetIds.length}!`;
-        sub.textContent = `In the tank: ${namesList}.`;
-      }
-
-      revealBanner.classList.remove('hidden');
-      revealBanner.classList.add('flex');
-    });
-
-    document.getElementById('btn-next-round').addEventListener('click', () => {
-      SoundFX.pop();
-      startQuizRound();
-    });
-
-    // Timer option buttons (5s, 10s, 20s)
-    document.querySelectorAll('.timer-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        quizDuration = Number(btn.dataset.timer);
-        document.querySelectorAll('.timer-opt').forEach(b => {
-          b.className = 'timer-opt rounded-full px-2.5 py-1 text-xs font-extrabold transition';
+        // Turn on labels during reveal so kids reinforce vocabulary
+        state.activeCreatures.forEach(c => {
+          c.labelPill.classList.remove('opacity-0');
+          c.labelPill.classList.add('opacity-100');
         });
-        btn.className = 'timer-opt rounded-full bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow transition';
-        SoundFX.pop();
-        if (gameMode === 'quiz') startQuizRound();
-      });
-    });
-
-    // Difficulty option buttons (3, 4, 5 creatures)
-    document.querySelectorAll('.diff-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        quizDifficulty = btn.dataset.diff;
-        document.querySelectorAll('.diff-opt').forEach(b => {
-          b.className = 'diff-opt rounded-full px-2.5 py-1 text-xs font-extrabold transition';
-        });
-        btn.className = 'diff-opt rounded-full bg-emerald-400 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow transition';
-        SoundFX.pop();
-        if (gameMode === 'quiz') startQuizRound();
-      });
-    });
+      }, 1150);
+    }
 
     // =========================================================================
-    // 8. MODE SWITCHING & HEADER CONTROLS
+    // 9. MODE SWITCHING & UI EVENT BINDINGS
     // =========================================================================
-    const tabFree = document.getElementById('tab-free');
-    const tabQuiz = document.getElementById('tab-quiz');
-    const freeDock = document.getElementById('free-dock');
-    const btnLabels = document.getElementById('btn-labels');
+    function switchMode(newMode) {
+      state.mode = newMode;
+      clearInterval(state.quizTimerInterval);
+      hideVocabCard();
 
-    function switchMode(mode) {
-      if (gameMode === mode) return;
-      gameMode = mode;
-      clearInterval(quizTimerInterval);
-      SoundFX.pop();
+      if (newMode === 'free') {
+        dom.tabFree.className = 'rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition sm:px-4 sm:text-sm';
+        dom.tabQuiz.className = 'rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900 sm:px-4 sm:text-sm';
 
-      if (mode === 'free') {
-        tabFree.className = 'rounded-full bg-sky-500 px-3.5 py-1.5 text-xs font-bold text-white shadow-sm transition sm:px-4 sm:text-sm';
-        tabQuiz.className = 'rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900 sm:px-4 sm:text-sm';
+        dom.freeDock.classList.remove('hidden');
+        dom.quizHud.classList.add('hidden');
+        dom.quizHud.classList.remove('flex');
+        dom.waveCurtain.classList.remove('active-up');
+        dom.waveCurtain.classList.add('hidden-down');
 
-        quizHud.classList.add('hidden');
-        quizHud.classList.remove('flex');
-        waveCurtain.classList.remove('active-up');
-        waveCurtain.classList.add('hidden-down');
-        freeDock.classList.remove('hidden');
-        btnLabels.classList.remove('hidden');
-
-        populateRandomOcean(7);
+        populateRandomOcean(6);
       } else {
-        tabQuiz.className = 'rounded-full bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-slate-900 shadow-sm transition sm:px-4 sm:text-sm';
-        tabFree.className = 'rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900 sm:px-4 sm:text-sm';
+        dom.tabQuiz.className = 'rounded-full bg-amber-400 px-3.5 py-1.5 text-xs font-extrabold text-slate-900 shadow-sm transition sm:px-4 sm:text-sm';
+        dom.tabFree.className = 'rounded-full px-3.5 py-1.5 text-xs font-bold text-slate-600 transition hover:text-slate-900 sm:px-4 sm:text-sm';
 
-        freeDock.classList.add('hidden');
-        btnLabels.classList.add('hidden');
-        hideVocabCard();
-        quizHud.classList.remove('hidden');
-        quizHud.classList.add('flex');
+        dom.freeDock.classList.add('hidden');
+        dom.quizHud.classList.remove('hidden');
+        dom.quizHud.classList.add('flex');
 
         startQuizRound();
       }
     }
 
-    tabFree.addEventListener('click', () => switchMode('free'));
-    tabQuiz.addEventListener('click', () => switchMode('quiz'));
+    dom.tabFree.addEventListener('click', () => switchMode('free'));
+    dom.tabQuiz.addEventListener('click', () => switchMode('quiz'));
 
-    btnLabels.addEventListener('click', () => {
-      showLabels = !showLabels;
-      document.getElementById('labels-text').textContent = showLabels ? 'Labels: ON' : 'Labels: OFF';
-      document.getElementById('labels-icon').textContent = showLabels ? '🏷️' : '🙈';
-      activeFish.forEach(f => {
-        f.label.classList.toggle('opacity-100', showLabels);
-        f.label.classList.toggle('opacity-0', !showLabels);
-      });
-      SoundFX.pop();
-    });
-
-    const btnSound = document.getElementById('btn-sound');
-    btnSound.addEventListener('click', () => {
-      const muted = SoundFX.toggleMute();
-      btnSound.textContent = muted ? '🔇' : '🔊';
-      if (!muted) SoundFX.pop();
-    });
-
-    // =========================================================================
-    // 9. MAIN ANIMATION LOOP (Swimming Physics, Food Seeking & Canvas FX)
-    // =========================================================================
-    function updateSimulation() {
-      // 1. Update Fish Swimming & Food Seeking
-      for (let i = 0; i < activeFish.length; i++) {
-        const f = activeFish[i];
-        const bounds = getZoneBounds(f.spec.zone);
-
-        // Seek nearest food pellet in Free Play mode
-        let targetFood = null;
-        if (gameMode === 'free' && foodPellets.length > 0 && f.speciesId !== 'starfish') {
-          let bestDist = 280;
-          const cx = f.x + f.w / 2;
-          const cy = f.y + f.h / 2;
-          for (const p of foodPellets) {
-            if (p.eaten) continue;
-            const d = Math.hypot(p.x - cx, p.y - cy);
-            if (d < bestDist) {
-              bestDist = d;
-              targetFood = p;
-            }
-          }
-        }
-
-        if (targetFood) {
-          const cx = f.x + f.w / 2;
-          const cy = f.y + f.h / 2;
-          const dx = targetFood.x - cx;
-          const dy = targetFood.y - cy;
-          const dist = Math.hypot(dx, dy) || 1;
-
-          f.vx = (dx / dist) * (f.spec.speed * 1.65);
-          f.vy = (dy / dist) * (f.spec.speed * 1.25);
-
-          if (dist < Math.min(f.w, f.h) * 0.42) {
-            targetFood.eaten = true;
-            SoundFX.pop();
-            spawnBurstBubbles(targetFood.x, targetFood.y, 4);
-            f.visual.classList.remove('creature-clicked');
-            void f.visual.offsetWidth;
-            f.visual.classList.add('creature-clicked');
-          }
+    // Toggle English labels in Free Play
+    dom.btnLabels.addEventListener('click', () => {
+      state.showLabels = !state.showLabels;
+      dom.labelsText.textContent = state.showLabels ? 'Labels: ON' : 'Labels: OFF';
+      state.activeCreatures.forEach(c => {
+        if (state.showLabels && state.mode === 'free') {
+          c.labelPill.classList.remove('opacity-0');
+          c.labelPill.classList.add('opacity-100');
         } else {
-          // Natural meandering swim
-          f.turnCooldown -= 1;
-          if (f.turnCooldown <= 0) {
-            f.turnCooldown = 160 + Math.random() * 280;
-            if (Math.random() < 0.35) f.vx = -f.vx;
-            f.vy = (Math.random() - 0.5) * 0.45;
-          }
-          // Smoothly restore cruise speed
-          const targetSpeed = Math.sign(f.vx || 1) * f.spec.speed;
-          f.vx += (targetSpeed - f.vx) * 0.04;
+          c.labelPill.classList.add('opacity-0');
+          c.labelPill.classList.remove('opacity-100');
         }
-
-        f.x += f.vx;
-        f.y += f.vy;
-
-        // Horizontal tank walls
-        const padX = 16;
-        if (f.x < padX) {
-          f.x = padX;
-          f.vx = Math.abs(f.vx);
-        } else if (f.x + f.w > stageW - padX) {
-          f.x = stageW - padX - f.w;
-          f.vx = -Math.abs(f.vx);
-        }
-
-        // Vertical zone limits
-        if (f.y < bounds.minY) {
-          f.y = bounds.minY;
-          f.vy = Math.abs(f.vy) * 0.5;
-        } else if (f.y + f.h > bounds.maxY) {
-          f.y = Math.max(bounds.minY, bounds.maxY - f.h);
-          f.vy = -Math.abs(f.vy) * 0.5;
-        }
-
-        // Note: Our SVG creatures naturally face LEFT, so scaleX(-1) makes them face RIGHT
-        const faceRight = f.vx > 0.08;
-        f.el.style.transform = `translate3d(${f.x.toFixed(1)}px, ${f.y.toFixed(1)}px, 0)`;
-        f.visual.style.transform = faceRight ? 'scaleX(-1)' : 'scaleX(1)';
-      }
-
-      // 2. Render Canvas Particles (Plankton, Bubbles, Food Pellets, Ripples)
-      fxCtx.clearRect(0, 0, stageW, stageH);
-
-      // Ambient glowing plankton specks
-      for (const p of plankton) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0) p.x = stageW;
-        if (p.x > stageW) p.x = 0;
-        if (p.y < 0) p.y = stageH;
-        if (p.y > stageH) p.y = 0;
-
-        fxCtx.beginPath();
-        fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        fxCtx.fillStyle = `rgba(224, 242, 254, ${p.alpha})`;
-        fxCtx.fill();
-      }
-
-      // Rising bubbles
-      for (let i = bubbles.length - 1; i >= 0; i--) {
-        const b = bubbles[i];
-        b.y -= b.vy;
-        b.wobble += 0.04;
-        const bx = b.x + Math.sin(b.wobble) * 2.2;
-
-        if (b.y < -20) {
-          if (b.temp) {
-            bubbles.splice(i, 1);
-            continue;
-          }
-          b.y = stageH + 10;
-          b.x = Math.random() * stageW;
-        }
-
-        fxCtx.beginPath();
-        fxCtx.arc(bx, b.y, b.r, 0, Math.PI * 2);
-        fxCtx.fillStyle = 'rgba(255, 255, 255, 0.22)';
-        fxCtx.fill();
-        fxCtx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
-        fxCtx.lineWidth = 1;
-        fxCtx.stroke();
-
-        // Tiny specular glint
-        fxCtx.beginPath();
-        fxCtx.arc(bx - b.r * 0.3, b.y - b.r * 0.3, b.r * 0.25, 0, Math.PI * 2);
-        fxCtx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        fxCtx.fill();
-      }
-
-      // Falling Sea Pellets (Fish Food)
-      for (let i = foodPellets.length - 1; i >= 0; i--) {
-        const fp = foodPellets[i];
-        fp.y += fp.vy;
-        fp.wobble += 0.05;
-        const px = fp.x + Math.sin(fp.wobble) * 3;
-
-        if (fp.eaten || fp.y > stageH - 45) {
-          foodPellets.splice(i, 1);
-          continue;
-        }
-
-        fxCtx.beginPath();
-        fxCtx.arc(px, fp.y, 5.5, 0, Math.PI * 2);
-        fxCtx.fillStyle = fp.color;
-        fxCtx.fill();
-        fxCtx.strokeStyle = '#ffffff';
-        fxCtx.lineWidth = 1.5;
-        fxCtx.stroke();
-      }
-
-      // Interactive Water Ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += 1.8;
-        rp.alpha -= 0.025;
-        if (rp.alpha <= 0) {
-          ripples.splice(i, 1);
-          continue;
-        }
-        fxCtx.beginPath();
-        fxCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        fxCtx.strokeStyle = `rgba(186, 230, 253, ${rp.alpha})`;
-        fxCtx.lineWidth = 2;
-        fxCtx.stroke();
-      }
-
-      requestAnimationFrame(updateSimulation);
-    }
-
-    // Boot up Aqua Sea-rium in Free Play mode
-    window.addEventListener('load', () => {
-      populateRandomOcean(7);
-      requestAnimationFrame(updateSimulation);
+      });
     });
+
+    // Sound Mute Toggle
+    dom.btnSound.addEventListener('click', () => {
+      const muted = SoundFX.toggleMute();
+      dom.btnSound.textContent = muted ? '🔇' : '🔊';
+    });
+
+    // Free Play Dock Quick Actions
+    document.getElementById('btn-random-tank').addEventListener('click', () => {
+      SoundFX.pop();
+      populateRandomOcean(6);
+    });
+    document.getElementById('btn-clear-tank').addEventListener('click', () => {
+      SoundFX.pop();
+      clearAllCreatures();
+      hideVocabCard();
+    });
+
+    // Quiz Timer Option Buttons (5s / 10s / 20s)
+    document.querySelectorAll('.timer-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizTimerSetting = parseInt(btn.dataset.timer, 10);
+        document.querySelectorAll('.timer-opt').forEach(b => {
+          b.className = 'timer-opt rounded-full px-2.5 py-1 text-xs font-extrabold transition';
+        });
+        btn.className = 'timer-opt rounded-full bg-amber-400 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow transition';
+        if (state.mode === 'quiz') startQuizRound();
+      });
+    });
+
+    // Quiz Difficulty Buttons (3 / 4 / 5 creatures)
+    document.querySelectorAll('.diff-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.quizDifficulty = btn.dataset.diff;
+        document.querySelectorAll('.diff-opt').forEach(b => {
+          b.className = 'diff-opt rounded-full px-2.5 py-1 text-xs font-extrabold transition';
+        });
+        btn.className = 'diff-opt rounded-full bg-emerald-400 px-2.5 py-1 text-xs font-extrabold text-slate-900 shadow transition';
+        if (state.mode === 'quiz') startQuizRound();
+      });
+    });
+
+    // Quiz Flow Buttons
+    dom.btnReadyNow.addEventListener('click', openWaveCurtain);
+    dom.btnPeekAgain.addEventListener('click', peekAgain);
+    dom.btnCheckAnswer.addEventListener('click', checkQuizAnswer);
+    dom.btnNextRound.addEventListener('click', startQuizRound);
+
+    // =========================================================================
+    // 10. INITIALIZE GAME
+    // =========================================================================
+    buildDock();
+    buildQuizGrid();
+    populateRandomOcean(6);
+    requestAnimationFrame(tickAnimation);
   })();
   </script>
 </body>
