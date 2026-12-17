@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KidsLab — Mini Game Belajar | LesHub</title>
-  <meta name="description" content="KidsLab dari LesHub: mini game edukatif untuk belajar bahasa Inggris, matematika, dan logika." />
+  <meta name="description" content="KidsLab dari LesHub: mini game edukatif untuk belajar bahasa Inggris, storytelling, matematika, dan logika." />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🥕%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -36,7 +36,7 @@
       <div class="mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
         <p class="text-xs font-semibold uppercase tracking-widest text-[#0071E3]">KidsLab</p>
         <h1 class="mt-2 text-4xl font-extrabold tracking-tight sm:text-5xl">Belajar Sambil Bermain</h1>
-        <p class="mx-auto mt-4 max-w-xl text-base text-[#55555A]">Mini game edukatif dari LesHub untuk melatih bahasa Inggris, berhitung, dan logika. Pilih satu game dan mulai bermain.</p>
+        <p class="mx-auto mt-4 max-w-xl text-base text-[#55555A]">Mini game edukatif dari LesHub untuk melatih bahasa Inggris, storytelling, berhitung, dan logika. Pilih satu game dan mulai bermain.</p>
       </div>
     </section>
 
@@ -80,6 +80,8 @@
     'use strict';
     const $ = s => document.querySelector(s);
     const GAMES = [
+      { id: 'flying-golden-flower', title: 'The Flying Golden Flower', cat: 'Storytelling', emoji: '🌼', grad: 'from-[#C9F2FF] via-[#FFF3C4] to-[#FFD452]', ready: true, url: 'the-flying-golden-flower.html',
+        desc: 'Cerita interaktif berbahasa Inggris dengan audio narasi, animasi 3 habitat (udara, laut, darat), sorotan kosakata tubuh hewan, dan kuis bintang.' },
       { id: 'aqua-searium', title: 'Aqua Sea-rium', cat: 'English', emoji: '🐠', grad: 'from-[#CFFAFE] to-[#7DD3FC]', ready: true, url: 'aqua-searium.html',
         desc: 'Jelajahi akuarium laut penuh hewan laut seperti shark, turtle, octopus, dan jellyfish! Tersedia mode Free Play dan kuis "What sea creature do you see?".' },
       { id: 'feed-cimol', title: 'Feed Cimol', cat: 'English', emoji: '🥕', grad: 'from-[#FFE9D6] to-[#FFC9A0]', ready: true, url: 'feed-cimol.html',
@@ -97,7 +99,7 @@
       { id: 'memory-match', title: 'Memory Match', cat: 'Logika', emoji: '🃏', grad: 'from-[#EEE4FF] to-[#D3BFFF]', ready: false, desc: 'Cocokkan pasangan kartu gambar dan kata. Melatih daya ingat dan fokus.' },
       { id: 'shape-sorter', title: 'Shape Sorter', cat: 'Logika', emoji: '🔷', grad: 'from-[#FFF3CF] to-[#FFE18F]', ready: false, desc: 'Seret bentuk dan warna ke tempat yang tepat sebelum waktu habis.' }
     ];
-    const CATS = ['Semua', 'English', 'Matematika', 'Logika'];
+    const CATS = ['Semua', 'Storytelling', 'English', 'Matematika', 'Logika'];
     let filter = 'Semua';
 
     function renderFilters() {
