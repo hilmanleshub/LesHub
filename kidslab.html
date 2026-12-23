@@ -80,6 +80,8 @@
     'use strict';
     const $ = s => document.querySelector(s);
     const GAMES = [
+      { id: 'olympiad-prep', title: 'Olympiad Prep', cat: 'English', emoji: '🏅', grad: 'from-[#FCF8F0] via-[#FFF0C2] to-[#F9D670]', ready: true, url: 'olympiad-prep-redesign.html', tag: 'Kelas 1 SD',
+        desc: 'Latihan Olimpiade Bahasa Inggris lewat kartu balik bersuara, susun kalimat, dan simulasi ujian.' },
       { id: 'flying-golden-flower', title: 'The Flying Golden Flower', cat: 'Storytelling', emoji: '🌼', grad: 'from-[#C9F2FF] via-[#FFF3C4] to-[#FFD452]', ready: true, url: 'the-flying-golden-flower.html',
         desc: 'Cerita interaktif berbahasa Inggris dengan audio narasi, animasi 3 habitat (udara, laut, darat), sorotan kosakata tubuh hewan, dan kuis bintang.' },
       { id: 'aqua-searium', title: 'Aqua Sea-rium', cat: 'English', emoji: '🐠', grad: 'from-[#CFFAFE] to-[#7DD3FC]', ready: true, url: 'aqua-searium.html',
@@ -110,8 +112,9 @@
         <article class="flex flex-col overflow-hidden rounded-3xl border border-[#E5E5EA] bg-white">
           <div class="flex h-32 items-center justify-center bg-gradient-to-br ${g.grad} text-6xl">${g.emoji}</div>
           <div class="flex flex-1 flex-col p-5">
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="rounded-full bg-[#F5F5F7] px-2.5 py-0.5 text-[11px] font-semibold text-[#55555A]">${g.cat}</span>
+              ${g.tag ? `<span class="rounded-full bg-[#0071E3]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#0071E3]">${g.tag}</span>` : ''}
               ${g.ready ? '<span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">Tersedia</span>' : '<span class="rounded-full bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-700">Segera hadir</span>'}
             </div>
             <h3 class="mt-2 text-lg font-bold">${g.title}</h3>
